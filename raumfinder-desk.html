@@ -14,44 +14,45 @@
 
 <header style="position: sticky; top: 0; z-index: 50; height: 0">
 <nav aria-label="Main" class="cs-nav" data-hdr>
-<a href="index.html#top" class="cell glass g-frosted tone cs-logo">MYKYTA TSIVKUNOV</a>
-<a href="index.html#work" class="cell glass g-frosted tone cs-navlink" aria-current="page">Work</a>
-<a href="index.html#offer" class="cell glass g-frosted tone cs-navlink">What I offer</a>
-<a href="index.html#contact" class="cell glass g-frosted tone cs-navlink">Contact</a>
+<a href="index.html#top" class="cell glass g-frosted tone cs-logo"><span>MYKYTA TSIVKUNOV</span></a>
+<a href="index.html#work" class="cell glass g-frosted tone cs-navlink" aria-current="page"><span>Work</span></a>
+<a href="index.html#offer" class="cell glass g-frosted tone cs-navlink"><span>What I offer</span></a>
+<a href="index.html#contact" class="cell glass g-frosted tone cs-navlink"><span>Contact</span></a>
 </nav>
 </header>
 
 <main>
 <div class="cs-wrap">
 
-<!-- 1. product logo + one-liner -->
-<section class="cell cell-light no-top cs-intro" aria-labelledby="case-title">
+<!-- 1. intro: product logo + one-liner on the left; metadata (3 × 2 cells) bottom right, attached to the frame's right line and the
+     intro's bottom line. Tablets and phones: the metadata moves below the text, full width (case.js, layoutIntro) -->
+<section class="cell cell-light no-top cs-intro" aria-labelledby="case-title" data-intro>
+<div class="cs-intro-text">
 <h1 id="case-title" class="rise" style="--d: 120ms"><img src="assets/img/raumfinder-desk-logo.png" alt="Raumfinder Desk" width="1896" height="283"></h1>
 <p class="cs-lead rise" style="--d: 220ms">A web portal where landlords, agents and property managers in Germany create listings, process applications and choose their tenant.</p>
-</section>
-
-<!-- 2. metadata -->
-<dl class="cs-row" data-cols="6 3 2" style="margin: 0 0 -1px 0">
+</div>
+<dl class="cs-row cs-metas" data-cols="3 3 2" data-span="9 0 0">
 <div class="cell cell-light cs-meta"><dt>Role</dt><dd>UX/UI Designer (solo project)</dd></div>
-<div class="cell cell-light cs-meta"><dt>Context</dt><dd>Concept project, DTA Akademie, Module III: Platform</dd></div>
 <div class="cell cell-light cs-meta"><dt>Duration</dt><dd>1 month</dd></div>
 <div class="cell cell-light cs-meta"><dt>Platform</dt><dd>Web, desktop (1440&nbsp;px)</dd></div>
+<div class="cell cell-light cs-meta"><dt>Context</dt><dd>Concept project, DTA Akademie, Module III: Platform</dd></div>
 <div class="cell cell-light cs-meta"><dt>Scope</dt><dd>Research, user flow, wireframes, UI design, design system, clickable prototype</dd></div>
 <div class="cell cell-light cs-meta"><dt>Tools</dt><dd class="cs-tools"><img src="assets/img/icon-figma.png" alt="Figma" title="Figma" width="40" height="40"><img src="assets/img/icon-claude.png" alt="Claude" title="Claude" width="40" height="40"></dd></div>
 </dl>
+</section>
 
-<!-- 3. hero visual -->
+<!-- 2. hero visual -->
 <figure class="cell cell-light cs-hero" style="margin: 0 0 -1px 0">
 <img src="assets/img/raumfinder-desk-anfragen.png" alt="Raumfinder Desk, the applications screen: a table of candidates for one listing with document completeness, net income to warm rent ratio, household, move-in date, status and next step, plus filter chips above it." width="1440" height="900" decoding="async">
 </figure>
 
-<!-- 4. overview -->
+<!-- 3. overview -->
 <section class="cell cell-light cs-section" aria-labelledby="overview">
 <h2 id="overview">Overview</h2>
 <p class="cs-lead">Raumfinder Desk is the landlord side of the Raumfinder ecosystem: one web platform that guides landlords through the whole rental process, while the Raumfinder app serves tenants.</p>
 </section>
 
-<!-- 5. challenge / role / outcome -->
+<!-- 4. challenge / role / outcome -->
 <div class="cs-row" data-cols="3 3 1">
 <section class="cell cell-light cs-text">
 <h3>The challenge.</h3>

@@ -5,6 +5,8 @@
 
    Markup hooks:
      data-cols="6 3 2"  on a .cs-row → cells per line on desktop / tablet / phone, equal widths in whole grid cells
+     data-span="9 0 0"  optional: the row's width in grid cells per mode (0 = the whole frame)
+     data-intro         on the intro: the metadata row sits beside the text (bottom right, on the frame line) when there is room
      data-hdr           on the header nav (logo + three links, sized like the compact main header)
      data-ft-h          on the footer column whose min-height is one footer cell (as on the main page)
    Header line colours: tone.js. */
@@ -27,9 +29,11 @@
 
   function layoutRow(row, G) {
     const per = row.dataset.cols.split(/\s+/).map(Number)[mode(G)] || 1;
+    const span = row.dataset.span ? row.dataset.span.split(/\s+/).map(Number)[mode(G)] || 0 : 0;
+    const n = span || G.n;
     const cells = Array.from(row.children);
     const lines = Math.ceil(cells.length / per);
-    const b = (i) => Math.round(G.n * i / per);
+    const b = (i) => Math.round(n * i / per);
     cells.forEach((el, i) => {
       const line = Math.floor(i / per), pos = i % per;
       const lastInLine = pos === per - 1 || i === cells.length - 1;
@@ -58,10 +62,24 @@
     }
   }
 
+  // intro: on desktop the metadata block is 9 grid cells wide, its right and bottom borders on the frame's right line and the
+  // intro's bottom line; on tablets and phones it spans the frame under the text (styles in case.css)
+  function layoutIntro(intro, G) {
+    const meta = intro.querySelector('.cs-metas');
+    const side = mode(G) === 0;
+    intro.classList.toggle('is-side', side);
+    if (!meta) return;
+    const span = Number((meta.dataset.span || '').split(/\s+/)[0]) || 9;
+    meta.style.flex = side ? '0 0 ' + px(G, span, 1) : '';
+    meta.style.margin = side ? '0 -1px -1px 0' : '';
+  }
+
   function layout() {
     const G = grid();
     root.style.setProperty('--c', G.c.toFixed(2) + 'px');
     document.querySelectorAll('.cs-row[data-cols]').forEach((row) => layoutRow(row, G));
+    const intro = document.querySelector('[data-intro]');
+    if (intro) layoutIntro(intro, G);
     const nav = document.querySelector('[data-hdr]');
     if (nav) layoutHeader(nav, G);
     const ft = document.querySelector('[data-ft-h]');

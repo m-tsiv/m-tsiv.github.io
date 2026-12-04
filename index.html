@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name, UX/UI and brand designer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@900&amp;family=Unbounded:wght@900&amp;family=Archivo+Black&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div style="min-height: 100%; background-color: #ECF1F4; color: #2C423F; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.35; position: relative">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute">
+<filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.011 0.018" numOctaves="1" seed="4" result="noise"></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+</filter>
+</svg>
+
+<header style="position: sticky; top: 0; z-index: 50; height: 0">
+<nav aria-label="Main" data-on-mouseleave="close" data-tpl-style="display: flex; flex-wrap: {{ hdr.wrap }}; align-items: flex-start; padding: 20px var(--gutter) 0; max-width: 1800px; margin: 0 auto">
+<a href="#top" data-tpl-class="cell glass {{ gc }} rise {{ dark.logo }}" data-ref="setLogoEl" data-on-mouseenter="close" data-on-click="close" data-tpl-style="flex: 0 0 {{ hdr.logo }}; height: {{ hdr.logoH }}; padding: 4px 14px 0; margin: 0 -1px -1px 0; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: {{ hdr.logoFont }}; font-weight: 700; letter-spacing: -0.035em; line-height: 1.3; text-transform: uppercase; white-space: nowrap; transition: flex-basis 0.6s cubic-bezier(0.19, 1, 0.22, 1), height 0.6s cubic-bezier(0.19, 1, 0.22, 1), font-size 0.6s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.35s ease, --line 0.45s ease; --d: 100ms">MYKYTA TSIVKUNOV</a>
+
+<div data-tpl-class="{{ dark.work }}" data-ref="set_workEl" data-tpl-style="position: relative; flex: 0 0 {{ hdr.work }}; margin: 0 -1px -1px 0; transition: flex-basis 0.6s cubic-bezier(0.19, 1, 0.22, 1), --line 0.45s ease">
+<a href="#work" data-tpl-class="cell glass {{ gc }} {{ cls.work }} rise" data-tpl-aria-expanded="{{ o.work }}" data-on-mouseenter="openWork" data-on-focus="openWork" data-on-click="close" style="display: block; height: 40px; padding: 14.5px 12px 0; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 700; line-height: 1; text-transform: uppercase; --d: 180ms"><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Work</span></a>
+<div data-if="o.work" style="display: contents">
+<div style="position: absolute; top: 39px; left: 0; width: 100%; min-width: 240px; display: flex; flex-direction: column">
+<a href="#work" data-tpl-class="cell glass {{ gc }} drop-item" data-on-click="close" style="display: block; min-height: 68px; padding: 10px 12px; margin-bottom: -1px"><span style="display: block; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase">[Project name]</span><span style="display: block; margin-top: 3px; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; color: #4E5F5C">UX/UI Design, mobile app</span></a>
+<a href="#work" data-tpl-class="cell glass {{ gc }} drop-item" data-on-click="close" style="display: block; min-height: 68px; padding: 10px 12px; margin-bottom: -1px"><span style="display: block; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase">[Project name]</span><span style="display: block; margin-top: 3px; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; color: #4E5F5C">Brand Identity</span></a>
+<a href="#work" data-tpl-class="cell glass {{ gc }} drop-item" data-on-click="close" style="display: block; min-height: 68px; padding: 10px 12px"><span style="display: block; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase">[Project name]</span><span style="display: block; margin-top: 3px; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; color: #4E5F5C">Graphic Design, poster series</span></a>
+</div>
+</div>
+</div>
+
+<div data-tpl-class="{{ dark.offer }}" data-ref="set_offerEl" data-tpl-style="position: relative; flex: 0 0 {{ hdr.offer }}; margin: 0 -1px -1px 0; transition: flex-basis 0.6s cubic-bezier(0.19, 1, 0.22, 1), --line 0.45s ease">
+<a href="#offer" data-tpl-class="cell glass {{ gc }} {{ cls.offer }} rise" data-tpl-aria-expanded="{{ o.offer }}" data-on-mouseenter="openOffer" data-on-focus="openOffer" data-on-click="close" style="display: block; height: 40px; padding: 14.5px 12px 0; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 700; line-height: 1; text-transform: uppercase; --d: 240ms"><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">What I offer</span></a>
+<div data-if="o.offer" style="display: contents">
+<div style="position: absolute; top: 39px; left: 0; width: 100%; min-width: 240px; display: flex; flex-direction: column">
+<a href="#offer" data-tpl-class="cell glass {{ gc }} drop-item" data-on-click="pickUxClose" style="display: block; min-height: 68px; padding: 10px 12px; margin-bottom: -1px"><span style="display: block; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase">UX/UI Design</span><span style="display: block; margin-top: 3px; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; color: #4E5F5C">Websites, apps and product interfaces</span></a>
+<a href="#offer" data-tpl-class="cell glass {{ gc }} drop-item" data-on-click="pickBrandClose" style="display: block; min-height: 68px; padding: 10px 12px; margin-bottom: -1px"><span style="display: block; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase">Brand Identity</span><span style="display: block; margin-top: 3px; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; color: #4E5F5C">Logo, type, color and guidelines</span></a>
+<a href="#offer" data-tpl-class="cell glass {{ gc }} drop-item" data-on-click="pickGraphicClose" style="display: block; min-height: 68px; padding: 10px 12px"><span style="display: block; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase">Graphic Design</span><span style="display: block; margin-top: 3px; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; color: #4E5F5C">Print, packaging and editorial</span></a>
+</div>
+</div>
+</div>
+
+<div data-tpl-class="{{ dark.contact }}" data-ref="set_contactEl" data-tpl-style="position: relative; flex: 0 0 {{ hdr.contact }}; margin: 0 0 -1px 0; transition: flex-basis 0.6s cubic-bezier(0.19, 1, 0.22, 1), --line 0.45s ease">
+<a href="#contact" data-tpl-class="cell glass {{ gc }} {{ cls.contact }} rise" data-tpl-aria-expanded="{{ o.contact }}" data-on-mouseenter="openContact" data-on-focus="openContact" data-on-click="close" style="display: block; height: 40px; padding: 14.5px 12px 0; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 700; line-height: 1; text-transform: uppercase; --d: 300ms"><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Contact</span></a>
+<div data-if="o.contact" style="display: contents">
+<div style="position: absolute; top: 39px; right: 0; width: 100%; min-width: 240px; display: flex; flex-direction: column">
+<a data-tpl-href="{{ cv.href }}" data-tpl-class="cell glass {{ gc }} drop-item" data-on-click="close" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; padding: 12px; margin-bottom: -1px; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase">Download CV (PDF)<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 2v7.5M3.8 6.5 7 9.7l3.2-3.2M2.5 12h9"></path></svg></a>
+<a href="mailto:tsivkunovmykyta@gmail.com" data-tpl-class="cell glass {{ gc }} drop-item" style="display: block; min-height: 68px; padding: 10px 12px; margin-bottom: -1px"><span style="display: block; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase">Email</span><span style="display: block; margin-top: 3px; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; color: #4E5F5C; overflow-wrap: anywhere">tsivkunovmykyta@gmail.com</span></a>
+<a href="tel:+491515874773" data-tpl-class="cell glass {{ gc }} drop-item" style="display: block; min-height: 68px; padding: 10px 12px; margin-bottom: -1px"><span style="display: block; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase">Phone</span><span style="display: block; margin-top: 3px; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; color: #4E5F5C; overflow-wrap: anywhere">+49 1515 87 477 3</span></a>
+<a href="https://www.linkedin.com/in/mykyta-tsivkunov" target="_blank" rel="noopener" data-tpl-class="cell glass {{ gc }} drop-item" data-on-click="close" style="display: block; min-height: 44px; padding: 12px; margin-bottom: -1px; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase">LinkedIn</a>
+<a href="https://www.behance.net/tsivkunov" target="_blank" rel="noopener" data-tpl-class="cell glass {{ gc }} drop-item" data-on-click="close" style="display: block; min-height: 44px; padding: 12px; font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase">Behance</a>
+</div>
+</div>
+</div>
+</nav>
+</header>
+
+<main>
+<section id="top" class="mg-hero" data-ref="setHero" data-on-pointermove="mgMove" data-on-pointerdown="mgMove" data-on-pointerleave="mgLeave" data-on-pointerup="mgUp">
+<div class="mg-bg" aria-hidden="true">
+<div class="mg-blob mg-b1" style="opacity: 0.34; border-radius: 50%; background-color: #F9FFF5; width: 442px; height: 638px; top: 697px"></div><div class="mg-blob mg-b2" style="width: 861px; left: 27%; height: 966px"></div><div class="mg-blob mg-b3" style="height: 521px; top: 1000px; left: 18%; width: 561px; background-color: #2C7A55; opacity: 0.69"></div>
+<div class="mg-blob mg-b4" style="opacity: 0.62; background-color: #95C6A8; height: 580px; width: 530px; left: 1500px; top: -10%"></div><div class="mg-blob mg-b5" style="width: 541px; left: 1050px; height: 595px; top: 400px"></div><div class="mg-blob mg-b5" style="width: 446px; left: 1700px; height: 492px; top: 815px; background-color: #1C5640; opacity: 0.7"></div><div class="mg-blob mg-b5" style="width: 540px; left: 1300px; height: 596px; top: 1000px; background-color: #ACCDB9; opacity: 0.45"></div><div class="mg-blob mg-b5" style="width: 487px; left: 160px; height: 443px; top: 962px; background-color: #12603B; opacity: 0.75"></div>
+</div>
+<canvas class="mg-canvas" data-ref="setCanvas" aria-hidden="true"></canvas>
+<canvas class="ht-canvas" data-ref="setHt" aria-hidden="true"></canvas>
+<h1 class="sr-only"><span data-text="ht.line1"></span> <span data-text="ht.line2"></span></h1>
+<div class="mg-copy" data-ref="setInfo">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 28px">
+<p style="margin: 0; font-weight: 300; font-size: clamp(18px, 1.9vw, 26px)">UX/UI Designer</p>
+<div class="mg-pills">
+<span class="mg-pill" style="font-weight: 400; font-size: clamp(18px, 1.85vw, 25px); padding: 6px 20px 8px">Figma</span>
+<span class="mg-pill" style="font-weight: 400; font-size: clamp(18px, 1.85vw, 25px); padding: 6px 20px 8px">Adobe CC</span>
+<span class="mg-pill" style="font-weight: 400; font-size: clamp(18px, 1.85vw, 25px); padding: 6px 20px 8px">AI Tools</span>
+</div>
+</div>
+<p style="margin: 18px 0 0; font-weight: 300; font-size: clamp(18px, 1.9vw, 26px)">Augsburg, Germany&nbsp; &nbsp; &nbsp;Available from January 2027&nbsp; &nbsp; &nbsp;Full-time</p>
+</div>
+</section>
+
+<section id="work" style="background-color: #2c423f; color: #F2F0EF">
+<div style="max-width: 1800px; margin: 0 auto; padding: 0 var(--gutter)">
+<div class="cell cell-light no-top" style="margin: 0 0 -1px 0; padding: 112px 20px 40px">
+<h2 style="margin: 0; font-size: clamp(48px, 6.5vw, 104px); font-weight: 600; line-height: 0.95; letter-spacing: -0.01em; color: #F2F0EF">Selected Works</h2>
+<p style="margin: 20px 0 0; max-width: 30em; font-size: clamp(22px, 2.1vw, 30px); font-weight: 500; line-height: 1.15; letter-spacing: -0.005em; color: #F2F0EF">A selection of recent projects in UX/UI under one ecosystem "Raumfinder" - Desk, App and Landing Page.</p>
+</div>
+<a href="#work" class="card" data-tpl-style="display: flex; flex-wrap: {{ wk.wrap }}; color: #F2F0EF">
+<div class="cell cell-light" data-tpl-style="flex: 0 0 {{ wk.textA }}; order: {{ wk.textOrder }}; margin: {{ wk.firstMargin }}; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 12px"><div style="font-size: clamp(24px, 2.2vw, 32px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: #F2F0EF">Raumfinder Desk</div><div style="font-size: 14px; font-weight: 500; color: #F2F0EF">Web platform · PropTech</div><p style="margin: 0; max-width: 30em; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.55; color: #C3CBC9">A platform for landlords to publish listings, handle applications and choose the right tenant in one place. I designed the full flow: creating listings, accepting or declining applications, shortlisting candidates and inviting them to viewings. A daily dashboard shows today's tasks and AI assistant tips, and a statistics section gives an overview of performance for any selected period.<br></p></div>
+<div class="cell cell-light" data-tpl-style="flex: 0 0 {{ wk.imgB }}; margin: {{ wk.imgBMargin }}; background-color: transparent; background-image: none"><div style="position: relative; aspect-ratio: 4 / 3; overflow: hidden"><img class="art" src="assets/img/raumfinder-desk.webp" alt="" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"></div></div>
+</a>
+<div aria-hidden="true" style="height: 40px; border-left: 1px solid #F2F0EF; border-right: 1px solid #F2F0EF"></div>
+<a href="#work" class="card" data-tpl-style="display: flex; flex-wrap: {{ wk.wrap }}; color: #F2F0EF">
+<div class="cell cell-light" data-tpl-style="flex: 0 0 {{ wk.imgA }}; margin: {{ wk.firstMargin }}"><div style="position: relative; aspect-ratio: 4 / 3; overflow: hidden"><img class="art" src="assets/img/raumfinder-app.webp" alt="" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"></div></div>
+<div class="cell cell-light" data-tpl-style="flex: 0 0 {{ wk.textB }}; order: 0; margin: 0; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 12px"><div style="font-size: clamp(24px, 2.2vw, 32px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: #F2F0EF">Raumfinder App</div><div style="font-size: 14px; font-weight: 500; color: #F2F0EF">Mobile app · PropTech</div><p style="margin: 0; max-width: 30em; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.55; color: #C3CBC9">A mobile app for people searching for an apartment, built as the tenant side of the Raumfinder ecosystem. I designed the search with filters, listing details and the viewing request flow, so applying for a flat takes a few taps instead of long email threads. Requests land directly in the landlord platform, which connects both sides of the process.&nbsp;</p></div>
+</a>
+<div aria-hidden="true" style="height: 40px; border-left: 1px solid #F2F0EF; border-right: 1px solid #F2F0EF"></div>
+<a href="#work" class="card" data-tpl-style="display: flex; flex-wrap: {{ wk.wrap }}; color: #F2F0EF">
+<div class="cell cell-light" data-tpl-style="flex: 0 0 {{ wk.textA }}; order: {{ wk.textOrder }}; margin: {{ wk.firstMargin }}; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 12px"><div style="font-size: clamp(24px, 2.2vw, 32px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: #F2F0EF">Raumfinder Landing Page</div><div style="font-size: 14px; font-weight: 500; color: #F2F0EF">Landing page · PropTech</div><p style="margin: 0; max-width: 30em; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.55; color: #C3CBC9">A landing page with one goal: turn visitors into app downloads. I defined the page structure and message hierarchy, and designed the visuals and the call to action so the value of the app is clear within the first screen. It completes the Raumfinder ecosystem as the entry point for new users.</p></div>
+<div class="cell cell-light" data-tpl-style="flex: 0 0 {{ wk.imgB }}; margin: {{ wk.imgBMargin }}"><div style="position: relative; aspect-ratio: 4 / 3; overflow: hidden"><img class="art" src="assets/img/raumfinder-landing.webp" alt="" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"></div></div>
+</a>
+<div aria-hidden="true" style="height: 120px; border-left: 1px solid #F2F0EF; border-right: 1px solid #F2F0EF"></div>
+</div>
+</section>
+
+<section id="offer" style="background-color: #2c423f; color: #F2F0EF">
+<div style="max-width: 1800px; margin: 0 auto; padding: 0 var(--gutter)">
+<div class="cell cell-light no-top" style="margin: 0 0 -1px 0; padding: 112px 20px 40px">
+<h2 style="margin: 0; font-size: clamp(48px, 6.5vw, 104px); font-weight: 600; line-height: 0.95; letter-spacing: -0.01em; color: #F2F0EF">What I offer</h2>
+<p style="margin: 20px 0 0; max-width: 30em; font-size: clamp(22px, 2.1vw, 30px); font-weight: 500; line-height: 1.15; letter-spacing: -0.015em; color: #F2F0EF">Three disciplines with one way of working: understand the problem, build a system, then refine every detail.</p>
+</div>
+<div data-tpl-style="display: flex; flex-wrap: {{ wk.wrap }}">
+<div class="cell cell-light" data-tpl-style="flex: 0 0 {{ wk.imgA }}; margin: {{ wk.firstMargin }}">
+<div aria-hidden="true" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden">
+<div data-if="svc.ux" style="display: contents">
+<div class="swap" style="position: absolute; inset: 0; background-color: #D0DBE4; background-image: linear-gradient(to right, rgba(44, 66, 63, 0.08) 1px, transparent 1px); background-size: calc(100% / 8) 100%; display: flex; align-items: center; justify-content: center; gap: 4%; padding: 6%">
+<span style="display: flex; flex-direction: column; gap: 8px; width: 22%; aspect-ratio: 9 / 18; background-color: #ECF1F4; border: 1px solid #2C423F; padding: 10px"><span style="height: 8px; width: 60%; background-color: #2C423F"></span><span style="flex: 1; background-color: #D0DBE4"></span><span style="height: 22px; background-color: #2C423F"></span></span>
+<span style="display: flex; flex-direction: column; gap: 8px; width: 22%; aspect-ratio: 9 / 18; background-color: #ECF1F4; border: 1px solid #2C423F; padding: 10px; transform: translateY(-6%)"><span style="height: 8px; width: 40%; background-color: #2C423F"></span><span data-tpl-style="height: 40%; background-color: {{ accent }}"></span><span style="height: 6px; width: 80%; background-color: #908272"></span><span style="height: 6px; width: 70%; background-color: #908272"></span></span>
+<span style="display: flex; flex-direction: column; gap: 8px; width: 22%; aspect-ratio: 9 / 18; background-color: #ECF1F4; border: 1px solid #2C423F; padding: 10px"><span style="height: 8px; width: 50%; background-color: #2C423F"></span><span style="height: 30px; border: 1px solid #2C423F"></span><span style="height: 30px; border: 1px solid #2C423F"></span><span style="height: 30px; border: 1px solid #2C423F"></span></span>
+</div>
+</div>
+<div data-if="svc.brand" style="display: contents">
+<div class="swap" data-tpl-style="position: absolute; inset: 0; background-color: {{ brand }}; display: flex; flex-direction: column; justify-content: space-between; padding: 28px">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(110px, 13vw, 220px); line-height: 0.85; letter-spacing: -0.04em; color: #ECF1F4">Aa</span>
+<span style="display: flex; gap: 0"><span style="flex: 1; height: 72px; background-color: #F2F0EF"></span><span data-tpl-style="flex: 1; height: 72px; background-color: {{ accent }}"></span><span style="flex: 1; height: 72px; background-color: #908272"></span><span style="flex: 1; height: 72px; background-color: #2C423F"></span></span>
+</div>
+</div>
+<div data-if="svc.graphic" style="display: contents">
+<div class="swap" style="position: absolute; inset: 0; background-color: #908272; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 28px; align-items: center">
+<span style="display: flex; align-items: flex-end; aspect-ratio: 3 / 4; background-color: #ECF1F4; padding: 10%"><span data-tpl-style="width: 100%; aspect-ratio: 1; border-radius: 50%; background-color: {{ accent }}"></span></span>
+<span style="display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 3 / 4; background-color: #2C423F; padding: 10%"><span style="height: 40%; background-color: #ECF1F4"></span><span style="height: 8px; width: 60%; background-color: #D0DBE4"></span></span>
+<span style="display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 4; background-color: #ECF1F4; font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(48px, 5vw, 88px); line-height: 1">&amp;</span>
+</div>
+</div>
+</div>
+</div>
+<div data-tpl-style="flex: 0 0 {{ wk.textB }}; display: flex; flex-direction: column">
+<div class="cell cell-light" style="margin-bottom: -1px">
+<button type="button" data-on-click="pickUx" data-tpl-aria-expanded="{{ svc.ux }}" style="display: flex; width: 100%; justify-content: space-between; align-items: center; min-height: 44px; padding: 12px 20px; border: 0; background: transparent; color: #F2F0EF; font: 600 15px/1.3 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; text-align: left; cursor: pointer"><span>UX/UI Design</span><span aria-hidden="true" style="font-size: 18px; font-weight: 400"><span data-text="sign.ux"></span></span></button>
+<div data-if="svc.ux" style="display: contents">
+<div class="swap" style="padding: 0 20px 20px">
+<p style="margin: 0 0 14px; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.55; color: #C3CBC9">Websites, apps and product interfaces built around real user flows, from research and wireframes to a tested prototype and a design system ready for developers.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">
+<li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 5px; height: 5px; background-color: #F2F0EF; flex-shrink: 0"></span>User research and flows</li>
+<li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 5px; height: 5px; background-color: #F2F0EF; flex-shrink: 0"></span>Wireframes and prototypes</li>
+<li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 5px; height: 5px; background-color: #F2F0EF; flex-shrink: 0"></span>Interface design</li>
+<li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 5px; height: 5px; background-color: #F2F0EF; flex-shrink: 0"></span>Design system and developer handoff</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cell cell-light" style="margin-bottom: -1px">
+<button type="button" data-on-click="pickBrand" data-tpl-aria-expanded="{{ svc.brand }}" style="display: flex; width: 100%; justify-content: space-between; align-items: center; min-height: 44px; padding: 12px 20px; border: 0; background: transparent; color: #F2F0EF; font: 600 15px/1.3 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; text-align: left; cursor: pointer"><span>Brand Identity</span><span aria-hidden="true" style="font-size: 18px; font-weight: 400"><span data-text="sign.brand"></span></span></button>
+<div data-if="svc.brand" style="display: contents">
+<div class="swap" style="padding: 0 20px 20px">
+<p style="margin: 0 0 14px; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.55; color: #C3CBC9">Visual identities that stay consistent wherever they appear: logo, type, color and the rules that hold them together.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">
+<li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 5px; height: 5px; background-color: #F2F0EF; flex-shrink: 0"></span>Logo and wordmark</li>
+<li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 5px; height: 5px; background-color: #F2F0EF; flex-shrink: 0"></span>Type and color system</li>
+<li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 5px; height: 5px; background-color: #F2F0EF; flex-shrink: 0"></span>Brand guidelines</li>
+<li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 5px; height: 5px; background-color: #F2F0EF; flex-shrink: 0"></span>Launch assets</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cell cell-light" style="margin-bottom: -1px">
+<button type="button" data-on-click="pickGraphic" data-tpl-aria-expanded="{{ svc.graphic }}" style="display: flex; width: 100%; justify-content: space-between; align-items: center; min-height: 44px; padding: 12px 20px; border: 0; background: transparent; color: #F2F0EF; font: 600 15px/1.3 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; text-align: left; cursor: pointer"><span>Graphic Design</span><span aria-hidden="true" style="font-size: 18px; font-weight: 400"><span data-text="sign.graphic"></span></span></button>
+<div data-if="svc.graphic" style="display: contents">
+<div class="swap" style="padding: 0 20px 20px">
+<p style="margin: 0 0 14px; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.55; color: #C3CBC9">Layouts for print and screen, from posters and packaging to editorial spreads and social media templates.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">
+<li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 5px; height: 5px; background-color: #F2F0EF; flex-shrink: 0"></span>Posters and print</li>
+<li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 5px; height: 5px; background-color: #F2F0EF; flex-shrink: 0"></span>Packaging</li>
+<li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 5px; height: 5px; background-color: #F2F0EF; flex-shrink: 0"></span>Editorial layouts</li>
+<li style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 5px; height: 5px; background-color: #F2F0EF; flex-shrink: 0"></span>Social media templates</li>
+</ul>
+</div>
+</div>
+</div>
+<div aria-hidden="true" style="flex: 1; border-right: 1px solid #F2F0EF"></div>
+</div>
+</div>
+<div aria-hidden="true" style="height: 120px; margin-top: -1px; border-left: 1px solid #F2F0EF; border-right: 1px solid #F2F0EF"></div>
+</div>
+</section>
+
+<section id="contact" data-ref="setContact" style="background-color: #D6E0E8">
+<div style="max-width: 1800px; margin: 0 auto; padding: 0 var(--gutter)">
+<div class="cell" style="margin: 0 0 -1px 0; padding: 112px 20px 40px">
+<h2 style="margin: 0; font-size: clamp(56px, 10vw, 126px); font-weight: 600; line-height: 0.78; letter-spacing: -0.04em; text-align: left; font-family: Space Grotesk, sans-serif">LET´S WORK TOGETHER</h2>
+</div>
+<div data-tpl-style="display: flex; flex-wrap: {{ ct.wrap }}">
+<div id="cv" class="cell" data-tpl-style="flex: 0 0 {{ ct.left }}; margin: {{ ct.leftMargin }}; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 20px">
+
+<h2 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em">Hiring a UX/UI designer?</h2>
+<p style="margin: 0; max-width: 26em; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.55; color: #3A504C">I am looking for a full-time position in a product or design team in Germany. Download my CV, or contact me directly by email, on LinkedIn or by phone.</p>
+<a data-tpl-href="{{ cv.href }}" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 12px; min-height: 52px; padding: 14px 20px; background-color: #2C423F; color: #F2F0EF; font-size: 15px; font-weight: 600; padding-right: 26px; border-radius: 26px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="width: 24px; height: 24px"><path d="M7 2v7.5M3.8 6.5 7 9.7l3.2-3.2M2.5 12h9"></path></svg><span style="height: 18px">Download CV (PDF)</span></a>
+<dl style="margin: 0; font-size: 14px; border-bottom: 1px solid rgba(44, 66, 63, 0.25)">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid rgba(44, 66, 63, 0.25)"><dt style="font-weight: 600">Looking for</dt><dd style="margin: 0; text-align: right; color: #3A504C">Full-time UX/UI role (Vollzeit)</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid rgba(44, 66, 63, 0.25)"><dt style="font-weight: 600">Location</dt><dd style="margin: 0; text-align: right; color: #3A504C">Augsburg, Germany</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid rgba(44, 66, 63, 0.25)"><dt style="font-weight: 600">Available from</dt><dd style="margin: 0; text-align: right; color: #3A504C">January 2027</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid rgba(44, 66, 63, 0.25)"><dt style="font-weight: 600">Languages</dt><dd style="margin: 0; text-align: right; color: #3A504C">German B2, English B2</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid rgba(44, 66, 63, 0.25)"><dt style="font-weight: 600">Work permit in Germny</dt><dd style="margin: 0; text-align: right; color: #3A504C">Unrestricted</dd></div>
+</dl>
+</div>
+<div data-tpl-style="flex: 0 0 {{ ct.right }}; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap">
+<a href="mailto:tsivkunovmykyta@gmail.com" class="cell" aria-label="Email: tsivkunovmykyta@gmail.com" data-tpl-style="flex: 0 0 {{ ct.c1 }}; margin: {{ ct.m1 }}; min-height: 140px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; color: #2C423F"><svg viewBox="0 0 256.18 179.997" width="46" height="32" aria-hidden="true" style="display: block"><path d="M230.106 15.08 C205.612 40.057 180.696 64.634 156.006 89.418 C150.037 95.41 144.07 101.405 138.094 107.391 C135.188 110.301 132.609 113.736 128.116 113.721 C123.627 113.705 121.063 110.271 118.159 107.353 C112.191 101.359 106.221 95.367 100.246 89.38 C75.538 64.625 50.852 39.847 26.158 15.079 Z" fill="#D6E0E8"></path><path d="M90.263 100.643 C95.37 105.742 100.45 110.868 105.552 115.972 C109.18 119.602 112.636 123.819 117.282 126.177 C124.713 129.949 134.439 129.623 141.343 124.789 C145.613 121.798 149.195 117.578 152.833 113.865 C157.188 109.42 161.62 105.045 166.023 100.647 L230.11 164.929 L26.16 164.929 Z" fill="#D6E0E8"></path><path d="M0.421 19.377 C1.272 10.549 8.484 2.953 16.912 0.798 C21.005 -0.249 25.534 0.254 29.731 0.254 L52.731 0.254 L187.858 0.254 L221.234 0.254 C226.354 0.254 231.904 -0.355 236.978 0.313 C239.462 0.641 241.862 1.437 244.078 2.596 C259.127 10.46 255.887 28.394 255.887 42.563 L255.887 123.565 L255.887 148.815 C255.887 152.722 256.337 156.937 255.829 160.81 C254.569 170.431 246.622 178.235 237.101 179.676 C232.668 180.347 227.717 179.754 223.233 179.754 L203.733 179.754 L66.98 179.754 L34.605 179.754 C29.643 179.754 24.279 180.336 19.36 179.699 C16.667 179.351 13.943 178.431 11.595 177.07 C-3.221 168.482 0.387 150.756 0.387 136.251 L0.387 57.25 L0.387 31.874 C0.387 27.764 0.027 23.468 0.421 19.377 Z M230.106 15.08 L26.158 15.079 C50.852 39.847 75.538 64.625 100.246 89.38 C106.221 95.367 112.191 101.359 118.159 107.353 C121.063 110.271 123.627 113.705 128.116 113.721 C132.609 113.736 135.188 110.301 138.094 107.391 C144.07 101.405 150.037 95.41 156.006 89.418 C180.696 64.634 205.612 40.057 230.106 15.08 Z M15.203 25.278 L15.202 154.723 L79.684 90.002 Z M241.07 25.299 L176.61 90.001 L241.07 154.715 Z M90.263 100.643 L26.16 164.929 L230.11 164.929 L166.023 100.647 C161.62 105.045 157.188 109.42 152.833 113.865 C149.195 117.578 145.613 121.798 141.343 124.789 C134.439 129.623 124.713 129.949 117.282 126.177 C112.636 123.819 109.18 119.602 105.552 115.972 C100.45 110.868 95.37 105.742 90.263 100.643 Z" fill="currentColor"></path></svg><span style="font-size: 18px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; overflow-wrap: break-word">tsivkunovmykyta@<wbr>gmail.com</span></a>
+<a href="https://www.linkedin.com/in/mykyta-tsivkunov" target="_blank" rel="noopener" class="cell" aria-label="LinkedIn: linkedin.com/in/mykyta-tsivkunov" data-tpl-style="flex: 0 0 {{ ct.c2 }}; margin: {{ ct.m2 }}; min-height: 140px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; color: #2C423F"><svg viewBox="0 0 256.196 256.049" width="32" height="32" aria-hidden="true" style="display: block"><path d="M0.363 11.103 C0.97 6.442 4.754 2.373 9.091 0.851 C13.328 -0.635 18.935 0.276 23.386 0.276 L55.638 0.276 L196.645 0.276 L229.772 0.276 C234.716 0.276 240.121 -0.345 245.017 0.326 C246.804 0.572 248.583 1.375 250.07 2.373 C256.462 6.667 255.818 13.458 255.818 20.25 L255.818 61.127 L255.818 186.259 L255.818 227.761 C255.818 233.033 256.731 240.196 255.718 245.249 C254.807 249.793 251.453 253.614 247.1 255.174 C242.871 256.69 237.261 255.776 232.81 255.776 L200.683 255.776 L57.175 255.776 L25.424 255.776 C20.794 255.776 15.627 256.425 11.056 255.715 C8.812 255.367 6.647 254.254 4.921 252.805 C-0.67 248.11 0.318 241.288 0.318 234.735 L0.318 192.732 L0.318 70.726 L0.318 29.974 C0.318 23.842 -0.427 17.18 0.363 11.103 Z M26.607 51.276 C26.684 61.829 33.546 71.132 43.605 74.321 C53.665 77.509 64.634 73.858 70.775 65.276 C76.916 56.694 76.832 45.134 70.568 36.641 C64.304 28.149 53.284 24.656 43.271 27.989 C33.259 31.322 26.531 40.724 26.607 51.276 Z M138.721 94.003 L98.389 94.003 L98.389 229.317 L140.409 229.317 L140.409 175.257 C140.409 165.023 139.369 153.143 142.73 143.348 C144.136 139.251 146.147 135.439 149.516 132.613 C156.906 126.415 171.785 125.532 179.318 131.909 C187.4 138.75 187.422 151.266 187.51 160.956 C187.715 183.739 187.535 206.532 187.535 229.317 L229.547 229.317 L229.547 161.924 C229.547 145.119 229.823 126.942 221.726 111.681 C218.528 105.655 213.734 100.578 207.849 97.121 C193.581 88.739 170.878 88.428 156.284 96.062 C149.117 99.81 143.445 105.435 139.36 112.368 C139.154 112.335 138.948 112.307 138.743 112.276 Z M71.992 94.003 L29.942 94.003 L29.942 229.317 L71.992 229.317 Z" fill="currentColor"></path></svg><span style="font-size: 18px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; overflow-wrap: break-word">linkedin.com/in/mykyta-tsivkunov</span></a>
+<a href="tel:+491515874773" class="cell" aria-label="Phone: +49 1515 87 477 3" data-tpl-style="flex: 0 0 {{ ct.c3 }}; margin: {{ ct.m3 }}; min-height: 140px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; color: #2C423F"><svg viewBox="0 0 255.121 255.965" width="32" height="32" aria-hidden="true" style="display: block; overflow: visible"><path d="M82.801 97.154 C84.841 101.367 86.905 105.517 89.37 109.505 C94.338 117.541 100.385 124.927 106.687 131.94 C118.513 145.101 131.832 157.216 146.881 166.615 C150.467 168.855 154.356 170.683 158.081 172.677 C162.137 168.652 166.165 164.6 170.205 160.56 C176.838 153.927 183.602 146.12 193.605 145.265 C204.931 144.297 211.125 150.211 218.536 157.622 C221.925 161.01 225.316 164.396 228.705 167.785 C232.506 171.586 236.304 175.39 240.111 179.186 C246.12 185.178 252.726 190.984 254.564 199.675 C257.68 214.409 247.117 223.396 237.71 232.614 C233.519 236.721 229.781 241.316 225.454 245.274 C219.957 250.303 213.071 253.619 205.802 255.116 C200.22 256.266 194.505 256.088 188.875 255.519 C170.687 253.681 153.203 246.755 137.098 238.367 C126.004 232.589 115.203 226.306 104.939 219.136 C80.335 201.95 58.839 180.439 40.923 156.413 C32.451 145.052 24.696 133.163 18.248 120.53 C6.484 97.482 -9.94 57.061 7.826 33.492 C12.274 27.59 17.919 22.584 23.133 17.37 C30.444 10.059 37.751 1.199 48.762 0.128 C60.958 -1.058 67.816 6.188 75.742 14.02 C81.434 19.643 87.031 25.36 92.688 31.018 C97.043 35.373 101.574 39.6 105.453 44.396 C109.27 49.115 111.057 55.629 110.5 61.619 C109.605 71.225 102.311 77.902 95.918 84.333 C91.603 88.673 87.189 92.889 82.801 97.154 Z M13.071 59.258 C12.754 79.412 24.062 104.902 33.961 122.205 C60.26 168.176 100.162 206.043 147.747 229.331 C163.217 236.901 192.293 248.113 208.999 240.739 C216.637 237.368 221.438 230.559 227.231 224.864 C229.37 222.761 231.494 220.642 233.615 218.52 C237.379 214.753 242.094 210.547 242.042 204.745 C241.989 198.792 237.154 194.768 233.287 190.901 C224.801 182.416 216.309 173.936 207.805 165.47 C203.017 160.703 198.828 156.548 191.608 159.312 C187.372 160.934 184.117 165.182 180.996 168.303 C177.342 171.956 173.69 175.611 170.031 179.259 C166.714 182.567 163.678 186.199 158.644 186.426 C154.461 186.614 150.509 183.514 146.983 181.66 C137.248 176.539 128.23 170.146 119.813 163.06 C104.112 149.842 90.181 134.416 78.847 117.31 C75.489 112.242 68.848 101.103 69.343 95.095 C69.691 90.873 73.543 87.946 76.383 85.275 C79.846 82.019 83.214 78.679 86.569 75.312 C90.41 71.457 95.792 67.326 97.171 61.81 C98.043 58.318 96.79 54.913 94.781 52.072 C92.21 48.436 88.242 45.153 85.08 41.991 C78.951 35.862 72.87 29.687 66.718 23.583 C62.976 19.87 58.988 14.557 53.59 13.332 C46.144 11.643 40.91 18.017 36.237 22.691 L26.426 32.502 C22.464 36.463 18.269 40.369 15.832 45.513 C13.825 49.749 13.144 54.615 13.071 59.258 Z" fill="currentColor" stroke="currentColor" stroke-width="14" stroke-linejoin="round"></path></svg><span style="font-size: 18px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; overflow-wrap: break-word">+49 1515 87 477 3</span></a>
+<a href="https://www.behance.net/tsivkunov" target="_blank" rel="noopener" class="cell" aria-label="Behance: behance.net/tsivkunov" data-tpl-style="flex: 0 0 {{ ct.c4 }}; margin: {{ ct.m4 }}; min-height: 140px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; color: #2C423F"><svg viewBox="0 0 256.058 256.005" width="32" height="32" aria-hidden="true" style="display: block"><path d="M112.206 122.68 C118.469 125.012 124.262 128.799 127.579 134.759 C129.463 138.144 129.842 141.958 129.981 145.758 C130.417 157.68 126.828 165.424 116.224 171.352 C106.695 176.678 96.852 176.261 86.303 176.261 L47.986 176.261 L47.986 77.945 L86.738 77.945 C95.414 77.945 104.06 77.286 112.207 80.845 C121.267 84.803 125.918 92.405 125.568 102.215 C125.421 106.331 124.36 110.452 122.211 113.985 C119.622 118.24 116.238 120.108 112.206 122.68 Z M69.613 117.445 L83.228 117.445 C88.606 117.445 94.516 118.158 99.454 115.587 C106.761 111.781 106.544 100.478 99.363 96.7 C94.496 94.14 88.559 94.895 83.253 94.895 L69.613 94.895 Z M69.613 159.579 L84.64 159.579 C90.221 159.579 96.19 160.211 101.406 157.81 C110.571 153.591 111.433 140.041 102.507 135.042 C96.945 131.926 90.25 132.694 84.126 132.694 L69.613 132.694 Z" fill="#D6E0E8"></path><path d="M207.763 145.561 L156.185 145.561 C156.192 148.208 156.42 150.769 157.385 153.261 C161.23 163.193 173.897 166.408 182.728 161.167 C185.638 159.44 187.723 156.995 189.478 154.146 L206.315 154.146 C204.547 159.755 202.045 164.855 197.781 169.006 C186.082 180.394 164.625 180.838 151.547 171.746 C139.544 163.401 134.15 147.826 136.594 133.659 C140.996 108.154 169.661 93.491 191.755 108.841 C204.248 117.52 208.704 130.878 207.763 145.561 Z M187.922 132.98 C184.323 112.501 159.608 112.488 156.196 132.98 Z" fill="#D6E0E8"></path><path d="M0.26 20.47 C1.159 11.103 8.914 2.902 17.927 0.759 C21.893 -0.184 26.196 0.253 30.251 0.253 L51.377 0.253 L190.506 0.253 L221.508 0.253 C226.151 0.253 231.287 -0.367 235.875 0.334 C239.388 0.87 242.741 2.184 245.67 4.197 C250.239 7.337 253.556 12.021 255.056 17.351 C256.432 22.245 255.726 27.861 255.726 32.904 L255.726 62.155 L255.726 179.284 L255.726 218.16 C255.726 223.878 256.525 230.258 255.642 235.903 C254.064 245.995 245.97 254.201 235.817 255.68 C231.689 256.281 227.12 255.753 222.948 255.753 L204.572 255.753 L63.068 255.753 L33.317 255.753 C28.991 255.753 24.085 256.396 19.828 255.626 C15.733 254.884 11.912 253.261 8.679 250.605 C4.842 247.453 2.029 243.104 0.787 238.292 C-0.497 233.312 0.226 227.587 0.226 222.474 L0.226 191.348 L0.226 75.594 L0.226 38.467 C0.226 32.551 -0.305 26.357 0.26 20.47 Z M191.967 84.378 L151.927 84.378 L151.927 94.328 L191.967 94.328 Z M112.206 122.68 C116.238 120.108 119.622 118.24 122.211 113.985 C124.36 110.452 125.421 106.331 125.568 102.215 C125.918 92.405 121.267 84.803 112.207 80.845 C104.06 77.286 95.414 77.945 86.738 77.945 L47.986 77.945 L47.986 176.261 L86.303 176.261 C96.852 176.261 106.695 176.678 116.224 171.352 C126.828 165.424 130.417 157.68 129.981 145.758 C129.842 141.958 129.463 138.144 127.579 134.759 C124.262 128.799 118.469 125.012 112.206 122.68 Z M207.763 145.561 C208.704 130.878 204.248 117.52 191.755 108.841 C169.661 93.491 140.996 108.154 136.594 133.659 C134.15 147.826 139.544 163.401 151.547 171.746 C164.625 180.838 186.082 180.394 197.781 169.006 C202.045 164.855 204.547 159.755 206.315 154.146 L189.478 154.146 C187.723 156.995 185.638 159.44 182.728 161.167 C173.897 166.408 161.23 163.193 157.385 153.261 C156.42 150.769 156.192 148.208 156.185 145.561 Z" fill="currentColor"></path><path d="M69.613 117.445 L69.613 94.895 L83.253 94.895 C88.559 94.895 94.496 94.14 99.363 96.7 C106.544 100.478 106.761 111.781 99.454 115.587 C94.516 118.158 88.606 117.445 83.228 117.445 Z" fill="currentColor"></path><path d="M187.922 132.98 L156.196 132.98 C159.608 112.488 184.323 112.501 187.922 132.98 Z" fill="currentColor"></path><path d="M69.613 159.579 L69.613 132.694 L84.126 132.694 C90.25 132.694 96.945 131.926 102.507 135.042 C111.433 140.041 110.571 153.591 101.406 157.81 C96.19 160.211 90.221 159.579 84.64 159.579 Z" fill="currentColor"></path></svg><span style="font-size: 18px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; overflow-wrap: break-word">behance.net/tsivkunov</span></a>
+</div>
+<div aria-hidden="true" style="flex: 1; border-right: 1px solid #2C423F"></div>
+</div>
+</div>
+<div aria-hidden="true" style="height: 120px; margin-top: -1px; border-left: 1px solid #2C423F; border-right: 1px solid #2C423F"></div>
+</div>
+</section>
+</main>
+
+<footer style="background-color: #D6E0E8">
+<div style="max-width: 1800px; margin: 0 auto; padding: 0 var(--gutter); font-size: 15px; font-weight: 500; line-height: 1.35">
+<div data-tpl-style="display: flex; flex-direction: column; min-height: {{ ft.h }}">
+<div aria-hidden="true" style="flex: 1; border-left: 1px solid #2C423F; border-right: 1px solid #2C423F"></div>
+<div style="display: flex; flex-wrap: wrap; margin-top: -1px">
+<div class="cell" data-tpl-style="flex: 0 0 {{ ft.a }}; margin: {{ ft.m1 }}; padding: 20px; font-family: 'Source Serif 4', Georgia, serif; color: #3A504C">UX/UI, brand and graphic design</div>
+<div class="cell" data-tpl-style="flex: 0 0 {{ ft.b }}; margin: {{ ft.m2 }}; padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px"><a href="#work">Work</a><a href="#offer">What I offer</a><a href="#contact">Contact</a></div>
+<div class="cell" data-tpl-style="flex: 0 0 {{ ft.c }}; margin: {{ ft.m3 }}; padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px"><a href="https://www.linkedin.com/in/mykyta-tsivkunov" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/tsivkunov" target="_blank" rel="noopener">Behance</a></div>
+<div class="cell" data-tpl-style="flex: 0 0 {{ ft.d }}; margin: {{ ft.m4 }}; padding: 20px">© 2027 MYKYTA TSIVKUNOV</div>
+</div>
+</div>
+<div aria-hidden="true" style="height: 28px; margin-top: -1px; border-left: 1px solid #2C423F; border-right: 1px solid #2C423F"></div>
+</div>
+</footer>
+
+<a data-tpl-href="{{ cv.href }}" data-tpl-class="cell glass {{ gc }} {{ dark.cv }}" data-ref="setCvEl" data-tpl-aria-hidden="{{ cvb.ariaHidden }}" data-tpl-tabindex="{{ cvb.tab }}" data-tpl-style="position: fixed; left: {{ cvb.left }}; top: {{ cvb.top }}; width: {{ cvb.width }}; height: {{ cvb.height }}; z-index: 40; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 14px; font-size: 20px; font-weight: 600; opacity: {{ cvb.opacity }}; filter: {{ cvb.filter }}; pointer-events: {{ cvb.pe }}; transition: opacity 0.5s ease, filter 0.5s ease, --line 0.45s ease; font-family: &quot;Colfax&quot;; border-style: solid"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="width: 28px; height: 28px"><path d="M7 2 L7 9.5 M3.022 6.5 L7 9.7 L10.978 6.5 M2.5 12 L11.5 12" style="stroke-width: 1.8px"></path></svg><span style="height: 27px; font-size: 24px">Download CV</span></a>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

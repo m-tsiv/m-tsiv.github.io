@@ -2,12 +2,9 @@
    Loaded after styles.css: reuses .cell, .cell-light, .glass, .rise and the fonts from there.
    --case-bg is the page colour; every case page can set its own on the .cs-page element. */
 
-/* --cs-inset: the content inset of every cell, the same as the hero screen's inset from the frame (one grid cell; 20px on phones),
-   so text, images and section titles all start on one vertical line and keep one rhythm from the lines above them */
-.cs-page { --case-bg: #0F5A70; --case-text: #F2F0EF; --case-muted: #CAD9DD; --cs-inset: var(--c, 48px);
+.cs-page { --case-bg: #0F5A70; --case-text: #F2F0EF; --case-muted: #CAD9DD;
   min-height: 100%; position: relative; background-color: var(--case-bg); color: var(--case-text);
   font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.35; }
-@media (max-width: 760px) { .cs-page { --cs-inset: 20px; } }
 body:has(.cs-page) { background-color: #0F5A70; }
 .cs-page a:hover { color: inherit; }
 
@@ -32,9 +29,10 @@ body:has(.cs-page) { background-color: #0F5A70; }
 /* rows of cells: case.js gives every cell its width in whole grid cells */
 .cs-row { display: flex; flex-wrap: wrap; }
 
-/* 1. intro: product logo + one-liner, metadata bottom right (case.js sets .is-side when there is room next to the text) */
+/* 1. intro: product logo + one-liner, metadata bottom right (case.js sets .is-side when there is room next to the text).
+   Text padding as on the main page: 20px from the lines */
 .cs-intro { margin: 0 0 -1px 0; padding: 152px 0 0; display: flex; flex-wrap: wrap; align-items: flex-end; }
-.cs-intro-text { flex: 0 0 100%; min-width: 0; padding: 0 var(--cs-inset) var(--cs-inset); }
+.cs-intro-text { flex: 0 0 100%; min-width: 0; padding: 0 20px 40px; }
 .cs-intro.is-side .cs-intro-text { flex: 1 1 0; }
 .cs-metas { margin: 0 -1px -1px -1px; flex: 0 0 calc(100% + 2px); }   /* full width under the text; side by side: case.js */
 .cs-intro h1 { margin: 0; line-height: 0; }
@@ -42,25 +40,26 @@ body:has(.cs-page) { background-color: #0F5A70; }
 .cs-lead { margin: 28px 0 0; max-width: 30em; font-size: clamp(22px, 2.1vw, 30px); font-weight: 500; line-height: 1.15; letter-spacing: -0.005em; color: var(--case-text); }
 @media (max-width: 760px) { .cs-intro { padding-top: 140px; } }
 
-/* metadata: six small cells (3 × 2); their own padding stays 20px: at three grid cells wide, a full inset would leave no room for text */
+/* metadata: six cells (3 × 2); on desktop the columns are the header's Work / What I offer / Contact cells, both rows the same height (case.js) */
 .cs-meta { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 10px; min-height: 104px; }
 .cs-meta dt { font-family: 'Colfax', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; font-weight: 700; line-height: 1; text-transform: uppercase; color: var(--case-muted); }
 .cs-meta dd { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--case-text); overflow-wrap: break-word; }
 .cs-meta dd.cs-tools { display: flex; flex-wrap: wrap; gap: 10px; }
 .cs-tools img { display: block; width: 40px; height: 40px; }
 
-/* 2. hero visual: inset by --cs-inset (one grid cell), so its edges sit on the grid */
-.cs-hero { margin: 0 0 -1px 0; padding: var(--cs-inset); }
+/* 2. hero visual: half a grid cell between the screen and the cell's lines */
+.cs-hero { margin: 0 0 -1px 0; padding: calc(var(--c, 48px) * 0.5); }
 .cs-hero img { display: block; width: 100%; height: auto; border-radius: 10px; }
 @media (max-width: 760px) { .cs-hero img { border-radius: 6px; } }
 
-/* 3. section heading cell (Overview and every later section): the same inset on all sides as the hero screen */
-.cs-section { margin: 0 0 -1px 0; padding: var(--cs-inset); }
+/* 3. section heading cell (Overview and every later section), spacing as the main page's section titles */
+.cs-section { margin: 0 0 -1px 0; padding: 112px 20px 40px; }
+@media (max-width: 760px) { .cs-section { padding-top: 72px; } }
 .cs-section h2 { margin: 0; font-size: clamp(40px, 5vw, 80px); font-weight: 600; line-height: 0.95; letter-spacing: -0.01em; color: var(--case-text); }
 .cs-section .cs-lead { margin-top: 24px; }
 
 /* 4. text cells: challenge / role / outcome */
-.cs-text { padding: var(--cs-inset); display: flex; flex-direction: column; gap: 12px; }
+.cs-text { padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px; }
 .cs-text h3 { margin: 0; font-size: clamp(24px, 2.2vw, 32px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: var(--case-text); }
 .cs-text p { margin: 0; max-width: 30em; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.55; color: var(--case-muted); }
 

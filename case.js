@@ -6,7 +6,8 @@
    Markup hooks:
      data-cols="6 3 2"  on a .cs-row → cells per line on desktop / tablet / phone, equal widths in whole grid cells
      data-hdr           on the header nav (logo + three links, sized like the compact main header)
-     data-ft-h          on the footer column whose min-height is one footer cell (as on the main page) */
+     data-ft-h          on the footer column whose min-height is one footer cell (as on the main page)
+   Header line colours: tone.js. */
 (() => {
   const root = document.documentElement;
 
@@ -65,22 +66,10 @@
     if (nav) layoutHeader(nav, G);
     const ft = document.querySelector('[data-ft-h]');
     if (ft) ft.style.minHeight = G.wrap ? '0px' : px(G, Math.round(G.n / 4), 0);
-    tone();
-  }
-
-  // header lines: Off White over the coloured page, dark over the light footer (like the main page)
-  function tone() {
-    const footer = document.querySelector('.cs-footer');
-    const top = footer ? footer.getBoundingClientRect().top : Infinity;
-    document.querySelectorAll('[data-hdr] > .cell').forEach((el) => {
-      const r = el.getBoundingClientRect();
-      el.classList.toggle('on-dark', r.top + r.height / 2 < top);
-    });
   }
 
   layout();
   let t;
   window.addEventListener('resize', () => { cancelAnimationFrame(t); t = requestAnimationFrame(layout); });
-  document.addEventListener('scroll', tone, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 })();

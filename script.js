@@ -105,10 +105,7 @@ class Component extends DCLogic {
     this.setHt = (el) => { this.htEl = el; };
     this.setInfo = (el) => { this.infoEl = el; };
     this.setContact = (el) => { this.contactEl = el; };
-    // sticky elements whose lines follow the background behind them
-    this.toneEls = {};
-    ['logo', 'work', 'offer', 'contact', 'cv'].forEach((k) => { this['set' + (k === 'logo' ? 'Logo' : k === 'cv' ? 'Cv' : '_' + k) + 'El'] = (el) => { this.toneEls[k] = el; }; });
-    this.imgTone = new WeakMap();
+    // line colours of the header cells and Download CV follow the background behind them: tone.js (class "tone")
     this.htLoop = (t) => {
       if (this.dead) return;
       const h = this.ht;
@@ -162,12 +159,7 @@ class Component extends DCLogic {
       // the floating Download CV fades out once Contact (which has its own button) reaches it, and comes back above it
       const b = this.state.cvBox;
       const cvHidden = !!(this.contactEl && b && this.contactEl.getBoundingClientRect().top < b.y + b.h);
-      // which sticky elements sit over a dark section (Selected Works, What I offer)
-      const tone = this.readTones();
-      const t0 = this.state.tone || {};
-      const toneChanged = Object.keys(tone).some((k) => tone[k] !== t0[k]);
-      if (compact !== this.state.compact || cvHidden !== this.state.cvHidden || toneChanged)
-        this.setState({ compact, cvHidden, tone });
+      if (compact !== this.state.compact || cvHidden !== this.state.cvHidden) this.setState({ compact, cvHidden });
     };
     document.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
     this.onScroll();
@@ -548,11 +540,11 @@ class Component extends DCLogic {
     return { wrap: 'nowrap', textA: px(rest, 1), imgB: px(14, 0), imgA: px(14, 1), textB: px(rest, 0), firstMargin: '0 -1px 0 0', imgBMargin: '0', textOrder: 0 };
   }
 
-  // Footer: four equal cells between the rails (boundaries on grid lines), as tall as their text; the footer keeps its height
-  // (one cell width) and the cells sit at its bottom, the rails run down to them; 2 per row on phones
+  // Footer: four equal cells between the rails (boundaries on grid lines), as tall as their text; 2 per row on phones.
+  // The space above them is the 1.5-cell spacer at the end of Contact, so the footer adds no height of its own (h).
   footerLayout() {
     const G = this.state.grid;
-    if (!G) return { a: '25%', b: '25%', c: '25%', d: '25%', m1: '0', m2: '0', m3: '0', m4: '0', h: '240px' };
+    if (!G) return { a: '25%', b: '25%', c: '25%', d: '25%', m1: '0', m2: '0', m3: '0', m4: '0', h: '0px' };
     const c = G.c, n = G.n, px = (k, extra) => (k * c + extra).toFixed(2) + 'px';
     if (G.wrap) {
       const k = Math.round(n / 2);
@@ -560,82 +552,31 @@ class Component extends DCLogic {
     }
     const b = [0, 1, 2, 3, 4].map((i) => Math.round(n * i / 4));
     return { a: px(b[1] - b[0], 1), b: px(b[2] - b[1], 1), c: px(b[3] - b[2], 1), d: px(b[4] - b[3], 0),
-             m1: '0 -1px 0 0', m2: '0 -1px 0 0', m3: '0 -1px 0 0', m4: '0', h: px(b[1] - b[0], 0) };
+             m1: '0 -1px 0 0', m2: '0 -1px 0 0', m3: '0 -1px 0 0', m4: '0', h: '0px' };
   }
 
-  // Contact: left column = the rest, four contacts exactly 4 grid cells each; narrower screens: 2 per row, phones: 1
+  // Contact, one row on the grid: photo | Hiring a UX/UI designer? | four links in a 2×2 block (each link 4 grid cells wide).
+  // Tablet: photo + hiring on one row, the four links in a row below. Phone: everything stacked, links 2×2.
   contactLayout() {
     const G = this.state.grid;
-    const full = { wrap: 'wrap', left: '100%', leftMargin: '0 0 -1px 0', right: '100%', c1: '100%', c2: '100%', c3: '100%', c4: '100%', m1: '0 0 -1px 0', m2: '0 0 -1px 0', m3: '0 0 -1px 0', m4: '0 0 -1px 0' };
-    if (!G || G.wrap) return full;
+    const stackAll = { photo: '100%', mPhoto: '0 0 -1px 0', photoAR: '4 / 5', hire: '100%', mHire: '0 0 -1px 0', links: '100%', mLinks: '0',
+      c1: '50%', c2: '50%', c3: '50%', c4: '50%', m1: '0 0 -1px 0', m2: '0 0 -1px 0', m3: '0 0 -1px 0', m4: '0' };
+    if (!G) return stackAll;
     const c = G.c, n = G.n, px = (k, extra) => (k * c + extra).toFixed(2) + 'px';
-    if (n - 16 < 4) {
-      const k = Math.round(n / 2), a = px(k, 1), b = px(n - k, 0);
-      return Object.assign(full, { c1: a, c2: b, c3: a, c4: b, m1: '0 -1px -1px 0', m3: '0 -1px -1px 0' });
+    if (G.wrap) {
+      const k = Math.round(n / 2);
+      return Object.assign(stackAll, { c1: px(k, 1), c2: px(n - k, 0), c3: px(k, 1), c4: px(n - k, 0),
+        m1: '0 -1px -1px 0', m2: '0 0 -1px 0', m3: '0 -1px 0 0', m4: '0' });
     }
-    return { wrap: 'nowrap', left: px(n - 16, 1), leftMargin: '0 -1px 0 0', right: px(16, 0),
-             c1: px(4, 1), c2: px(4, 1), c3: px(4, 1), c4: px(4, 0), m1: '0 -1px 0 0', m2: '0 -1px 0 0', m3: '0 -1px 0 0', m4: '0' };
-  }
-
-  // Line colour for each sticky element: look at what is painted behind it (not which section it is in).
-  // Dark lines where they contrast better, Off White lines where the background is dark (luminance below ~0.25).
-  luminance(rgb) {
-    const ch = rgb.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
-    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
-  }
-
-  lumBehind(x, y) {
-    const own = Object.values(this.toneEls).filter(Boolean);
-    const header = own.length ? own[0].closest('header') : null;
-    const stack = document.elementsFromPoint(x, y);
-    for (const el of stack) {
-      if ((header && header.contains(el)) || own.some((o) => o.contains(el))) continue;
-      const forced = el.closest('[data-tone]');
-      if (forced) return forced.getAttribute('data-tone') === 'dark' ? 0 : 1;
-      if (el.tagName === 'IMG' || el.tagName === 'VIDEO') {
-        const v = this.sampleImage(el, x, y);
-        if (v !== null) return v;
-        continue;
-      }
-      if (el.tagName === 'CANVAS') continue;                 // transparent effect layers
-      const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
-      if (m && (m[3] === undefined || +m[3] > 0.5)) return this.luminance(m.slice(0, 3).map(Number));
+    if (n < 18) {
+      const k = Math.round(n / 2), b = [0, 1, 2, 3, 4].map((i) => Math.round(n * i / 4));
+      return { photo: px(k, 1), mPhoto: '0 -1px -1px 0', photoAR: 'auto', hire: px(n - k, 0), mHire: '0 0 -1px 0', links: '100%', mLinks: '0',
+        c1: px(b[1], 1), c2: px(b[2] - b[1], 1), c3: px(b[3] - b[2], 1), c4: px(n - b[3], 0),
+        m1: '0 -1px 0 0', m2: '0 -1px 0 0', m3: '0 -1px 0 0', m4: '0' };
     }
-    return 1;
-  }
-
-  // images (later: project previews): average brightness of the part that sits behind the element
-  sampleImage(img, x, y) {
-    try {
-      let data = this.imgTone.get(img);
-      if (!data || data.src !== img.currentSrc) {
-        if (!img.complete || !img.naturalWidth) return null;
-        const cv = document.createElement('canvas'); cv.width = 24; cv.height = 24;
-        const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, 24, 24);
-        data = { src: img.currentSrc, px: cx.getImageData(0, 0, 24, 24).data };
-        this.imgTone.set(img, data);
-      }
-      const r = img.getBoundingClientRect();
-      const i = Math.min(23, Math.max(0, Math.floor((x - r.left) / r.width * 24)));
-      const j = Math.min(23, Math.max(0, Math.floor((y - r.top) / r.height * 24)));
-      const o = (j * 24 + i) * 4;
-      return this.luminance([data.px[o], data.px[o + 1], data.px[o + 2]]);
-    } catch (e) { return null; }                          // cross-origin image: unknown
-  }
-
-  readTones() {
-    const out = {};
-    for (const [k, el] of Object.entries(this.toneEls)) {
-      if (!el) continue;
-      const box = (k === 'logo' || k === 'cv') ? el : (el.firstElementChild || el);
-      const r = box.getBoundingClientRect();
-      if (!r.width || r.bottom < 0 || r.top > window.innerHeight) continue;
-      const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 3, r.top + 3], [r.right - 3, r.top + 3], [r.left + 3, r.bottom - 3], [r.right - 3, r.bottom - 3]];
-      let sum = 0, n = 0;
-      for (const [xx, yy] of pts) { sum += this.lumBehind(xx, yy); n++; }
-      out[k] = sum / n < 0.25;
-    }
-    return out;
+    const photo = Math.floor((n - 8) / 2), hire = n - 8 - photo;
+    return { photo: px(photo, 1), mPhoto: '0 -1px 0 0', photoAR: 'auto', hire: px(hire, 1), mHire: '0 -1px 0 0', links: px(8, 0), mLinks: '0',
+      c1: px(4, 1), c2: px(4, 0), c3: px(4, 1), c4: px(4, 0), m1: '0 -1px -1px 0', m2: '0 0 -1px 0', m3: '0 -1px 0 0', m4: '0' };
   }
 
   renderVals() {
@@ -648,8 +589,6 @@ class Component extends DCLogic {
       cv: { href: this.cvHref },
       ct: this.contactLayout(),
       ft: this.footerLayout(),
-      dark: (() => { const t = this.state.tone || {}, d = (k) => (t[k] ? 'on-dark' : ''); return { logo: d('logo'), work: d('work'), offer: d('offer'), contact: d('contact'), cv: d('cv') }; })(),
-      setLogoEl: this.setLogoEl, set_workEl: this.set_workEl, set_offerEl: this.set_offerEl, set_contactEl: this.set_contactEl, setCvEl: this.setCvEl,
       setContact: this.setContact,
       cvb: (() => {
         const b = this.state.cvBox, hidden = !!this.state.cvHidden;

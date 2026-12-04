@@ -16,6 +16,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid #B8733B; outline-offs
   background: linear-gradient(var(--line), var(--line)) left / 5px 5px no-repeat, linear-gradient(var(--line), var(--line)) right / 5px 5px no-repeat; }
 /* sticky header + floating CV button: lines and corner squares turn Off White over the dark sections */
 .on-dark { --line: #F2F0EF; }
+/* adaptive lines (tone.js): every edge is a gradient that follows the background behind it, pixel by pixel;
+   until tone.js has measured an element it falls back to the plain --line colour */
+.cell.tone { border-color: transparent;
+  background-image: var(--tone-top, linear-gradient(var(--line), var(--line))), var(--tone-bottom, linear-gradient(var(--line), var(--line))),
+    var(--tone-left, linear-gradient(var(--line), var(--line))), var(--tone-right, linear-gradient(var(--line), var(--line)));
+  background-size: 100% 1px, 100% 1px, 1px 100%, 1px 100%; background-position: left top, left bottom, left top, right top;
+  background-repeat: no-repeat; background-origin: border-box; background-clip: border-box; }
+.cell.tone::before { background: linear-gradient(var(--tone-tl, var(--line)), var(--tone-tl, var(--line))) left / 5px 5px no-repeat,
+  linear-gradient(var(--tone-tr, var(--line)), var(--tone-tr, var(--line))) right / 5px 5px no-repeat; }
+.cell.tone::after { background: linear-gradient(var(--tone-bl, var(--line)), var(--tone-bl, var(--line))) left / 5px 5px no-repeat,
+  linear-gradient(var(--tone-br, var(--line)), var(--tone-br, var(--line))) right / 5px 5px no-repeat; }
 .cell::before { top: -3px; }
 .cell.cell-light { --line: #F2F0EF; }
 .cell.no-top { border-top-color: transparent; }

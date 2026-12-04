@@ -141,10 +141,24 @@ class Component extends DCLogic {
     }
     this.onVis = () => { if (!document.hidden) { this.mgWake(); this.htWake(); } };
     document.addEventListener('visibilitychange', this.onVis);
+    // Hero → Selected Works: the hero is sticky; while Selected Works slides over it, the hero shrinks to 94% and darkens,
+    // and the sheet's shadow grows (progress p: 0 at the top of the page → 1 once the hero is covered)
+    this.innerEl = this.heroEl.querySelector('.mg-inner');
+    this.shadeEl = this.heroEl.querySelector('.mg-shade');
+    this.sheetEl = document.querySelector('.sheet');
+    this.sheetFx = () => {
+      if (!this.innerEl || this.reduced) return;
+      const H = this.heroEl.offsetHeight || 1;
+      const p = Math.min(1, Math.max(0, window.scrollY / H));
+      this.innerEl.style.transform = p ? 'scale(' + (1 - 0.06 * p).toFixed(4) + ')' : '';
+      if (this.shadeEl) this.shadeEl.style.opacity = (0.55 * p).toFixed(3);
+      if (this.sheetEl) this.sheetEl.style.setProperty('--sheet', p.toFixed(3));
+    };
     // header: the name cell shrinks to the nav height once the hero has scrolled under the header
     this.onScroll = () => {
       if (!this.heroEl) return;
-      const compact = this.heroEl.getBoundingClientRect().top < 0;   // collapse as soon as the page starts scrolling
+      this.sheetFx();
+      const compact = window.scrollY > 0;   // collapse as soon as the page starts scrolling (the hero itself is sticky)
       // the floating Download CV fades out once Contact (which has its own button) reaches it, and comes back above it
       const b = this.state.cvBox;
       const cvHidden = !!(this.contactEl && b && this.contactEl.getBoundingClientRect().top < b.y + b.h);
@@ -258,8 +272,9 @@ class Component extends DCLogic {
 
   htPointer(e) {
     if (!this.heroEl || this.reduced) return;
-    const p = this.ht.ptr, r = this.heroEl.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
+    // canvas coordinates: the hero content may be scaled down by the scroll transition
+    const p = this.ht.ptr, r = (this.htEl || this.heroEl).getBoundingClientRect(), s = r.width / (this.ht.W || r.width) || 1;
+    const x = (e.clientX - r.left) / s, y = (e.clientY - r.top) / s;
     if (!p.inside) { p.px = x; p.py = y; }
     p.x = x; p.y = y; p.inside = true; p.moved = true; this.htWake();
   }
@@ -350,9 +365,8 @@ class Component extends DCLogic {
     if (!hero || !cv || !ctx) return;
     const m = this.mg;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    m.W = hero.clientWidth; m.H = hero.clientHeight;
-    if (!m.W || !m.H) return;
-    cv.width = m.W * dpr; cv.height = m.H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    m.W = hero.clientWidth;
+    if (!m.W || !hero.clientHeight) return;
     // columns sit exactly on the page gutters (same lines as the header and every section)
     const gutter = parseFloat(getComputedStyle(hero).getPropertyValue('--gutter')) || 48;
     const left = Math.max(0, (m.W - 1800) / 2) + gutter;
@@ -361,14 +375,23 @@ class Component extends DCLogic {
     const cols = Math.max(1, Math.round(span / target));
     const c = span / cols; m.c = c;
     const wrap = m.W < 760 || span < 260 + 3 * 96;
+    // rows: one line on the header's top edge (y = 20) and one on the hero's bottom edge, so the hero fills the screen
+    // and its last row ends exactly where Selected Works begins (.seam-top in index.html). To fit both, the row height cy
+    // differs from the column width c by at most c / (2 × rows) — under a pixel on a typical desktop screen.
+    m.H = hero.getBoundingClientRect().height;
+    const nRows = Math.max(1, Math.round((m.H - 20) / c));
+    const cy = (m.H - 20) / nRows; m.cy = cy;
     const g0 = this.state.grid;
-    if (!g0 || g0.n !== cols || Math.abs(g0.c - c) > 0.01 || g0.wrap !== wrap) this.setState({ grid: { c, n: cols, wrap } });
+    if (!g0 || g0.n !== cols || Math.abs(g0.c - c) > 0.01 || Math.abs(g0.cy - cy) > 0.01 || g0.wrap !== wrap) this.setState({ grid: { c, cy, n: cols, wrap } });
     m.ox = left - Math.ceil(left / c) * c;
-    m.oy = 20 - Math.ceil(20 / c) * c;               // a row line on the header's top edge
-    m.cols = Math.ceil((m.W - m.ox) / c) + 1; m.rows = Math.ceil((m.H - m.oy) / c) + 1;
+    m.oy = 20 - Math.ceil(20 / cy) * cy;             // a row line on the header's top edge
+    document.documentElement.style.setProperty('--grid-c', c.toFixed(2) + 'px');
+    cv.width = m.W * dpr; cv.height = m.H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    m.cols = Math.ceil((m.W - m.ox) / c) + 1; m.rows = Math.ceil((m.H - m.oy) / cy) + 1;
     m.dots = [];
     for (let r = 0; r < m.rows; r++) for (let k = 0; k < m.cols; k++) {
-      const x = m.ox + k * c, y = m.oy + r * c;
+      const x = m.ox + k * c, y = m.oy + r * cy;
+      if (y > m.H - 1) continue;                     // the bottom row belongs to the Selected Works top line
       m.dots.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, trail: [] });
     }
     this.mgDraw();
@@ -379,7 +402,7 @@ class Component extends DCLogic {
   // Download CV: 3 grid cells wide, 1 cell tall, right edge on the right grid line, on the row of the "Augsburg, Germany…" line
   // Download CV: 4 grid cells wide, 1 cell tall; its right edge stays on the rightmost grid line at every screen width
   placeCv(left) {
-    const m = this.mg, c = m.c, info = this.infoEl;
+    const m = this.mg, c = m.c, cy = m.cy || c, info = this.infoEl;
     if (!c || !m.W) return;
     const CELLS = 4;
     const x = m.W - left - CELLS * c;
@@ -387,13 +410,13 @@ class Component extends DCLogic {
     const line = info && info.lastElementChild;
     if (info && line && m.W >= 760) {
       const mid = info.offsetTop + line.offsetTop + line.offsetHeight / 2;
-      k = Math.floor((mid - m.oy) / c);
+      k = Math.floor((mid - m.oy) / cy);
     } else {
-      k = Math.floor((m.H - m.oy) / c) - 1;          // phones: the last full row of the hero
+      k = Math.floor((m.H - m.oy) / cy) - 1;         // phones: the last full row of the hero
     }
     const vh = window.innerHeight || m.H;
-    while (k > 0 && m.oy + (k + 1) * c > Math.min(m.H, vh) - 4) k--;   // keep it on screen
-    const box = { x, y: m.oy + k * c, w: CELLS * c, h: c };
+    while (k > 0 && m.oy + (k + 1) * cy > Math.min(m.H, vh) - 4) k--;   // keep it on screen
+    const box = { x, y: m.oy + k * cy, w: CELLS * c, h: cy };
     const b0 = this.state.cvBox;
     if (!b0 || ['x', 'y', 'w', 'h'].some((key) => Math.abs(b0[key] - box[key]) > 0.5)) this.setState({ cvBox: box });
     if (this.onScroll) this.onScroll();
@@ -401,8 +424,8 @@ class Component extends DCLogic {
 
   mgPointer(e) {
     if (!this.heroEl) return;
-    const m = this.mg, r = this.heroEl.getBoundingClientRect();
-    m.mouse.x = e.clientX - r.left; m.mouse.y = e.clientY - r.top;
+    const m = this.mg, r = (this.cvEl || this.heroEl).getBoundingClientRect(), s = r.width / (m.W || r.width) || 1;
+    m.mouse.x = (e.clientX - r.left) / s; m.mouse.y = (e.clientY - r.top) / s;
     if (!m.mouse.inside) { m.ring.x = m.mouse.x; m.ring.y = m.mouse.y; }
     m.mouse.inside = true; this.mgWake();
   }
@@ -454,7 +477,7 @@ class Component extends DCLogic {
     ctx.clearRect(0, 0, W, H);
     ctx.strokeStyle = C.lattice; ctx.lineWidth = 1; ctx.beginPath();
     for (let k = 0; k < m.cols; k++) { const x = Math.round(m.ox + k * c) + 0.5; ctx.moveTo(x, 0); ctx.lineTo(x, H); }
-    for (let r = 0; r < m.rows; r++) { const y = Math.round(m.oy + r * c) + 0.5; ctx.moveTo(0, y); ctx.lineTo(W, y); }
+    for (let r = 0; r < m.rows; r++) { const yy = m.oy + r * m.cy; if (yy > H - 1) break; const y = Math.round(yy) + 0.5; ctx.moveTo(0, y); ctx.lineTo(W, y); }
     ctx.stroke();
     const R = C.square[0], G = C.square[1], B = C.square[2];
     for (const d of m.dots) {
@@ -494,7 +517,7 @@ class Component extends DCLogic {
   // Header cells snap to the hero grid: every divider sits on a grid line; the hovered cell grows by whole grid cells
   headerLayout(o) {
     const G = this.state.grid;
-    const logoH = this.state.compact ? '40px' : (G ? (G.c + 1).toFixed(2) + 'px' : '72px');   // hero: one grid cell, edge to edge on the grid lines
+    const logoH = this.state.compact ? '40px' : (G ? ((G.cy || G.c) + 1).toFixed(2) + 'px' : '72px');   // hero: one grid row, edge to edge on the grid lines
     const logoFont = this.state.compact ? '28px' : '30px';   // full size on the hero, shrinks with the cell
     const NAV = ['work', 'offer', 'contact'];
     if (!G) return { wrap: 'wrap', logo: '50%', work: 'calc(50% / 3)', offer: 'calc(50% / 3)', contact: 'calc(50% / 3)', logoH, logoFont };

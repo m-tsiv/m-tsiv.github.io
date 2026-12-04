@@ -131,6 +131,7 @@ class Component extends DCLogic {
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.fine = matchMedia('(pointer: fine)').matches;
     if (this.htEl) this.htCtx = this.htEl.getContext('2d');
+    this.extEls = Array.from(this.heroEl.querySelectorAll('.mg-ext'));
     if (typeof ResizeObserver !== 'undefined') {
       this.ro = new ResizeObserver(() => { this.mgBuild(); clearTimeout(this.htT); this.htT = setTimeout(() => this.htBuild(), 120); });
       this.ro.observe(this.heroEl);
@@ -162,6 +163,13 @@ class Component extends DCLogic {
       if (compact !== this.state.compact || cvHidden !== this.state.cvHidden) this.setState({ compact, cvHidden });
     };
     document.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
+    // Contact + footer fill at least one screen: Contact's min-height subtracts the footer height (index.html, #contact)
+    const footer = document.querySelector('footer');
+    if (this.contactEl && footer) {
+      const setFt = () => this.contactEl.style.setProperty('--ft-h', footer.offsetHeight + 'px');
+      setFt();
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(setFt).observe(footer);
+    }
     this.onScroll();
     this.mgBuild();
     this.htBuild();
@@ -387,6 +395,7 @@ class Component extends DCLogic {
       m.dots.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, trail: [] });
     }
     this.mgDraw();
+    this.mgExt(dpr);
     this.mgWake();
     this.placeCv(left);
   }
@@ -461,6 +470,20 @@ class Component extends DCLogic {
     const target = mouse.inside ? 1 : 0;
     ring.a += (target - ring.a) * Math.min(1, dt * 8);
     return energy + Math.abs(ring.a - target) * 100;
+  }
+
+  // the horizontal grid lines continue past the hero's left and right edges (two narrow static canvases, .mg-ext),
+  // so while the hero shrinks behind Selected Works its rows still run to the screen edges; drawn once per layout
+  mgExt(dpr) {
+    const m = this.mg, C = this.cfg;
+    (this.extEls || []).forEach((el) => {
+      const w = Math.ceil(m.W * 0.04);                 // > 3.2%: enough to reach the screen edge at the 94% scale
+      el.style.width = w + 'px'; el.width = w * dpr; el.height = m.H * dpr;
+      const x = el.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      x.clearRect(0, 0, w, m.H); x.strokeStyle = C.lattice; x.lineWidth = 1; x.beginPath();
+      for (let r = 0; r < m.rows; r++) { const yy = m.oy + r * m.cy; if (yy > m.H - 1) break; const y = Math.round(yy) + 0.5; x.moveTo(0, y); x.lineTo(w, y); }
+      x.stroke();
+    });
   }
 
   mgDraw() {

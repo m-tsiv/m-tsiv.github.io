@@ -51,10 +51,15 @@ header nav > div { min-width: 0; }
 
 /* Hero → Selected Works transition: the hero stays put (sticky inside .hero-stack), shrinks a little and darkens
    while Selected Works slides over it like a sheet; script.js sets the scale, the shade and --sheet (0 → 1) */
+/* full-width horizontal lines continue to the screen edges (hlines.js draws the pieces in the gutters) */
+.hl-layer { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 6; pointer-events: none; }
+.hl-layer i { position: absolute; display: block; height: 1px; }
 .hero-stack { position: relative; }
 .mg-inner { position: absolute; inset: 0; transform-origin: 50% 0; }
 .mg-shade { position: absolute; inset: 0; z-index: 3; background-color: #132522; opacity: 0; pointer-events: none; }
-.sheet { position: relative; z-index: 5; box-shadow: 0 -40px 80px rgba(8, 20, 18, calc(0.35 * var(--sheet, 0))); }
+/* the sheet's shadow falls only upward onto the hero: clipped at the sheet's sides and bottom, otherwise it would darken
+   the top 40px of What I offer and leave a faint step between the two sections */
+.sheet { position: relative; z-index: 5; box-shadow: 0 -40px 80px rgba(8, 20, 18, calc(0.35 * var(--sheet, 0))); clip-path: inset(-140px 0 0 0); }
 .mg-hero { position: sticky; top: 0; height: clamp(640px, 100vh, 1400px); height: clamp(640px, 100svh, 1400px); overflow: hidden; isolation: isolate; cursor: none; touch-action: pan-y; background-color: #4F9D71; color: #EEF7F0; font-family: 'Sofia Pro', 'Inter Tight', system-ui, sans-serif; }
 @media (pointer: coarse) { .mg-hero { cursor: auto; } }
 /* Hero → Selected Works: the section's top edge is the next line of the hero grid (same 1px line and 4px squares,
@@ -79,6 +84,9 @@ header nav > div { min-width: 0; }
 @keyframes mgd2 { to { transform: translate(-13%, 4%) scale(0.94); } }
 @keyframes mgd3 { to { transform: translate(20%, -7%) scale(1.1); } }
 .mg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
+.mg-ext { position: absolute; top: 0; height: 100%; width: 4%; z-index: -1; pointer-events: none; display: block; }
+.mg-ext-l { right: 100%; }
+.mg-ext-r { left: 100%; }
 .ht-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .mg-copy { position: absolute; left: max(var(--gutter), calc((100% - 1800px) / 2 + var(--gutter))); right: max(var(--gutter), calc((100% - 1800px) / 2 + var(--gutter))); bottom: 112px; text-align: left; pointer-events: none; }

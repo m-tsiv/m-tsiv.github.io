@@ -111,8 +111,37 @@ header nav > div { min-width: 0; }
 .swap { animation: swap 0.6s ease both; }
 @keyframes swap { from { opacity: 0; } to { opacity: 1; } }
 
-.card .art { transition: transform 0.9s cubic-bezier(0.19, 1, 0.22, 1); }
-.card:hover .art { transform: scale(1.035); }
+/* card images (all 2000 × 1650): full frame width and centred vertically in the markup (top: 50 %; margin-top: −41.25 %, half the
+   image's height as a share of the frame's width), so they sit right even where the parallax does not run; zoomed 13 %.
+   The images are taller than the 4:3 frame, so with the zoom the hidden part above and below is, per side, in % of the image's
+   height: (1.13 − 0.75 × 2000 / 1650) / 2 = 11.05 %; ±10.5 % stays inside that, so no edge ever shows. Hover zooms a little further. */
+.card .art { scale: 1.13; --px-from: -10.5%; --px-to: 10.5%; transition: scale 0.9s cubic-bezier(0.19, 1, 0.22, 1); }
+.card:hover .art { scale: 1.17; }
+
+/* parallax: while its frame (.px-frame, which clips) crosses the screen, the image (.px) slides from --px-from to --px-to
+   (% of its own height): it enters on its lower part and leaves on its upper part, so it moves slower than the page.
+   Browsers with scroll-driven animations run it off the main thread; the others get the same motion from parallax.js.
+   Reduced motion: the image stays in the middle of its range. */
+.px-frame { view-timeline: --px-frame block; }
+.px { translate: 0 calc((var(--px-from, 0%) + var(--px-to, 0%)) / 2); }
+@supports (animation-timeline: view()) {
+  .px { animation: px-move linear both; animation-timeline: --px-frame; animation-range: cover 0% cover 100%; }
+}
+@keyframes px-move { from { translate: 0 var(--px-from, 0%); } to { translate: 0 var(--px-to, 0%); } }
+
+/* top of the screen: a band of progressive blur under the header, content goes out of focus as it scrolls under it.
+   It reaches 44px below the header: parallax.js sets --top-blur-h from the header's height (one row of cells or two, compact or
+   not); the values here are the fallback without script. Three stacked backdrop blurs, each stronger and shorter than the one
+   before (one blurred band, no per-frame script). */
+.top-blur { position: fixed; top: 0; left: 0; right: 0; height: var(--top-blur-h, 104px); z-index: 49; pointer-events: none; }
+@media (max-width: 760px) { .top-blur { height: var(--top-blur-h, 144px); } }
+.top-blur > i { position: absolute; inset: 0; }
+.top-blur > i:nth-child(1) { -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, transparent 100%); }
+.top-blur > i:nth-child(2) { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 75%); mask-image: linear-gradient(to bottom, #000 0%, transparent 75%); }
+.top-blur > i:nth-child(3) { -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 50%); mask-image: linear-gradient(to bottom, #000 0%, transparent 50%); }
 .card:hover { color: #2C423F; }
 
 .field input, .field select, .field textarea { display: block; width: 100%; border: 0; background: transparent; color: #2C423F;

@@ -114,9 +114,10 @@ header nav > div { min-width: 0; }
 /* card images (all 2000 × 1650): full frame width and centred vertically in the markup (top: 50 %; margin-top: −41.25 %, half the
    image's height as a share of the frame's width), so they sit right even where the parallax does not run; zoomed 13 %.
    The images are taller than the 4:3 frame, so with the zoom the hidden part above and below is, per side, in % of the image's
-   height: (1.13 − 0.75 × 2000 / 1650) / 2 = 11.05 %; ±10.5 % stays inside that, so no edge ever shows. Hover zooms a little further. */
-.card .art { scale: 1.13; --px-from: -10.5%; --px-to: 10.5%; transition: scale 0.9s cubic-bezier(0.19, 1, 0.22, 1); }
-.card:hover .art { scale: 1.17; }
+   height: (1.13 − 0.75 × 2000 / 1650) / 2 = 11.05 %; ±10.5 % stays inside that, so no edge ever shows. Hover zooms a little
+   further (+1.8 %), slowly and softly. */
+.card .art { scale: 1.13; --px-from: -10.5%; --px-to: 10.5%; transition: scale 1.4s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.card:hover .art { scale: 1.15; }
 
 /* parallax: while its frame (.px-frame, which clips) crosses the screen, the image (.px) slides from --px-from to --px-to
    (% of its own height): it enters on its lower part and leaves on its upper part, so it moves slower than the page.

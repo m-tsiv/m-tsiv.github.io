@@ -49,12 +49,13 @@ body:has(.cs-page) { background-color: #0F5A70; }
 
 /* 2. hero visual: the image spans the cell edge to edge (it touches the cell's lines). The frame is 2:1, the image 2000 × 1400
    (10:7), so at full width it is taller than the frame: the hidden top and bottom are what the parallax shows (styles.css, .px).
-   The image's height minus the frame's, in % of the image's height: 1 − (1 / 2) / (1400 / 2000) = 28.571 %; --px-from stays a
-   little inside that (28.4 %), so a rounding pixel never shows the frame's background.
+   The image's height minus the frame's, in % of the image's height: 1 − (1 / 2) / (1400 / 2000) = 28.571 %. The parallax uses
+   only the middle of that (from −18 % to −6 %): on page open the frame is about a third of the way through the screen
+   (desktop and tablet), where the shift is ≈ −14.3 %, so the app window in the image sits centred, not against the top edge.
    The clipping sits on the inner frame, not on the .cell, so the corner squares stay whole. */
 .cs-hero { margin: 0 0 -1px 0; padding: 0; }
 .cs-hero-frame { position: relative; aspect-ratio: 2 / 1; overflow: hidden; }
-.cs-hero-frame img { position: absolute; left: 0; top: 0; display: block; width: 100%; height: auto; --px-from: -28.4%; --px-to: 0%; }
+.cs-hero-frame img { position: absolute; left: 0; top: 0; display: block; width: 100%; height: auto; --px-from: -18%; --px-to: -6%; }
 
 /* 3. section heading cell (Overview and every later section), spacing as the main page's section titles */
 .cs-section { margin: 0 0 -1px 0; padding: 112px 20px 40px; }

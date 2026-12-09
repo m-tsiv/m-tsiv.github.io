@@ -6,11 +6,10 @@
 
 ```
 index.html            разметка всех секций: шапка, главный экран, Selected Works, What I offer, Contact, подвал
-styles.css            стили, шрифты, стекло, анимации
+styles.css            стили, стекло, анимации (шрифты подключаются с Google Fonts: Space Grotesk, Inter Tight, Sofia Sans, Source Serif 4)
 script.js             1. SETTINGS — настройки (стекло, цвета, заголовок с частицами)
                       2. маленький рантайм, который связывает разметку и логику
                       3. логика страницы: шапка, magnet grid, частицы, цвет линий, раскладка по сетке
-assets/fonts/         Colfax Bold, Sofia Pro (Light, Regular, Bold)
 assets/img/           превью проектов Raumfinder
 ```
 
@@ -24,7 +23,7 @@ python3 -m http.server 8000
 
 и открыть http://localhost:8000. Можно и просто открыть `index.html` двойным щелчком: сайт заработает, но над картинками проектов линии шапки могут определяться менее точно.
 
-Шрифты Inter Tight, Source Serif 4 и Sofia Sans (для частиц) загружаются из Google Fonts, поэтому для полного вида нужен интернет.
+Шрифты Space Grotesk, Inter Tight, Source Serif 4 и Sofia Sans (для частиц) загружаются из Google Fonts, поэтому для полного вида нужен интернет.
 
 ## Где что менять
 

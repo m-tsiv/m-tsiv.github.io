@@ -44,10 +44,6 @@ header nav > div { min-width: 0; }
 .g-frosted { -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); }
 .g-blur { background-color: rgba(236, 241, 244, 0.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 
-@font-face { font-family: 'Colfax'; src: url('assets/fonts/Colfax-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; ascent-override: 75%; descent-override: 25%; line-gap-override: 0%; }
-@font-face { font-family: 'Sofia Pro'; src: url('assets/fonts/SofiaPro-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Sofia Pro'; src: url('assets/fonts/SofiaPro-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Sofia Pro'; src: url('assets/fonts/SofiaPro-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
 
 /* Hero → Selected Works transition: the hero stays put (sticky inside .hero-stack), shrinks a little and darkens
    while Selected Works slides over it like a sheet; script.js sets the scale, the shade and --sheet (0 → 1) */
@@ -60,7 +56,7 @@ header nav > div { min-width: 0; }
 /* the sheet's shadow falls only upward onto the hero: clipped at the sheet's sides and bottom, otherwise it would darken
    the top 40px of What I offer and leave a faint step between the two sections */
 .sheet { position: relative; z-index: 5; box-shadow: 0 -40px 80px rgba(8, 20, 18, calc(0.35 * var(--sheet, 0))); clip-path: inset(-140px 0 0 0); }
-.mg-hero { position: sticky; top: 0; height: clamp(640px, 100vh, 1400px); height: clamp(640px, 100svh, 1400px); overflow: hidden; isolation: isolate; cursor: none; touch-action: pan-y; background-color: #4F9D71; color: #EEF7F0; font-family: 'Sofia Pro', 'Inter Tight', system-ui, sans-serif; }
+.mg-hero { position: sticky; top: 0; height: clamp(640px, 100vh, 1400px); height: clamp(640px, 100svh, 1400px); overflow: hidden; isolation: isolate; cursor: none; touch-action: pan-y; background-color: #4F9D71; color: #EEF7F0; font-family: 'Space Grotesk', 'Inter Tight', system-ui, sans-serif; }
 @media (pointer: coarse) { .mg-hero { cursor: auto; } }
 /* Hero → Selected Works: the section's top edge is the next line of the hero grid (same 1px line and 4px squares,
    same colours as the canvas in script.js: lattice rgba(255,255,255,.13), squares rgba(238,247,240,.55));
@@ -102,14 +98,31 @@ header nav > div { min-width: 0; }
 @media (prefers-reduced-motion: reduce) { .mg-blob { animation: none; } }
 .rise { animation: rise 1s cubic-bezier(0.19, 1, 0.22, 1) both; animation-delay: var(--d, 0ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.drop-item { animation: drop 0.55s cubic-bezier(0.19, 1, 0.22, 1) both; }
-.drop-item:nth-child(2) { animation-delay: 40ms; }
-.drop-item:nth-child(3) { animation-delay: 80ms; }
-.drop-item:nth-child(4) { animation-delay: 120ms; }
+/* header dropdowns open as one piece: the list's height grows from 0 to full (grid row 0fr → 1fr) and the items are revealed
+   top to bottom together. Not a clip-path on the list: that would cut the items' frosted glass (backdrop-filter) off from the page.
+   The inner box reaches 4px past the cells on every side, so their corner squares are not cut off */
+.drop { display: grid; grid-template-rows: 1fr; animation: drop 0.6s cubic-bezier(0.19, 1, 0.22, 1) both; }
+.drop-in { min-height: 0; overflow: hidden; display: flex; flex-direction: column; margin: -4px; padding: 4px; }
+@keyframes drop { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .drop { animation: none; } }
 .cell.cell-light:focus-within { background-color: rgba(242, 240, 239, 0.06); }
-@keyframes drop { from { clip-path: inset(-4px -4px 100% -4px); } to { clip-path: inset(-4px -4px -4px -4px); } }
-.swap { animation: swap 0.6s ease both; }
-@keyframes swap { from { opacity: 0; } to { opacity: 1; } }
+
+/* What I offer: an accordion. The chosen discipline opens (its height grows, grid row 0fr → 1fr) while the previous one closes,
+   both in one motion; the text fades in a little after the panel starts to open, and the open title grows slightly.
+   Closed panels are hidden from keyboard and screen readers once they have closed (visibility) */
+.acc-title { font-size: 18px; transition: font-size 0.55s cubic-bezier(0.4, 0, 0.2, 1); }
+.acc-btn.is-open .acc-title { font-size: 22px; }
+.acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s cubic-bezier(0.4, 0, 0.2, 1); }
+.acc-body.is-open { grid-template-rows: 1fr; }
+.acc-in { min-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s linear 0.55s; }
+.acc-body.is-open > .acc-in { opacity: 1; visibility: visible; transition: opacity 0.45s ease 0.15s, visibility 0s; }
+/* its picture (all three 2400 × 1792): stacked, the chosen one fades in. Same parallax as the case covers: full frame width,
+   centred (margin-top −37.33 % = half the picture's height as a share of the width), zoomed 13 %; the hidden part per side is
+   (1.13 − 0.75 × 2400 / 1792) / 2 = 6.28 % of the picture's height, so ±5.5 % never shows an edge */
+.offer-img { position: absolute; left: 0; top: 50%; width: 100%; height: auto; margin-top: -37.33%; display: block; scale: 1.13;
+  --px-from: -5.5%; --px-to: 5.5%; opacity: 0; transition: opacity 0.6s ease; }
+.offer-img.is-open { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .acc-title, .acc-body, .acc-in, .offer-img { transition: none; } }
 
 /* card images (all 2000 × 1650): full frame width and centred vertically in the markup (top: 50 %; margin-top: −41.25 %, half the
    image's height as a share of the frame's width), so they sit right even where the parallax does not run; zoomed 13 %.
@@ -117,7 +130,21 @@ header nav > div { min-width: 0; }
    height: (1.13 − 0.75 × 2000 / 1650) / 2 = 11.05 %; ±10.5 % stays inside that, so no edge ever shows. Hover zooms a little
    further (+1.8 %), slowly and softly. */
 .card .art { scale: 1.13; --px-from: -10.5%; --px-to: 10.5%; transition: scale 1.4s cubic-bezier(0.25, 0.1, 0.25, 1); }
-.card:hover .art { scale: 1.15; }
+/* only the picture reacts (and links to the case); the text side does not, it has its own View Case button */
+.card-img { display: block; }
+.card-img:hover .art { scale: 1.15; }
+/* case tags: the same glass pills as Figma / Adobe CC on the hero (.mg-pill), as labels without hover */
+.card-tags { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0; }
+.card .card-tag { padding: 6px 14px 7px; font-size: 18px; font-weight: 400; line-height: 1.2; color: #F2F0EF; pointer-events: none; }
+/* View Case: pale green pill (the Contact colour) with the dark sheet colour for the text; on hover it turns Off White
+   and the chevron steps right */
+.view-case { display: inline-flex; align-self: flex-start; align-items: center; gap: 12px; min-height: 48px; margin-top: 12px; padding: 0 24px 0 26px;
+  border-radius: 999px; background-color: #DCE5DF; color: #2C423F; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 17px;
+  font-weight: 700; letter-spacing: 0.015em; transition: background-color 0.3s ease; }
+.view-case svg { display: block; transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.view-case:hover { background-color: #F2F0EF; color: #2C423F; }
+.view-case:hover svg { transform: translateX(3px); }
+#work .view-case:focus-visible { outline-color: #F2F0EF; }
 
 /* parallax: while its frame (.px-frame, which clips) crosses the screen, the image (.px) slides from --px-from to --px-to
    (% of its own height): it enters on its lower part and leaves on its upper part, so it moves slower than the page.
@@ -143,7 +170,6 @@ header nav > div { min-width: 0; }
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 75%); mask-image: linear-gradient(to bottom, #000 0%, transparent 75%); }
 .top-blur > i:nth-child(3) { -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 50%); mask-image: linear-gradient(to bottom, #000 0%, transparent 50%); }
-.card:hover { color: #2C423F; }
 
 .field input, .field select, .field textarea { display: block; width: 100%; border: 0; background: transparent; color: #2C423F;
   font: 500 20px/1.3 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; padding: 0; margin: 0; outline: none; -webkit-appearance: none; appearance: none; border-radius: 0; }

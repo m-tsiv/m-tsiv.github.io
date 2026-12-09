@@ -7,13 +7,10 @@
 const SETTINGS = {
   // Glass
   glass: "frosted", // liquid | frosted | blur
-  // Colors
-  brand: "#9CAF88",
-  accent: "#B8733B",
   // Halftone
   line1: "Complexity,",
   line2: "made clear",
-  font: "900|Sofia Sans", // 900|Sofia Sans | 900|Unbounded | 400|Archivo Black
+  font: "900|Sofia Sans",
   size: 64, // 30–100%
   pattern: "dots", // dots | lines
   angle: 0, // 0–90°
@@ -157,9 +154,9 @@ class Component extends DCLogic {
       if (!this.heroEl) return;
       this.sheetFx();
       const compact = window.scrollY > 0;   // collapse as soon as the page starts scrolling (the hero itself is sticky)
-      // the floating Download CV fades out once Contact (which has its own button) reaches it, and comes back above it
-      const b = this.state.cvBox;
-      const cvHidden = !!(this.contactEl && b && this.contactEl.getBoundingClientRect().top < b.y + b.h);
+      // the floating Download CV dissolves into a blur once Case Studies has slid over about a third of the screen,
+      // and comes back when the page is scrolled up again (Contact further down has its own button)
+      const cvHidden = !!(this.sheetEl && this.sheetEl.getBoundingClientRect().top < window.innerHeight * 2 / 3);
       if (compact !== this.state.compact || cvHidden !== this.state.cvHidden) this.setState({ compact, cvHidden });
     };
     document.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
@@ -173,6 +170,8 @@ class Component extends DCLogic {
     this.onScroll();
     this.mgBuild();
     this.htBuild();
+    // the hero text's width (does it clear Download CV?) depends on the web fonts: measure again once they have loaded
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!this.dead) this.mgBuild(); });
   }
 
   componentDidUpdate(prev) {
@@ -211,7 +210,7 @@ class Component extends DCLogic {
     const gutter = parseFloat(getComputedStyle(hero).getPropertyValue('--gutter')) || 48;
     const left = Math.max(0, (W - 1800) / 2) + gutter, right = W - left, usableW = right - left;
     const topLimit = 20 + (W < 760 ? 112 : 72) + 40;
-    const bottomLimit = (this.infoEl ? this.infoEl.offsetTop : H - 220) - 40;
+    const bottomLimit = (this.infoEl ? this.infoEl.offsetTop + (this.infoUp || 0) : H - 220) - 40;
     const font = (fs) => weight + ' ' + fs + 'px "' + family + '", sans-serif';
     mc.font = font(100);
     const a1 = mc.measureText(l1), a2 = mc.measureText(l2 || ' ');
@@ -418,6 +417,29 @@ class Component extends DCLogic {
     const vh = window.innerHeight || m.H;
     while (k > 0 && m.oy + (k + 1) * cy > Math.min(m.H, vh) - 4) k--;   // keep it on screen
     const box = { x, y: m.oy + k * cy, w: CELLS * c, h: cy };
+    // the "UX/UI Designer… / Augsburg, Germany…" block drops so its last line ends on Download CV's bottom edge (one grid line).
+    // A transform, not a new bottom: offsetTop stays the same, so this row and the headline's space are measured as before
+    // Where the text would run into the button (tablets, phones), the block sits on the button's top edge instead.
+    if (info && line) {
+      let shift = 0;
+      {
+        const ir = (this.innerEl || this.heroEl).getBoundingClientRect(), s = ir.width / m.W || 1;
+        // right end of the actual text (text nodes only: element boxes span the full width) and of the pills
+        let right = -Infinity;
+        const rg = document.createRange(), tw = document.createTreeWalker(info, NodeFilter.SHOW_TEXT);
+        for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+          if (!n.textContent.trim()) continue;
+          rg.selectNodeContents(n); right = Math.max(right, rg.getBoundingClientRect().right);
+        }
+        info.querySelectorAll('.mg-pill').forEach((p) => { right = Math.max(right, p.getBoundingClientRect().right); });
+        const clear = (right - ir.left) / s + 16 <= x;
+        shift = (clear ? box.y + box.h : box.y) - (info.offsetTop + line.offsetTop + line.offsetHeight);
+      }
+      info.style.transform = Math.abs(shift) > 0.5 ? 'translateY(' + shift.toFixed(2) + 'px)' : '';
+      // lifted above the button: the headline must leave room for it (htBuild); rebuild it when the lift changes
+      const up = Math.min(0, shift);
+      if (Math.abs(up - (this.infoUp || 0)) > 0.5) { this.infoUp = up; if (this.htEl) { clearTimeout(this.htT); this.htT = setTimeout(() => this.htBuild(), 60); } }
+    }
     const b0 = this.state.cvBox;
     if (!b0 || ['x', 'y', 'w', 'h'].some((key) => Math.abs(b0[key] - box[key]) > 0.5)) this.setState({ cvBox: box });
     if (this.onScroll) this.onScroll();
@@ -537,14 +559,18 @@ class Component extends DCLogic {
     const NAV = ['work', 'offer', 'contact'];
     if (!G) return { wrap: 'wrap', logo: '50%', work: 'calc(50% / 3)', offer: 'calc(50% / 3)', contact: 'calc(50% / 3)', logoH, logoFont };
     const c = G.c, n = G.n, px = (k, extra) => (k * c + extra).toFixed(2) + 'px';
-    const MIN_LOGO = 320;   // the name in Colfax 30px + padding
+    const MIN_LOGO = 320;   // the name in Inter Tight Bold 30px + padding
     const free = n * c - 260 - 96 * NAV.length, share = free / (NAV.length + 3);
     const k = Math.max(1, Math.round((96 + share) / c));
     const closedLogo = n - NAV.length * k;
     if (G.wrap || closedLogo * c < MIN_LOGO) {
       // name on its own row, the nav cells share the row below, still on grid lines
       const b = [0, 1, 2, 3].map((i) => Math.round(n * i / 3));
-      return { wrap: 'wrap', logo: px(n, 0), work: px(b[1] - b[0], 1), offer: px(b[2] - b[1], 1), contact: px(b[3] - b[2], 0), logoH, logoFont };
+      // very narrow phones (under ~355px): the name would be wider than the row and push the page sideways, so it shrinks to fit
+      // ("MYKYTA TSIVKUNOV" in Inter Tight Bold, letter-spacing -0.038em, is about 9.5 × the font size wide; 32px = padding, borders and a little air)
+      const fit = Math.floor((n * c - 32) / 9.5 * 10) / 10;
+      return { wrap: 'wrap', logo: px(n, 0), work: px(b[1] - b[0], 1), offer: px(b[2] - b[1], 1), contact: px(b[3] - b[2], 0), logoH,
+               logoFont: Math.min(parseFloat(logoFont), fit) + 'px' };
     }
     // closed: equal nav cells in whole grid cells; hovered: grows by whole cells taken from the name cell
     const room = Math.floor((closedLogo * c - MIN_LOGO) / c);
@@ -619,8 +645,6 @@ class Component extends DCLogic {
                       : { left: 'calc(100% - var(--gutter) - 268px)', top: 'calc(100% - 160px)', width: '268px', height: '67px' };
         return Object.assign(geo, { opacity: hidden ? 0 : 1, filter: hidden ? 'blur(10px)' : 'none', pe: hidden ? 'none' : 'auto', tab: hidden ? -1 : 0, ariaHidden: hidden ? 'true' : 'false' });
       })(),
-      brand: this.props.brand ?? '#9CAF88',
-      accent: this.props.accent ?? '#B8733B',
       setHero: this.setHero,
       setCanvas: this.setCanvas,
       setHt: this.setHt,
@@ -639,6 +663,7 @@ class Component extends DCLogic {
       openContact: open('contact'),
       close: open(null),
       svc: { ux: s === 0, brand: s === 1, graphic: s === 2 },
+      svcCls: { ux: s === 0 ? 'is-open' : '', brand: s === 1 ? 'is-open' : '', graphic: s === 2 ? 'is-open' : '' },   // What I offer: open panel, picture shown
       sign: { ux: s === 0 ? '−' : '+', brand: s === 1 ? '−' : '+', graphic: s === 2 ? '−' : '+' },
       pickUx: pick(0, false),
       pickBrand: pick(1, false),

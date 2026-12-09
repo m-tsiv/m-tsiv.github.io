@@ -7,10 +7,13 @@
 ```
 index.html            разметка всех секций: шапка, главный экран, Selected Works, What I offer, Contact, подвал
 styles.css            стили, стекло, анимации (шрифты подключаются с Google Fonts: Space Grotesk, Inter Tight, Sofia Sans, Source Serif 4)
-script.js             1. SETTINGS — настройки (стекло, цвета, заголовок с частицами)
+script.js             1. SETTINGS — настройки (стекло, заголовок с частицами)
                       2. маленький рантайм, который связывает разметку и логику
                       3. логика страницы: шапка, magnet grid, частицы, цвет линий, раскладка по сетке
-assets/img/           превью проектов Raumfinder
+raumfinder-desk.html  страница кейса Raumfinder Desk (case.css, case.js — раскладка по сетке)
+lightbox.js           лайтбокс для картинок кейса
+parallax.js           параллакс картинок для браузеров без scroll-driven анимаций
+assets/img/           превью проектов Raumfinder и картинки кейсов
 ```
 
 ## Как посмотреть
@@ -28,9 +31,11 @@ python3 -m http.server 8000
 ## Где что менять
 
 - **Тексты, ссылки, контакты** — прямо в `index.html`.
-- **Стекло, бренд-цвет, акцент, текст и параметры заголовка с частицами** — объект `SETTINGS` в начале `script.js`.
+- **Стекло, текст и параметры заголовка с частицами** — объект `SETTINGS` в начале `script.js`.
 - **Цвета, отступы, шрифты** — `styles.css` и инлайн-стили в `index.html`.
 - **Ширины колонок по сетке** — в `script.js`: `headerLayout`, `workLayout`, `contactLayout`, `footerLayout`. Превью проектов занимают 14 клеток сетки главного экрана.
+
+- **Картинки кейса** — блок `figure.cs-hero` в `raumfinder-desk.html`: картинка 2000 × 1400 в рамке 2:1 с параллаксом. Чтобы картинка открывалась в лайтбоксе, она обёрнута в `a.cs-zoom[data-lightbox]`: `href` — полноразмерный файл, `data-w` / `data-h` — его размер в пикселях.
 
 ## Привязки в разметке
 

@@ -142,3 +142,28 @@ html.lb-lock { overflow: hidden; }
 .cs-footer { background-color: #DCE5DF; color: #2C423F; }
 .cs-footer .cs-rail { border-color: #2C423F; }
 .cs-footer a:hover { color: #8A5226; }
+
+/* 10. user flow, built like What I offer on the main page (index.html, styles.css .acc-*): the picture beside the layers on
+   desktop, widths set by case.js (data-flow); tablets and phones stack them. All four pictures (1784 × 1124) are stacked and the
+   chosen one fades in. Parallax as the offer pictures: full frame width, centred (margin-top −31.5 % = half the picture's height
+   as a share of the width), zoomed 10 %, so 5 % of the height hides per side and ±4 % never shows an edge */
+.cs-flow { display: flex; flex-wrap: wrap; margin: 0 0 -1px 0; }
+.cs-flow-media { padding: 0; }
+.cs-flow-frame { position: relative; aspect-ratio: 1784 / 1124; overflow: hidden; }
+.cs-flow-img { position: absolute; left: 0; top: 50%; width: 100%; height: auto; margin-top: -31.5%; display: block; scale: 1.1;
+  --px-from: -4%; --px-to: 4%; opacity: 0; transition: opacity 0.6s ease; }
+.cs-flow-img.is-open { opacity: 1; }
+.cs-flow-side { display: flex; flex-direction: column; }
+.cs-flow-head, .cs-flow-item { margin: 0 0 -1px 0; }
+.cs-flow-head { padding: 20px 20px 24px; }
+.cs-flow-head h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(28.5px, 2.6125vw, 38px); font-weight: 700; line-height: 0.926;
+  letter-spacing: -0.017em; color: var(--case-text); }
+.cs-flow-item h4 { margin: 0; }
+.cs-flow-btn { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; padding: 12px 20px;
+  border: 0; background: transparent; color: var(--case-text); font: 600 18px/1.0833 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0.4px; text-align: left; cursor: pointer; }
+.cs-flow-sign { font-size: 18px; font-weight: 400; }
+.cs-flow-item p { margin: 0; padding: 0 20px 20px; font-size: 16px; line-height: 1.55; letter-spacing: 0.2px; color: var(--case-muted); }
+.cs-flow-rest { flex: 1; border-right: 1px solid var(--case-text); }
+.cs-flow:not(.is-side) .cs-flow-rest { display: none; }
+@media (prefers-reduced-motion: reduce) { .cs-flow-img { transition: none; } }

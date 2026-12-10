@@ -9,6 +9,8 @@
                         Work / What I offer / Contact cells; on tablets and phones it spans the frame under the text
      data-hdr           on the header nav (logo + three links, sized like the compact main header)
      data-ft-h          on the footer column whose min-height is one footer cell (as on the main page)
+     data-flow          on the user flow block: on desktop the picture takes about two thirds of the frame in whole grid cells and
+                        the layers the rest; on tablets and phones both span the frame. Its layers open like What I offer.
    Header line colours: tone.js. */
 (() => {
   const root = document.documentElement;
@@ -90,6 +92,40 @@
     cells.forEach((el) => { el.style.minHeight = tallest + 'px'; });
   }
 
+  // user flow: picture | heading and layers side by side on desktop, stacked otherwise
+  function layoutFlow(flow, G) {
+    const side = mode(G) === 0, k = Math.round(G.n * 2 / 3);
+    const media = flow.querySelector('.cs-flow-media'), aside = flow.querySelector('.cs-flow-side');
+    flow.classList.toggle('is-side', side);
+    media.style.flex = side ? '0 0 ' + px(G, k, 1) : '0 0 100%';
+    media.style.margin = side ? '0 -1px 0 0' : '0 0 -1px 0';
+    aside.style.flex = side ? '0 0 ' + px(G, G.n - k, 0) : '0 0 100%';
+  }
+
+  // user flow layers: an accordion like What I offer (styles.css, .acc-*), but every layer can be closed again. The open layer
+  // shows the flow with that layer highlighted (and the lightbox opens that picture); with none open the plain flow shows.
+  function initFlow(flow) {
+    const btns = Array.from(flow.querySelectorAll('.cs-flow-btn'));
+    const imgs = Array.from(flow.querySelectorAll('.cs-flow-img'));
+    const zoom = flow.querySelector('a[data-lightbox]');
+    function pick(layer) {
+      btns.forEach((b) => {
+        const on = b.dataset.layer === layer;
+        b.classList.toggle('is-open', on);
+        b.setAttribute('aria-expanded', on ? 'true' : 'false');
+        b.querySelector('.cs-flow-sign').textContent = on ? '\u2212' : '+';
+        document.getElementById(b.getAttribute('aria-controls')).classList.toggle('is-open', on);
+      });
+      imgs.forEach((img) => {
+        const on = img.dataset.layer === layer;
+        img.classList.toggle('is-open', on);
+        if (on) { img.removeAttribute('aria-hidden'); if (zoom) zoom.href = img.getAttribute('src'); }
+        else img.setAttribute('aria-hidden', 'true');
+      });
+    }
+    btns.forEach((b) => b.addEventListener('click', () => pick(b.getAttribute('aria-expanded') === 'true' ? '' : b.dataset.layer)));
+  }
+
   function layout() {
     const G = grid();
     root.style.setProperty('--c', G.c.toFixed(2) + 'px');
@@ -101,11 +137,15 @@
     if (intro) layoutIntro(intro, G);
     const nav = document.querySelector('[data-hdr]');
     if (nav) layoutHeader(nav, G);
+    const flow = document.querySelector('[data-flow]');
+    if (flow) layoutFlow(flow, G);
     const ft = document.querySelector('[data-ft-h]');
     if (ft) ft.style.minHeight = G.wrap ? '0px' : px(G, Math.round(G.n / 4), 0);
   }
 
   layout();
+  const flow = document.querySelector('[data-flow]');
+  if (flow) initFlow(flow);
   let t;
   window.addEventListener('resize', () => { cancelAnimationFrame(t); t = requestAnimationFrame(layout); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);

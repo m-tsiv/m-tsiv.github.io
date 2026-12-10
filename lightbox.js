@@ -27,7 +27,7 @@
   function open(a) {
     clearTimeout(closing);
     w = +a.dataset.w || 1600; h = +a.dataset.h || 1000;
-    const inner = a.querySelector('img');
+    const inner = a.querySelector('img.is-open') || a.querySelector('img');   // stacked pictures: the one shown
     img.src = a.href;
     img.alt = inner ? inner.alt : '';
     dlg.setAttribute('aria-label', a.getAttribute('aria-label') || 'Image');

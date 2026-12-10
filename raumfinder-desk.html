@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Sofia+Sans:wght@500&amp;display=swap">
 <link rel="stylesheet" href="styles.css?v=20261209">
-<link rel="stylesheet" href="case.css?v=20261210b">
+<link rel="stylesheet" href="case.css?v=20261210e">
 </head>
 <body>
 <div class="cs-page">
@@ -75,7 +75,7 @@
 <!-- 5. overview dashboard: full-width visual, same frame and parallax as the hero -->
 <figure class="cell cell-light cs-hero" style="margin: -1px 0 -1px 0">
 <a href="assets/img/raumfinder-desk-uebersicht-full.webp" class="cs-zoom" data-lightbox data-w="2880" data-h="1800" aria-label="Open the overview dashboard full size">
-<div class="cs-hero-frame px-frame"><img class="px" src="assets/img/raumfinder-desk-uebersicht.webp?v=20261209b" alt="Raumfinder Desk, the overview dashboard: four key figures (active listings, new applications, viewings today, in review), the AI summary for today, the landlord's listings, today's and tomorrow's viewings and recent activity." width="2000" height="1400" loading="lazy" decoding="async"></div>
+<div class="cs-hero-frame px-frame"><img class="px" src="assets/img/raumfinder-desk-uebersicht.webp?v=20261210c" alt="Raumfinder Desk, the overview dashboard: four key figures (active listings, new applications, viewings today, in review), the AI summary for today, the landlord's listings, today's and tomorrow's viewings and recent activity." width="2000" height="1400" loading="lazy" decoding="async"></div>
 </a>
 </figure>
 
@@ -138,6 +138,40 @@
 </tbody>
 </table>
 
+<!-- 9. user flow -->
+<section class="cell cell-light cs-section" aria-labelledby="user-flow">
+<h2 id="user-flow">User Flow</h2>
+<p class="cs-lead">The branch depth mirrors the landlord's work: Applications is the main task, so it gets the most structure and the most screen detail.</p>
+</section>
+
+<!-- 10. user flow and its three layers, built like What I offer on the main page: the picture on the left (14 grid cells on
+     desktop), on the right a heading cell and the layers as an accordion (styles.css, .acc-*). Opening a layer swaps the picture
+     for the same flow with that layer highlighted; with every layer closed the plain flow shows. Tablets and phones: the picture
+     spans the frame and the accordion follows under it (case.js, data-flow). The picture opens full size in the lightbox. -->
+<div class="cs-flow" data-flow>
+<div class="cell cell-light cs-flow-media">
+<a href="assets/img/raumfinder-desk-user-flow.webp?v=20261210e" class="cs-zoom" data-lightbox data-w="1784" data-h="1124" aria-label="Open the user flow full size">
+<div class="cs-flow-frame px-frame"><img class="cs-flow-img px is-open" data-layer="" src="assets/img/raumfinder-desk-user-flow.webp?v=20261210e" alt="User flow of Raumfinder Desk: from the start screen to sign-in or sign-up with account type and identity check, into the Overview with the AI assistant and the sidebar (Listings, Applications, Candidates, Viewings, Analytics) and My account; Applications branches into the applications table, bulk selection and application details, each with reject, request documents and invite." width="1784" height="1124" loading="lazy" decoding="async"><img class="cs-flow-img px" data-layer="entry" src="assets/img/raumfinder-desk-user-flow-entry.webp?v=20261210e" alt="The user flow with the entry layer highlighted: start screen, sign-in or sign-up, account type, identity check and the “under review” status." aria-hidden="true" width="1784" height="1124" loading="lazy" decoding="async"><img class="cs-flow-img px" data-layer="home" src="assets/img/raumfinder-desk-user-flow-home.webp?v=20261210e" alt="The user flow with the home layer highlighted: the Overview with the AI assistant, the sidebar with its five areas and My account with settings, help and uploaded documents." aria-hidden="true" width="1784" height="1124" loading="lazy" decoding="async"><img class="cs-flow-img px" data-layer="depth" src="assets/img/raumfinder-desk-user-flow-depth.webp?v=20261210e" alt="The user flow with the depth layer highlighted: the applications table, bulk selection and application details, each with reject, request documents and invite." aria-hidden="true" width="1784" height="1124" loading="lazy" decoding="async"></div>
+</a>
+</div>
+<section class="cs-flow-side" aria-labelledby="layers">
+<div class="cell cell-light cs-flow-head"><h3 id="layers">The flow has three layers.</h3></div>
+<div class="cell cell-light cs-flow-item">
+<h4><button type="button" class="acc-btn cs-flow-btn" data-layer="entry" aria-expanded="false" aria-controls="layer-entry"><span class="acc-title">1. Entry</span><span class="cs-flow-sign" aria-hidden="true">+</span></button></h4>
+<div class="acc-body" id="layer-entry"><div class="acc-in"><p>First screen, then login or sign-up. Sign-up asks for a landlord type (private landlord, or agent / property manager) and an identity check (App Ident, eID or Postident). The check can be postponed, and an “under review” status leads into the portal, but creating a listing requires a passed check.</p></div></div>
+</div>
+<div class="cell cell-light cs-flow-item">
+<h4><button type="button" class="acc-btn cs-flow-btn" data-layer="home" aria-expanded="false" aria-controls="layer-home"><span class="acc-title">2. Home</span><span class="cs-flow-sign" aria-hidden="true">+</span></button></h4>
+<div class="acc-body" id="layer-home"><div class="acc-in"><p>The Overview with the AI assistant, and a sidebar with five areas: Listings, Applications, Candidates, Viewings and Statistics. A personal account area holds settings, help and uploaded documents.</p></div></div>
+</div>
+<div class="cell cell-light cs-flow-item">
+<h4><button type="button" class="acc-btn cs-flow-btn" data-layer="depth" aria-expanded="false" aria-controls="layer-depth"><span class="acc-title">3. Depth</span><span class="cs-flow-sign" aria-hidden="true">+</span></button></h4>
+<div class="acc-body" id="layer-depth"><div class="acc-in"><p>Applications is the deepest branch: the table leads to bulk selection or to a single application, and both offer the same three actions: decline, request documents, invite.</p></div></div>
+</div>
+<div class="cs-flow-rest" aria-hidden="true"></div>
+</section>
+</div>
+
 <div class="cs-rail" aria-hidden="true" style="height: 120px; margin-top: -1px"></div>
 </div>
 </main>
@@ -158,10 +192,10 @@
 </footer>
 
 </div>
-<script src="case.js?v=20261210b"></script>
+<script src="case.js?v=20261210e"></script>
 <script src="tone.js?v=20261209"></script>
 <script src="hlines.js?v=20261209"></script>
 <script src="parallax.js?v=20261209"></script>
-<script src="lightbox.js?v=20261209b"></script>
+<script src="lightbox.js?v=20261210e"></script>
 </body>
 </html>

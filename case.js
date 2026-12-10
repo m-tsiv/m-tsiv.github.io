@@ -93,6 +93,9 @@
   function layout() {
     const G = grid();
     root.style.setProperty('--c', G.c.toFixed(2) + 'px');
+    // hypotheses table (case.css, .cs-hyp): the hypothesis column is about half the frame, in whole grid cells after the # column
+    root.dataset.csMode = mode(G);   // 0 desktop, 1 tablet, 2 phone, for layouts that only CSS changes (case.css, .cs-hyp)
+    root.style.setProperty('--hyp-w', px(G, Math.ceil((G.n - 1) / 2), 0));
     document.querySelectorAll('.cs-row[data-cols]:not(.cs-metas)').forEach((row) => layoutRow(row, G));
     const intro = document.querySelector('[data-intro]');
     if (intro) layoutIntro(intro, G);

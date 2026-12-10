@@ -6,9 +6,9 @@
 <title>Raumfinder Desk, case study by Mykyta Tsivkunov</title>
 <meta name="description" content="A web portal where landlords, agents and property managers in Germany create listings, process applications and choose their tenant.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Sofia+Sans:wght@500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Sofia+Sans:wght@500&amp;display=swap">
 <link rel="stylesheet" href="styles.css?v=20261209">
-<link rel="stylesheet" href="case.css?v=20261209d">
+<link rel="stylesheet" href="case.css?v=20261210b">
 </head>
 <body>
 <div class="cs-page">
@@ -98,6 +98,46 @@
 <p class="cs-lead">Each hypothesis points to one element of the final interface. Four of them meet on a single screen, the Applications table.</p>
 </section>
 
+<!-- 8. hypotheses table: #, hypothesis, where it shows up (a crop of the interface above its label).
+     Column widths follow the grid (case.js sets --c and --hyp-w). Tablets and phones: the crop and label move under
+     the hypothesis. Roles keep the table semantics when the rows are laid out as grids. -->
+<table class="cs-hyp" role="table" aria-labelledby="hypotheses">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col" class="cell cell-light cs-hyp-num">#</th>
+<th role="columnheader" scope="col" class="cell cell-light cs-hyp-text">Hypothesis</th>
+<th role="columnheader" scope="col" class="cell cell-light cs-hyp-where">Where it shows up</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell" class="cell cell-light cs-hyp-num">1</td>
+<td role="cell" class="cell cell-light cs-hyp-text">Showing document completeness (“3/5”) in the row lets landlords skip incomplete applications without opening each one.</td>
+<td role="cell" class="cell cell-light cs-hyp-where"><div class="cell cell-light cs-hyp-shot"><img src="assets/img/raumfinder-desk-hyp-dots.webp" alt="Document completeness shown as five dots, three filled, and the count 3/5." width="1822" height="233" loading="lazy" decoding="async"></div><p>Five-dot indicator in the table</p></td>
+</tr>
+<tr role="row">
+<td role="cell" class="cell cell-light cs-hyp-num">2</td>
+<td role="cell" class="cell cell-light cs-hyp-text">Bulk actions are the most valuable feature when many applications arrive.</td>
+<td role="cell" class="cell cell-light cs-hyp-where"><div class="cell cell-light cs-hyp-shot"><img src="assets/img/raumfinder-desk-hyp-bulk.webp" alt="Action bar above the table: 2 selected, with buttons to mark as seen, request documents, invite to a viewing, add to candidates or decline." width="1828" height="233" loading="lazy" decoding="async"></div><p>Action bar for selected rows</p></td>
+</tr>
+<tr role="row">
+<td role="cell" class="cell cell-light cs-hyp-num">3</td>
+<td role="cell" class="cell cell-light cs-hyp-text">Ready-made filters are used more than a custom filter builder.</td>
+<td role="cell" class="cell cell-light cs-hyp-where"><div class="cell cell-light cs-hyp-shot"><img src="assets/img/raumfinder-desk-hyp-filters.webp" alt="Filter chips with counts: all 12, open 3, no reaction for over 48 hours 4, documents complete 5, income at least three times the warm rent 5." width="1829" height="232" loading="lazy" decoding="async"></div><p>Filter chips with live counts</p></td>
+</tr>
+<tr role="row">
+<td role="cell" class="cell cell-light cs-hyp-num">4</td>
+<td role="cell" class="cell cell-light cs-hyp-text">Choosing between more than three candidates makes the decision harder.</td>
+<td role="cell" class="cell cell-light cs-hyp-where"><div class="cell cell-light cs-hyp-shot"><img src="assets/img/raumfinder-desk-hyp-shortlist.webp" alt="Comparison of three shortlisted candidates side by side, each with status and document completeness." width="1828" height="233" loading="lazy" decoding="async"></div><p>Shortlist limited to three</p></td>
+</tr>
+<tr role="row">
+<td role="cell" class="cell cell-light cs-hyp-num">5</td>
+<td role="cell" class="cell cell-light cs-hyp-text">A visible “next step” prevents forgotten applications.</td>
+<td role="cell" class="cell cell-light cs-hyp-where"><div class="cell cell-light cs-hyp-shot"><img src="assets/img/raumfinder-desk-hyp-next-step.webp" alt="The AI summary for today: 10 new applications for one listing, 5 of them complete, with an Open button." width="1827" height="233" loading="lazy" decoding="async"></div><p>Column “AI Collections for Today” as a status indicator and next step advice.</p></td>
+</tr>
+</tbody>
+</table>
+
 <div class="cs-rail" aria-hidden="true" style="height: 120px; margin-top: -1px"></div>
 </div>
 </main>
@@ -118,7 +158,7 @@
 </footer>
 
 </div>
-<script src="case.js?v=20261209"></script>
+<script src="case.js?v=20261210b"></script>
 <script src="tone.js?v=20261209"></script>
 <script src="hlines.js?v=20261209"></script>
 <script src="parallax.js?v=20261209"></script>

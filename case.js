@@ -124,6 +124,13 @@
       });
     }
     btns.forEach((b) => b.addEventListener('click', () => pick(b.getAttribute('aria-expanded') === 'true' ? '' : b.dataset.layer)));
+    // a click anywhere else closes the open layer and brings back the plain flow; the layers themselves, the picture (it opens
+    // the lightbox with the picture shown) and the lightbox do not count
+    document.addEventListener('click', (e) => {
+      if (!btns.some((b) => b.getAttribute('aria-expanded') === 'true')) return;
+      if (e.target.closest('.cs-flow-item, .cs-flow-media, .lb')) return;
+      pick('');
+    });
   }
 
   function layout() {

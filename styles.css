@@ -8,7 +8,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 0; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: #8A5226; }
 *, *::before, *::after { box-sizing: border-box; }
-a:focus-visible, button:focus-visible { outline: 2px solid #B8733B; outline-offset: 3px; }
+/* Design-system rule: accessibility-focus-color. Whatever is reached from the keyboard shows a 2px focus ring, 3px off the
+   element. Its colour (--focus) is set by focus.js from the background around the element: the same HSL hue and saturation,
+   Lightness + 30 (or − 30 where + 30 would pass 100 %). No page or component sets its own focus colour; only the offset may
+   change (an inset ring over a full-bleed picture, for example). Every page loads focus.js. */
+:focus-visible { outline: 2px solid var(--focus, currentColor); outline-offset: 3px; }
 
 @property --line { syntax: '<color>'; inherits: true; initial-value: #2C423F; }
 .cell { position: relative; border: 1px solid var(--line); }
@@ -31,7 +35,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid #B8733B; outline-offs
 .cell.cell-light { --line: #F2F0EF; }
 .cell.no-top { border-top-color: transparent; }
 .cell.no-top::before { display: none; }
-#work a:focus-visible { outline-color: #F2F0EF; }
 .cell::after { bottom: -3px; }
 .cell:focus-within { background-color: rgba(236, 241, 244, 0.72); }
 
@@ -144,7 +147,6 @@ header nav > div { min-width: 0; }
 .view-case svg { display: block; transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); }
 .view-case:hover { background-color: #F2F0EF; color: #2C423F; }
 .view-case:hover svg { transform: translateX(3px); }
-#work .view-case:focus-visible { outline-color: #F2F0EF; }
 
 /* parallax: while its frame (.px-frame, which clips) crosses the screen, the image (.px) slides from --px-from to --px-to
    (% of its own height): it enters on its lower part and leaves on its upper part, so it moves slower than the page.
@@ -172,7 +174,7 @@ header nav > div { min-width: 0; }
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 50%); mask-image: linear-gradient(to bottom, #000 0%, transparent 50%); }
 
 .field input, .field select, .field textarea { display: block; width: 100%; border: 0; background: transparent; color: #2C423F;
-  font: 500 20px/1.3 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; padding: 0; margin: 0; outline: none; -webkit-appearance: none; appearance: none; border-radius: 0; }
+  font: 500 20px/1.3 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; padding: 0; margin: 0; -webkit-appearance: none; appearance: none; border-radius: 0; }
 .field textarea { resize: vertical; font: 400 17px/1.5 'Source Serif 4', Georgia, serif; }
 .field input::placeholder, .field textarea::placeholder { color: #5A6B68; }
 

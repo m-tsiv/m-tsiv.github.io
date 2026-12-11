@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Sofia+Sans:wght@500&amp;display=swap">
 <link rel="stylesheet" href="styles.css?v=20261209">
-<link rel="stylesheet" href="case.css?v=20261210h">
+<link rel="stylesheet" href="case.css?v=20261211c">
 </head>
 <body>
 <div class="cs-page">
@@ -172,6 +172,34 @@
 </section>
 </div>
 
+<!-- 11. key decisions -->
+<section class="cell cell-light cs-section" aria-labelledby="key-decisions">
+<h2 id="key-decisions">Key Decisions</h2>
+<p class="cs-lead">Four decisions carry the design. The first two put the five hypotheses on screen, the other two make the portal readable at the level of the whole portfolio and of a single listing.</p>
+</section>
+
+<!-- 12. decision 1: a heading cell, then three screens in a row (case.js, data-kd). On desktop, pointing at a screen (or focusing
+     its link, or tapping it) widens it to about half the frame while the other two narrow, and its description opens below it; moving
+     away brings the three equal screens back. Tablets and phones: the screens stack, each with its description open.
+     Each screen opens its full-size picture (2880 × 1800, without the frame) in the lightbox. -->
+<section class="cs-kd-block" aria-labelledby="kd-1">
+<div class="cell cell-light cs-kd-head"><h3 id="kd-1">1. Applications: scan, filter, decide</h3><p>Hypotheses 1, 2, 3 and 5.</p></div>
+<div class="cs-kd" data-kd>
+<figure class="cs-kd-item" style="--kd-x: 40%">
+<div class="cell cell-light cs-kd-shot"><a href="assets/img/raumfinder-desk-kd-selection-full.webp" class="cs-zoom" data-lightbox data-w="2880" data-h="1800" aria-label="Open the applications table with the action bar full size"><div class="cs-kd-frame px-frame"><img class="px" src="assets/img/raumfinder-desk-kd-selection.webp?v=20261211b" alt="The applications table with two rows ticked: filter chips with counts above it, the action bar with 2 selected (mark as seen, request documents, invite to a viewing, add to candidates, decline) and a success message that the selected applications were marked as candidates." width="1498" height="1050" loading="lazy" decoding="async"><span class="cs-kd-shade" aria-hidden="true"></span></div></a></div>
+<figcaption class="cs-kd-body"><div class="cs-kd-in"><div class="cell cell-light cs-kd-text"><p>Each row shows a five-dot document score (“3/5”), the ratio of net income to warm rent (“3.4×”) and a column “Status and next step”, so an applicant can be judged without opening the row. Filter chips with live counts (“No reply &gt; 48 h”, “Income ≥ 3× warm rent”) replace a filter builder.</p></div></div></figcaption>
+</figure>
+<figure class="cs-kd-item" style="--kd-x: 88%">
+<div class="cell cell-light cs-kd-shot"><a href="assets/img/raumfinder-desk-kd-panel-full.webp" class="cs-zoom" data-lightbox data-w="2880" data-h="1800" aria-label="Open the applicant side panel full size"><div class="cs-kd-frame px-frame"><img class="px" src="assets/img/raumfinder-desk-kd-panel.webp?v=20261211b" alt="The applications table with a side panel for one applicant: tabs Overview, Documents 2/5 and History, the tenant's self-disclosure, a hint that the app now shows the status “seen by provider”, a private note and the buttons add to candidates, decline and invite to a viewing." width="1498" height="1050" loading="lazy" decoding="async"><span class="cs-kd-shade" aria-hidden="true"></span></div></a></div>
+<figcaption class="cs-kd-body"><div class="cs-kd-in"><div class="cell cell-light cs-kd-text"><p>Ticking rows reveals an action bar: invite to a viewing, add to candidates, decline. Opening an applicant slides in a side panel (Overview, Documents 2/5, History) with the tenant's self-disclosure, a private note and the key actions. The list stays in view and arrows step through applicants. A hint shows what the tenant sees in the app (“seen by provider”), which connects both sides of the ecosystem.</p></div></div></figcaption>
+</figure>
+<figure class="cs-kd-item" style="--kd-x: 50%">
+<div class="cell cell-light cs-kd-shot"><a href="assets/img/raumfinder-desk-kd-decline-full.webp" class="cs-zoom" data-lightbox data-w="2880" data-h="1800" aria-label="Open the decline dialog full size"><div class="cs-kd-frame px-frame"><img class="px" src="assets/img/raumfinder-desk-kd-decline.webp?v=20261211b" alt="The dialog for declining 8 applications at once: four reasons to choose from, a preview of the message tenants see in the app, a notice that 8 candidates will be notified and the action can be undone for a few seconds, and the buttons cancel and decline 8 applications." width="1498" height="1050" loading="lazy" decoding="async"><span class="cs-kd-shade" aria-hidden="true"></span></div></a></div>
+<figcaption class="cs-kd-body"><div class="cs-kd-in"><div class="cell cell-light cs-kd-text"><p>Declining a batch is the riskiest bulk action, because every applicant on the list is a real person waiting for an answer. Declining needs a reason, so the confirmation asks for one from four options and previews the exact message tenants will see in the app. The title and the red button repeat the count (“Decline 8 applications”), and a notice says that 8 candidates will be notified and that the action can be undone for a few seconds. That keeps a one-click bulk action fast but not careless, and no tenant is left without an answer.</p></div></div></figcaption>
+</figure>
+</div>
+</section>
+
 <div class="cs-rail" aria-hidden="true" style="height: 120px; margin-top: -1px"></div>
 </div>
 </main>
@@ -181,10 +209,10 @@
 <div data-ft-h style="display: flex; flex-direction: column">
 <div class="cs-rail" aria-hidden="true" style="flex: 1"></div>
 <div class="cs-row" data-cols="4 4 2" style="margin-top: -1px">
-<div class="cell" style="padding: 20px; color: #3A504C">UX/UI, brand and graphic design</div>
-<div class="cell" style="padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px"><a href="index.html#work">Work</a><a href="index.html#offer">What I offer</a><a href="index.html#contact">Contact</a></div>
-<div class="cell" style="padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px"><a href="https://www.linkedin.com/in/mykyta-tsivkunov" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/tsivkunov" target="_blank" rel="noopener">Behance</a></div>
-<div class="cell" style="padding: 20px">© 2027 MYKYTA TSIVKUNOV</div>
+<div class="cell cell-light cs-ft-note" style="padding: 20px">UX/UI, brand and graphic design</div>
+<div class="cell cell-light" style="padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px"><a href="index.html#work">Work</a><a href="index.html#offer">What I offer</a><a href="index.html#contact">Contact</a></div>
+<div class="cell cell-light" style="padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px"><a href="https://www.linkedin.com/in/mykyta-tsivkunov" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/tsivkunov" target="_blank" rel="noopener">Behance</a></div>
+<div class="cell cell-light" style="padding: 20px">© 2027 MYKYTA TSIVKUNOV</div>
 </div>
 </div>
 <div class="cs-rail" aria-hidden="true" style="height: 28px; margin-top: -1px"></div>
@@ -192,7 +220,7 @@
 </footer>
 
 </div>
-<script src="case.js?v=20261210f"></script>
+<script src="case.js?v=20261211b"></script>
 <script src="tone.js?v=20261209"></script>
 <script src="hlines.js?v=20261209"></script>
 <script src="parallax.js?v=20261209"></script>

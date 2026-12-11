@@ -143,10 +143,11 @@ html.lb-lock { overflow: hidden; }
 .cs-text h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(28.5px, 2.6125vw, 38px); font-weight: 700; line-height: 0.926; letter-spacing: -0.017em; color: var(--case-text); }
 .cs-text p { margin: 0; max-width: 30em; font-size: 16px; line-height: 1.55; letter-spacing: 0.2px; color: var(--case-muted); }
 
-/* footer: same as the main page */
-.cs-footer { background-color: #DCE5DF; color: #2C423F; }
-.cs-footer .cs-rail { border-color: #2C423F; }
-.cs-footer a:hover { color: #8A5226; }
+/* footer: the case page's own colours (page background, light lines and text), not the main page's light footer */
+.cs-footer { background-color: var(--case-bg); color: var(--case-text); }
+.cs-footer .cs-ft-note { color: var(--case-muted); }
+.cs-footer a { transition: color 0.25s ease; }
+.cs-page .cs-footer a:hover { color: var(--case-muted); }
 
 /* 10. user flow, built like What I offer on the main page (index.html, styles.css .acc-*): the picture beside the layers on
    desktop, widths set by case.js (data-flow); tablets and phones stack them. All four pictures (1784 × 1124) are stacked and the
@@ -167,8 +168,52 @@ html.lb-lock { overflow: hidden; }
 .cs-flow-btn { display: flex; width: 100%; justify-content: flex-start; align-items: center; gap: 16px; min-height: 44px; padding: 12px 20px;
   border: 0; background: transparent; color: var(--case-text); font: 600 18px/1.0833 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
   letter-spacing: 0.4px; text-align: left; cursor: pointer; }
+.cs-flow-btn .acc-title { transition: font-size 0.55s cubic-bezier(0.4, 0, 0.2, 1), translate 0.3s ease; }
+/* hover: the layer's cell lights up a little and its title steps to the right, so the rows read as clickable */
+.cs-flow-item { transition: background-color 0.3s ease; }
+.cs-flow-item:has(.cs-flow-btn:hover) { background-color: rgba(242, 240, 239, 0.12); }
+.cs-flow-btn:hover .acc-title { translate: 4px 0; }
 .cs-flow-sign { flex: none; width: 12px; text-align: center; font-size: 18px; font-weight: 400; }
 .cs-flow-item p { margin: 0; padding: 0 20px 20px; font-size: 16px; line-height: 1.55; letter-spacing: 0.2px; color: var(--case-muted); }
 .cs-flow-rest { flex: 1; border-right: 1px solid var(--case-text); }
 .cs-flow:not(.is-side) .cs-flow-rest { display: none; }
-@media (prefers-reduced-motion: reduce) { .cs-flow-img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cs-flow-img, .cs-flow-item, .cs-flow-btn .acc-title { transition: none; } }
+
+/* 12. key decisions: a heading cell (title, then the hypotheses it covers), then three screens in a row. Desktop (case.js sets
+   .is-side and the widths in whole grid cells): at rest the three share the frame; the screen in use (.is-on) takes about half
+   and the other two split the rest, all widths sliding like the user flow layers. The screens keep one height, the active
+   screen's at the pictures' 1498 × 1050 (--kd-h), so the narrow ones are cropped at the sides (--kd-x picks which part stays) and nothing under
+   the pointer moves up or down. Its description opens below it (grid row 0fr -> 1fr, as the layers). Each screen has a soft
+   inner shadow; on the active one it fades out, on the other two it grows darker. Parallax as the user flow picture: zoomed
+   10 %, so 5 % of the height hides per side and +-4 % never shows an edge.
+   Tablets and phones: the screens stack at 1498 × 1050, each with its description open. */
+.cs-kd-block { margin: 0 0 -1px 0; }
+.cs-kd-head { margin: 0 0 -1px 0; padding: 20px 20px 24px; }
+.cs-kd-head h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(28.5px, 2.6125vw, 38px); font-weight: 700; line-height: 0.926;
+  letter-spacing: -0.017em; color: var(--case-text); }
+.cs-kd-head p { margin: 12px 0 0; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: var(--case-muted); }
+.cs-kd { position: relative; display: flex; align-items: flex-start; }
+.cs-kd::before { content: ""; position: absolute; inset: 0; border-left: 1px solid var(--case-text); border-right: 1px solid var(--case-text); pointer-events: none; }
+.cs-kd-item { margin: 0; min-width: 0; outline: none; cursor: default; transition: flex-basis 0.55s cubic-bezier(0.4, 0, 0.2, 1); }
+.cs-kd-shot { padding: 0; }
+.cs-kd-frame { position: relative; height: var(--kd-h, 400px); overflow: hidden; background-color: #FDF6EC; }
+.cs-kd-frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--kd-x, 50%) 50%;
+  scale: 1.1; --px-from: -4%; --px-to: 4%; }
+.cs-kd-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background-color: rgba(9, 34, 42, 0);
+  box-shadow: inset 0 0 28px rgba(9, 34, 42, 0.3); transition: box-shadow 0.55s ease, background-color 0.55s ease; }
+.cs-kd.is-side.is-active .cs-kd-item:not(.is-on) .cs-kd-shade { background-color: rgba(9, 34, 42, 0.12); box-shadow: inset 0 0 60px rgba(9, 34, 42, 0.6); }
+.cs-kd.is-side .cs-kd-item.is-on .cs-kd-shade { box-shadow: inset 0 0 28px rgba(9, 34, 42, 0); }
+/* the description: the box reaches 4px past the text cell on every side, so the cell's corner squares are not cut off */
+.cs-kd-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s cubic-bezier(0.4, 0, 0.2, 1); }
+.cs-kd-in { min-height: 0; overflow: hidden; margin: -4px; padding: 4px; opacity: 0; transition: opacity 0.3s ease; }
+.cs-kd-item.is-on .cs-kd-body { grid-template-rows: 1fr; }
+.cs-kd-item.is-on .cs-kd-in { opacity: 1; transition: opacity 0.45s ease 0.15s; }
+.cs-kd-text { margin: -1px 0 0; padding: 20px 20px 24px; }
+.cs-kd-text p { margin: 0; max-width: 36em; font-size: 16px; line-height: 1.55; letter-spacing: 0.2px; color: var(--case-muted); }
+.cs-kd:not(.is-side) { flex-direction: column; align-items: stretch; }
+.cs-kd:not(.is-side) .cs-kd-item { margin: 0 0 -1px 0; }
+.cs-kd:not(.is-side) .cs-kd-item:last-child { margin-bottom: 0; }
+.cs-kd:not(.is-side) .cs-kd-frame { height: auto; aspect-ratio: 1498 / 1050; }
+.cs-kd:not(.is-side) .cs-kd-body { grid-template-rows: 1fr; }
+.cs-kd:not(.is-side) .cs-kd-in { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cs-kd-item, .cs-kd-shade, .cs-kd-body, .cs-kd-in, .cs-kd-item.is-on .cs-kd-in { transition: none; } }

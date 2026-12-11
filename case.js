@@ -11,6 +11,8 @@
      data-ft-h          on the footer column whose min-height is one footer cell (as on the main page)
      data-flow          on the user flow block: on desktop the picture takes about two thirds of the frame in whole grid cells and
                         the layers the rest; on tablets and phones both span the frame. Its layers open like What I offer.
+     data-kd            on a row of key-decision screens: on desktop they share the frame and the one in use widens to about
+                        half of it (whole grid cells); on tablets and phones they stack (case.css, .cs-kd).
    Header line colours: tone.js. */
 (() => {
   const root = document.documentElement;
@@ -133,6 +135,61 @@
     });
   }
 
+  // key decisions: N screens in a row on desktop. At rest they split the frame evenly; the active one (.is-on) gets about half
+  // and the others split the rest, in whole grid cells. The last one starts 1px short and grows into what is left, as in
+  // layoutRow. All screens share the active screen's height at the pictures' 1498 × 1050 (--kd-h).
+  function sizeKd(kd) {
+    const G = kd._G;
+    const items = Array.from(kd.children), N = items.length;
+    if (!G || !kd.classList.contains('is-side')) { items.forEach((el) => { el.style.flex = ''; el.style.margin = ''; }); return; }
+    const on = items.findIndex((el) => el.classList.contains('is-on'));
+    const big = Math.round(G.n / 2);
+    let ks;
+    if (on < 0) {
+      const b = (i) => Math.round(G.n * i / N);
+      ks = items.map((_, i) => b(i + 1) - b(i));
+    } else {
+      const b = (i) => Math.round((G.n - big) * i / (N - 1));
+      let j = 0;
+      ks = items.map((_, i) => { if (i === on) return big; j += 1; return b(j) - b(j - 1); });
+    }
+    items.forEach((el, i) => {
+      const last = i === N - 1;
+      el.style.flex = last ? '1 1 ' + px(G, ks[i], -1) : '0 0 ' + px(G, ks[i], 1);
+      el.style.margin = last ? '0' : '0 -1px 0 0';
+    });
+  }
+
+  function layoutKd(kd, G) {
+    const side = mode(G) === 0;
+    kd._G = G;
+    kd.classList.toggle('is-side', side);
+    if (side) kd.style.setProperty('--kd-h', (Math.round(G.n / 2) * G.c * 1050 / 1498).toFixed(2) + 'px');
+    else kd.style.removeProperty('--kd-h');
+    sizeKd(kd);
+  }
+
+  // pointing at a screen, focusing it or tapping it makes it the active one; leaving the row (pointer, focus, or a tap
+  // elsewhere) brings back the even row. Only on desktop; stacked screens always show their descriptions.
+  function initKd(kd) {
+    const items = Array.from(kd.children);
+    function set(item) {
+      if (item && !kd.classList.contains('is-side')) item = null;
+      if (items.every((el) => el.classList.contains('is-on') === (el === item))) return;
+      items.forEach((el) => el.classList.toggle('is-on', el === item));
+      kd.classList.toggle('is-active', !!item);
+      sizeKd(kd);
+    }
+    items.forEach((el) => {
+      el.addEventListener('mouseenter', () => set(el));
+      el.addEventListener('focusin', () => set(el));
+      el.addEventListener('click', () => set(el));
+    });
+    kd.addEventListener('mouseleave', () => set(null));
+    kd.addEventListener('focusout', (e) => { if (!kd.contains(e.relatedTarget)) set(null); });
+    document.addEventListener('click', (e) => { if (!kd.contains(e.target)) set(null); });
+  }
+
   function layout() {
     const G = grid();
     root.style.setProperty('--c', G.c.toFixed(2) + 'px');
@@ -146,6 +203,7 @@
     if (nav) layoutHeader(nav, G);
     const flow = document.querySelector('[data-flow]');
     if (flow) layoutFlow(flow, G);
+    document.querySelectorAll('[data-kd]').forEach((kd) => layoutKd(kd, G));
     const ft = document.querySelector('[data-ft-h]');
     if (ft) ft.style.minHeight = G.wrap ? '0px' : px(G, Math.round(G.n / 4), 0);
   }
@@ -153,6 +211,7 @@
   layout();
   const flow = document.querySelector('[data-flow]');
   if (flow) initFlow(flow);
+  document.querySelectorAll('[data-kd]').forEach(initKd);
   let t;
   window.addEventListener('resize', () => { cancelAnimationFrame(t); t = requestAnimationFrame(layout); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);

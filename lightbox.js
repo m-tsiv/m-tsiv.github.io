@@ -1,14 +1,15 @@
 /* Lightbox for case visuals (case.css, .lb).
    Markup hook: a.cs-zoom[data-lightbox] with href = full-size picture, data-w / data-h = its pixel size. Without script the
    link simply opens the picture. With script it opens in a modal <dialog>: the picture fitted to the screen (never upscaled),
-   48px from the edges on desktop and 20px on phones (the page gutter), in a frame with corner squares and a close square.
+   48px from the edges on desktop and 20px on phones (the page gutter; at least 38px at the sides, room for the squares), in
+   a frame with corner squares. The close square sits outside the picture, touching the frame's right line at the top.
    Closes on the cross, a click outside the picture or Esc; focus goes back to where it was opened from (the link, or a button
    that opened it through window.csLightbox.open(link), like the Key decisions zoom button).
 
    Galleries: links inside one [data-lb-group] element (a Key decisions subsection) page through each other. The lightbox then
-   shows a counter ("1 / 3") in a square on the top left corner, an arrow square in the middle of each side (also the arrow
-   keys and a swipe on touch screens; the ends wrap round), and under the picture a caption cell with the title and text of
-   the link's own <figcaption> (its heading and paragraphs). The picture shrinks to leave room for the caption. On closing,
+   shows an arrow square outside the middle of each side (also the arrow keys and a swipe on touch screens; the ends wrap
+   round), and under the picture a caption cell with the title and text of the link's own <figcaption> (its heading and
+   paragraphs) and the counter ("1 / 3") on the right of the title line. The picture shrinks to leave room for the caption. On closing,
    the group gets an lb:close event with the picture shown last, so the page can show it too. */
 (() => {
   const links = Array.from(document.querySelectorAll('a[data-lightbox]'));
@@ -20,14 +21,14 @@
   dlg.className = 'lb';
   dlg.setAttribute('aria-label', 'Image');
   dlg.innerHTML = '<div class="lb-box"><figure class="cell cell-light lb-frame"><img alt="" decoding="async">' +
-    '<span class="lb-count" aria-live="polite"></span>' +
     '<button type="button" class="lb-close" aria-label="Close" autofocus>' + chevron('M1 1l10 10M11 1 1 11') + '</button>' +
     '<button type="button" class="lb-nav lb-prev" aria-label="Previous image">' + chevron('M8 1 3 6l5 5') + '</button>' +
     '<button type="button" class="lb-nav lb-next" aria-label="Next image">' + chevron('M4 1l5 5-5 5') + '</button></figure>' +
-    '<div class="cell cell-light lb-cap"><h2 class="lb-cap-title"></h2><div class="lb-cap-text"></div></div></div>';
+    '<div class="cell cell-light lb-cap"><div class="lb-cap-head"><h2 class="lb-cap-title"></h2><span class="lb-count" aria-live="polite"></span></div>' +
+    '<div class="lb-cap-text"></div></div></div>';
   document.body.appendChild(dlg);
   const box = dlg.querySelector('.lb-box'), frame = dlg.querySelector('.lb-frame'), img = frame.querySelector('img');
-  const count = frame.querySelector('.lb-count'), btn = frame.querySelector('.lb-close');
+  const count = dlg.querySelector('.lb-count'), btn = frame.querySelector('.lb-close');
   const prev = frame.querySelector('.lb-prev'), next = frame.querySelector('.lb-next');
   const cap = dlg.querySelector('.lb-cap'), capTitle = cap.querySelector('.lb-cap-title'), capText = cap.querySelector('.lb-cap-text');
   let w = 0, h = 0, closing = 0, opener = null, list = [], at = 0;
@@ -46,8 +47,7 @@
   // measure until it settles.
   function fit() {
     const g = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || 48;
-    // the squares sit outside the picture: keep room for the widest (the counter, when shown) plus 6px, on both sides
-    const gx = Math.max(g, (dlg.classList.contains('is-gallery') ? count.offsetWidth : 32) + 6);
+    const gx = Math.max(g, 38);   // the 32px squares sit outside the picture, plus 6px to the screen edge
     let capH = 0;
     cap.style.minHeight = '';
     for (let pass = 0; pass < 5; pass += 1) {

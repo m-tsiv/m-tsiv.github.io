@@ -2,7 +2,8 @@
    Markup hook: a.cs-zoom[data-lightbox] with href = full-size picture, data-w / data-h = its pixel size. Without script the
    link simply opens the picture. With script it opens in a modal <dialog>: the picture fitted to the screen (never upscaled),
    48px from the edges on desktop and 20px on phones (the page gutter), in a frame with corner squares and a close square.
-   Closes on the cross, a click outside the picture or Esc; focus goes back to the link. */
+   Closes on the cross, a click outside the picture or Esc; focus goes back to where it was opened from (the link, or a button
+   that opened it through window.csLightbox.open(link), like the Key decisions zoom button). */
 (() => {
   const links = Array.from(document.querySelectorAll('a[data-lightbox]'));
   if (!links.length || typeof HTMLDialogElement !== 'function') return;
@@ -15,7 +16,7 @@
     'stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M1 1l10 10M11 1 1 11"/></svg></button></figure>';
   document.body.appendChild(dlg);
   const frame = dlg.querySelector('.lb-frame'), img = frame.querySelector('img'), btn = frame.querySelector('.lb-close');
-  let w = 0, h = 0, closing = 0;
+  let w = 0, h = 0, closing = 0, opener = null;
 
   function fit() {
     const g = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || 48;
@@ -26,6 +27,7 @@
 
   function open(a) {
     clearTimeout(closing);
+    if (!dlg.open) opener = document.activeElement;
     w = +a.dataset.w || 1600; h = +a.dataset.h || 1000;
     const inner = a.querySelector('img.is-open') || a.querySelector('img');   // stacked pictures: the one shown
     img.src = a.href;
@@ -40,7 +42,12 @@
   function close() {
     if (!dlg.open) return;
     dlg.classList.remove('is-in');
-    const done = () => { dlg.close(); document.documentElement.classList.remove('lb-lock'); };
+    const done = () => {
+      dlg.close();
+      document.documentElement.classList.remove('lb-lock');
+      if (opener && opener !== document.body && document.contains(opener)) opener.focus({ preventScroll: true });
+      opener = null;
+    };
     closing = setTimeout(done, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300);
   }
 
@@ -53,4 +60,5 @@
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
   window.addEventListener('resize', () => { if (dlg.open) fit(); });
+  window.csLightbox = { open };
 })();

@@ -11,8 +11,8 @@
      data-ft-h          on the footer column whose min-height is one footer cell (as on the main page)
      data-flow          on the user flow block: on desktop the picture takes about two thirds of the frame in whole grid cells and
                         the layers the rest; on tablets and phones both span the frame. Its layers open like What I offer.
-     data-kd            on a row of key-decision screens: on desktop one is always open, about 60 % of the frame (whole grid
-                        cells), the others narrow; on tablets and phones they stack (case.css, .cs-kd).
+     data-kd            on a row of key-decision screens: on desktop one is open, about 60 % of the frame (whole grid cells), the
+                        others narrow and open on click; on tablets and phones they stack (case.css, .cs-kd).
    Header line colours: tone.js. */
 (() => {
   const root = document.documentElement;
@@ -140,6 +140,7 @@
   // one height (--kd-h): the open screen's width at the pictures' 1498 × 1050, divided by 1.14 (the image box is 14 % taller
   // than the frame, room for the parallax; case.css, .cs-kd)
   const kdBig = (G) => Math.round(G.n * 0.6);
+  const KD_MS = 400;   // width animation (case.css, .cs-kd-item); clicks on the opening screen wait for it
   function sizeKd(kd) {
     const G = kd._G;
     const items = Array.from(kd.children), N = items.length;
@@ -155,35 +156,79 @@
     });
   }
 
+  // the description under the open screen always takes the height of the longest one at the open width (--kd-desc-h), so the
+  // section keeps its height when another screen opens and the content below never moves. Measured on copies of the texts.
+  function reserveKd(kd, G) {
+    const texts = Array.from(kd.querySelectorAll('.cs-kd-in p'));
+    if (!texts.length) return;
+    const m = document.createElement('div');
+    m.className = 'cs-kd-in';
+    m.setAttribute('aria-hidden', 'true');
+    m.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:' + (kdBig(G) * G.c - 41).toFixed(2) + 'px';
+    texts.forEach((p) => { const c = p.cloneNode(true); c.style.minHeight = '0'; m.appendChild(c); });
+    kd.appendChild(m);
+    const tallest = Math.max.apply(null, Array.from(m.children).map((c) => c.offsetHeight));
+    m.remove();
+    kd.style.setProperty('--kd-desc-h', tallest + 'px');
+  }
+
   function layoutKd(kd, G) {
     const side = mode(G) === 0;
     kd._G = G;
     kd.classList.toggle('is-side', side);
-    if (side) kd.style.setProperty('--kd-h', (kdBig(G) * G.c * 1050 / 1498 / 1.14).toFixed(2) + 'px');
-    else kd.style.removeProperty('--kd-h');
+    if (side) {
+      kd.style.setProperty('--kd-h', (kdBig(G) * G.c * 1050 / 1498 / 1.14).toFixed(2) + 'px');
+      reserveKd(kd, G);
+    } else {
+      kd.style.removeProperty('--kd-h');
+      kd.style.removeProperty('--kd-desc-h');
+    }
     sizeKd(kd);
+    if (kd._labels) kd._labels();
   }
 
-  // pointing at a screen or focusing it opens it for as long as the pointer or focus stays; clicking a screen (its picture or its
-  // caption) pins it, so leaving the row brings back the pinned screen (the first until another is clicked). While the lightbox
-  // is open (it covers the row) nothing changes. Stacked screens always show their descriptions.
+  // Desktop (one row): a click, tap or Enter on a narrow screen or on its caption opens it; once its widening has finished
+  // (.is-ready, KD_MS) the zoom button fades in and a click, tap or Enter on the screen opens the lightbox. Clicks during the
+  // widening are ignored, so a double click on a narrow screen does not open the lightbox at once. The zoom button opens it too;
+  // focus returns to whichever opened it (lightbox.js). Stacked screens (tablets and phones): the picture opens the lightbox at
+  // the first tap. There is no hover logic here: hover styles live in CSS behind (hover: hover) and (pointer: fine).
   function initKd(kd) {
     const items = Array.from(kd.children);
-    let pinned = items.find((el) => el.classList.contains('is-on')) || items[0];
-    const lbOpen = () => !!document.querySelector('.lb[open]');
-    function set(item) {
-      item = item || pinned;
-      if (item.classList.contains('is-on')) return;
-      items.forEach((el) => el.classList.toggle('is-on', el === item));
-      sizeKd(kd);
+    const side = () => kd.classList.contains('is-side');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let timer = 0;
+
+    function labels() {
+      items.forEach((el) => {
+        const a = el.querySelector('.cs-kd-link'), title = el.querySelector('.cs-kd-title').textContent;
+        const live = !side() || el.classList.contains('is-on');
+        a.setAttribute('aria-label', live ? 'Open ' + a.dataset.label + ' full size' : 'Show ' + title);
+      });
     }
+
+    function open(item) {
+      if (item.classList.contains('is-on')) return;
+      items.forEach((el) => { el.classList.toggle('is-on', el === item); el.classList.remove('is-ready'); });
+      sizeKd(kd);
+      labels();
+      clearTimeout(timer);
+      timer = setTimeout(() => item.classList.add('is-ready'), reduce.matches ? 0 : KD_MS);
+    }
+
     items.forEach((el) => {
-      el.addEventListener('mouseenter', () => set(el));
-      el.addEventListener('focusin', () => set(el));
-      el.addEventListener('click', () => { pinned = el; set(el); });
+      // capture phase: runs before the lightbox's own click handler on the link
+      el.addEventListener('click', (e) => {
+        if (!side() || e.target.closest('.cs-kd-zoom')) return;
+        if (!el.classList.contains('is-on')) { e.preventDefault(); e.stopPropagation(); open(el); return; }
+        if (!el.classList.contains('is-ready') && e.target.closest('.cs-kd-link')) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+      el.querySelector('.cs-kd-zoom').addEventListener('click', () => {
+        const a = el.querySelector('.cs-kd-link');
+        if (window.csLightbox) window.csLightbox.open(a); else window.location.href = a.href;
+      });
     });
-    kd.addEventListener('mouseleave', () => { if (!lbOpen()) set(null); });
-    kd.addEventListener('focusout', (e) => { if (!lbOpen() && !kd.contains(e.relatedTarget)) set(null); });
+    kd._labels = labels;
+    labels();
   }
 
   function layout() {

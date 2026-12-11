@@ -115,7 +115,10 @@ body:has(.cs-page) { background-color: #0F5A70; }
 .cs-zoom:focus-visible::after { content: ""; position: absolute; inset: 6px; z-index: 3; border: 2px solid var(--focus, currentColor); pointer-events: none; }
 
 /* lightbox: dimmed, blurred page; the picture in a frame of its own size with the site's corner squares (.cell), and a
-   close square with a cross on the top right corner. Opens and closes with a short fade and scale (lightbox.js). */
+   close square with a cross outside the picture, against the frame's right line at the top (sharing that line). Opens and closes with a short fade and scale (lightbox.js).
+   Gallery (links in one [data-lb-group], .is-gallery): a counter square ("1 / 3") outside on the top left, an arrow square
+   outside in the middle of each side, all against the frame lines, and a caption cell under the picture
+   (title and text of the screen shown), sharing the picture's bottom line. */
 html.lb-lock { overflow: hidden; }
 .lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
   background: transparent; display: flex; align-items: center; justify-content: center; overflow: hidden; outline: none; }
@@ -123,15 +126,37 @@ html.lb-lock { overflow: hidden; }
 .lb::backdrop { background-color: rgba(9, 34, 42, 0.86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   opacity: 0; transition: opacity 0.3s ease; }
 .lb.is-in::backdrop { opacity: 1; }
-.lb-frame { margin: 0; padding: 0; line-height: 0; background-color: rgba(9, 34, 42, 0.6);
-  opacity: 0; transform: scale(0.97); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
-.lb.is-in .lb-frame { opacity: 1; transform: none; }
+.lb-box { display: flex; flex-direction: column; opacity: 0; transform: scale(0.97);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
+.lb.is-in .lb-box { opacity: 1; transform: none; }
+.lb-frame { margin: 0; padding: 0; line-height: 0; background-color: rgba(9, 34, 42, 0.6); }
 .lb-frame img { display: block; }
-.lb-close { position: absolute; top: -16px; right: -16px; z-index: 3; width: 32px; height: 32px; padding: 0; display: grid; place-items: center;
-  border: 1px solid #F2F0EF; background-color: #0F5A70; color: #F2F0EF; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease; }
-.lb-close svg { display: block; }
-.lb-close:hover { background-color: #F2F0EF; color: #0F5A70; }
-@media (prefers-reduced-motion: reduce) { .lb::backdrop, .lb-frame { transition: none; } }
+.lb-close, .lb-nav, .lb-count { position: absolute; z-index: 3; height: 32px; padding: 0; display: grid; place-items: center;
+  border: 1px solid #F2F0EF; background-color: #0F5A70; color: #F2F0EF; }
+.lb-close, .lb-nav { width: 32px; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease; }
+.lb-close { top: -1px; left: calc(100% - 1px); }
+.lb-close svg, .lb-nav svg { display: block; }
+.lb-count { top: -1px; right: calc(100% - 1px); min-width: 32px; padding: 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600;
+  line-height: 1; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lb-nav { top: calc(50% - 24px); height: 48px; }
+.lb-prev { right: calc(100% - 1px); }
+.lb-next { left: calc(100% - 1px); }
+.lb:not(.is-gallery) .lb-nav, .lb:not(.is-gallery) .lb-count { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .lb-close:hover, .lb-nav:hover { background-color: #F2F0EF; color: #0F5A70; }
+}
+.lb-cap { margin: -1px 0 0; padding: 16px 20px 18px; background-color: #0F5A70; color: #F2F0EF;
+  font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; }
+.lb-cap[hidden] { display: none; }
+.lb-cap-title { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+.lb-cap-text p { margin: 0; padding-top: 10px; font-size: 16px; line-height: 1.55; letter-spacing: 0.2px; color: #CAD9DD; }
+@media (max-width: 760px) {
+  .lb-count { padding: 0 5px; font-size: 12px; letter-spacing: 0; }
+  .lb-cap { padding: 14px 16px 16px; }
+  .lb-cap-title { font-size: 19px; }
+  .lb-cap-text p { font-size: 15px; line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) { .lb::backdrop, .lb-box { transition: none; } }
 
 /* 3. section heading cell (Overview and every later section), spacing as the main page's section titles */
 .cs-section { margin: 0 0 -1px 0; padding: 112px 20px 40px; }
@@ -187,8 +212,8 @@ html.lb-lock { overflow: hidden; }
 /* 12. key decisions: a heading cell (title, then the hypotheses it covers), then three screens in a row. Desktop (case.js sets
    .is-side and the widths in whole grid cells): one screen is open (.is-on, the first by default) and takes about 60 % of the
    frame; the other two split the rest. A click on a narrow screen or its caption opens it, all widths sliding in 0.4 s; when the
-   widening is over the open screen gets .is-ready: its zoom button fades in, the title may wrap (room is kept on its right for
-   the button) and the picture shows the zoom-in cursor. Narrow screens show only their title, faded out over the last two
+   widening is over the open screen gets .is-ready: its title may wrap and the picture shows the zoom-in cursor (a click on it
+   opens the lightbox, where the three screens of the row page through with their captions). Narrow screens show only their title, faded out over the last two
    characters if it does not fit. The open screen's description takes the height of the longest one (--kd-desc-h, case.js),
    so switching screens never changes the section's height.
    The pictures (1498 × 1050) have a band of page colour around the app window, wider at the top and bottom. All screens share
@@ -198,7 +223,8 @@ html.lb-lock { overflow: hidden; }
    the applicant panel is). The image box is 14 % taller than the frame (7 % hidden per side), so +-3 % never shows an edge.
    Inner shadow: soft at rest, darker on the narrow screens, none on the open one; pointing at (or keyboard focus on) a narrow
    screen thins its shadow a little and lights its caption. Hover styles only for a mouse: (hover: hover) and (pointer: fine).
-   Tablets and phones: the screens stack at the same ratio, each with its title, zoom button and description. */
+   Tablets in portrait and phones: the screens stack at the same ratio, each with its title, a round zoom button and its
+   description. */
 .cs-kd-block { margin: 0 0 -1px 0; }
 .cs-kd-head { margin: 0 0 -1px 0; padding: 20px 20px 24px; }
 .cs-kd-head h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(28.5px, 2.6125vw, 38px); font-weight: 700; line-height: 0.926;
@@ -222,21 +248,32 @@ html.lb-lock { overflow: hidden; }
 .cs-kd-title { margin: 0; overflow: hidden; white-space: nowrap; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700;
   line-height: 1.1; letter-spacing: -0.01em; color: var(--case-text); transition: translate 0.3s ease;
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.3em), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 1.3em), transparent); }
-.cs-kd-item.is-ready .cs-kd-title, .cs-kd:not(.is-side) .cs-kd-title { padding-right: 44px; white-space: normal; -webkit-mask-image: none; mask-image: none; }
-/* zoom button: top right of the caption, on the open screen only, fading in after the widening (and gone at once when the
-   screen starts to narrow, so it never slides with the edge) */
-.cs-kd-zoom { position: absolute; top: 12px; right: 14px; width: 32px; height: 32px; padding: 0; display: grid; place-items: center;
-  border: 1px solid var(--case-text); background-color: transparent; color: var(--case-text); cursor: zoom-in;
-  opacity: 0; visibility: hidden; transition: none; }
-.cs-kd-zoom svg { display: block; }
-.cs-kd-item.is-ready .cs-kd-zoom, .cs-kd:not(.is-side) .cs-kd-zoom { opacity: 1; visibility: visible;
-  transition: opacity 0.3s ease, background-color 0.25s ease, color 0.25s ease; }
+.cs-kd-item.is-ready .cs-kd-title, .cs-kd:not(.is-side) .cs-kd-title { white-space: normal; -webkit-mask-image: none; mask-image: none; }
+/* zoom button (round, magnifier): only where the screens stack (tablets in portrait, phones), top right of each caption; the
+   title keeps room for it on its right and wraps instead of running under it. In the row the open screen itself zooms. */
+.cs-kd-zoom { display: none; }
+.cs-kd:not(.is-side) .cs-kd-title { padding-right: 44px; }
+.cs-kd:not(.is-side) .cs-kd-zoom { position: absolute; top: 12px; right: 14px; width: 32px; height: 32px; padding: 0; display: grid; place-items: center;
+  border: 1px solid var(--case-text); border-radius: 50%; background-color: transparent; color: var(--case-text); cursor: zoom-in;
+  transition: background-color 0.25s ease, color 0.25s ease; }
+.cs-kd-zoom svg { display: block; width: 16px; height: 16px; }
 .cs-kd-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
 .cs-kd-in { min-height: 0; overflow: hidden; opacity: 0; transition: opacity 0.25s ease; }
 .cs-kd-item.is-on .cs-kd-body { grid-template-rows: 1fr; }
 .cs-kd-item.is-on .cs-kd-in { opacity: 1; transition: opacity 0.35s ease 0.1s; }
-.cs-kd-in p { margin: 0; padding-top: 12px; max-width: 36em; font-size: 16px; line-height: 1.55; letter-spacing: 0.2px; color: var(--case-muted); }
+/* the description runs the full width of its caption */
+.cs-kd-in p { margin: 0; padding-top: 12px; font-size: 16px; line-height: 1.55; letter-spacing: 0.2px; color: var(--case-muted); }
 .cs-kd.is-side .cs-kd-in p { min-height: var(--kd-desc-h, 0px); }
+/* reveal (row only): the description is always set at the open screen's width (--kd-text-w, case.js), so it never reflows
+   while the screen widens; the caption only uncovers more of it. Its right edge fades out over 120px, so the text seems to
+   appear out of the air as the edge moves. When the widening is over (.is-ready) the fade slides out past the edge (mask-size
+   grows by 120px) and the text stands complete. Only the mask's size animates: no reflow, cheap on slow machines. */
+.cs-kd.is-side .cs-kd-in p { width: var(--kd-text-w, auto); }
+.cs-kd.is-side .cs-kd-in { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 120px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 120px), transparent);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.cs-kd.is-side .cs-kd-item.is-ready .cs-kd-in { -webkit-mask-size: calc(100% + 120px) 100%; mask-size: calc(100% + 120px) 100%;
+  transition: opacity 0.35s ease 0.1s, -webkit-mask-size 0.35s ease, mask-size 0.35s ease; }
 /* pointing at a narrow screen (mouse only), or keyboard focus on it, looks the same */
 @media (hover: hover) and (pointer: fine) {
   .cs-kd.is-side .cs-kd-item:not(.is-on):hover .cs-kd-shade { background-color: rgba(9, 34, 42, 0.04); box-shadow: inset 0 0 40px rgba(9, 34, 42, 0.4); }

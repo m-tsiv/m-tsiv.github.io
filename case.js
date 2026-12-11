@@ -158,13 +158,16 @@
 
   // the description under the open screen always takes the height of the longest one at the open width (--kd-desc-h), so the
   // section keeps its height when another screen opens and the content below never moves. Measured on copies of the texts.
+  // The text is always set at the open width (--kd-text-w) and never reflows while a screen widens (case.css, .cs-kd-in).
   function reserveKd(kd, G) {
     const texts = Array.from(kd.querySelectorAll('.cs-kd-in p'));
     if (!texts.length) return;
     const m = document.createElement('div');
     m.className = 'cs-kd-in';
     m.setAttribute('aria-hidden', 'true');
-    m.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:' + (kdBig(G) * G.c - 41).toFixed(2) + 'px';
+    const tw = (kdBig(G) * G.c - 41).toFixed(2) + 'px';   // the open caption's inner width
+    kd.style.setProperty('--kd-text-w', tw);
+    m.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:' + tw;
     texts.forEach((p) => { const c = p.cloneNode(true); c.style.minHeight = '0'; m.appendChild(c); });
     kd.appendChild(m);
     const tallest = Math.max.apply(null, Array.from(m.children).map((c) => c.offsetHeight));
@@ -182,6 +185,7 @@
     } else {
       kd.style.removeProperty('--kd-h');
       kd.style.removeProperty('--kd-desc-h');
+      kd.style.removeProperty('--kd-text-w');
     }
     sizeKd(kd);
     if (kd._labels) kd._labels();
@@ -226,6 +230,11 @@
         const a = el.querySelector('.cs-kd-link');
         if (window.csLightbox) window.csLightbox.open(a); else window.location.href = a.href;
       });
+    });
+    // after the lightbox: the screen shown last becomes the open one (row only)
+    kd.addEventListener('lb:close', (e) => {
+      const item = e.detail && e.detail.link && e.detail.link.closest('.cs-kd-item');
+      if (item && side()) open(item);
     });
     kd._labels = labels;
     labels();

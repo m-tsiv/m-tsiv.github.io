@@ -260,9 +260,13 @@ html.lb-lock { overflow: hidden; }
   border: 1px solid var(--case-text); border-radius: 50%; background-color: transparent; color: var(--case-text); cursor: zoom-in;
   transition: background-color 0.25s ease, color 0.25s ease; }
 .cs-kd-zoom svg { display: block; width: 16px; height: 16px; }
-.cs-kd-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+/* the description opens (0fr → 1fr) while its screen widens. A closing description waits until the new one is fully open
+   (0.4s delay) and only then folds: if both moved at once, the row would be shorter halfway through, the page with it, and
+   at the bottom of the page the browser would pull the scroll up, making the whole row jump. This way the row keeps its
+   height the whole time. Its text has faded out by then, so only the empty cell folds. */
+.cs-kd-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.4s; }
 .cs-kd-in { min-height: 0; overflow: hidden; opacity: 0; transition: opacity 0.25s ease; }
-.cs-kd-item.is-on .cs-kd-body { grid-template-rows: 1fr; }
+.cs-kd-item.is-on .cs-kd-body { grid-template-rows: 1fr; transition-delay: 0s; }
 .cs-kd-item.is-on .cs-kd-in { opacity: 1; transition: opacity 0.35s ease 0.1s; }
 /* the description runs the full width of its caption */
 .cs-kd-in p { margin: 0; padding-top: 12px; font-size: 16px; line-height: 1.55; letter-spacing: 0.2px; color: var(--case-muted); }

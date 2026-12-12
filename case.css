@@ -164,9 +164,21 @@ html.lb-lock { overflow: hidden; }
 /* 3. section heading cell (Overview and every later section), spacing as the main page's section titles */
 .cs-section { margin: 0 0 -1px 0; padding: 112px 20px 40px; }
 @media (max-width: 760px) { .cs-section { padding-top: 72px; } }
-.cs-section h2 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 5vw, 80px); font-weight: 600; line-height: 0.95; letter-spacing: -0.015em;
+.cs-section h1, .cs-section h2 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 5vw, 80px); font-weight: 600; line-height: 0.95; letter-spacing: -0.015em;
   color: var(--case-text); }
 .cs-section .cs-lead { margin-top: 24px; }
+/* legal pages (impressum.html, datenschutz.html): the text cell under the heading, parts as small headings */
+.cs-text.cs-legal { padding-bottom: 40px; }
+.cs-text.cs-legal h2 { margin: 16px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.2; color: var(--case-text); }
+.cs-text.cs-legal h2:first-child { margin-top: 0; }
+.cs-text.cs-legal p { max-width: 40em; }
+.cs-text.cs-legal:not(:has(*)) { display: none; }   /* no text yet: no empty cell */
+/* the page fills the window, the footer sits at the bottom; the rail above it takes the free height (at least 120px) */
+.cs-legal-page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.cs-legal-page > main { flex: 1; display: flex; flex-direction: column; }
+.cs-legal-page > main > .cs-wrap { flex: 1; display: flex; flex-direction: column; width: 100%; box-sizing: border-box; }
+.cs-legal-fill { flex: 1; min-height: 120px; }
+.cs-legal-page .cs-section { padding-top: 152px; }   /* as the case intro: clear of the header, also its two rows on phones */
 
 /* 4. text cells: challenge / role / outcome */
 .cs-text { padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px; }

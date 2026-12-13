@@ -82,7 +82,9 @@ const DC = (() => {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { open: null, svc: 0, note: '', grid: null, compact: false };
+    // What I offer: a link from a case page header (nav.js, index.html?offer=brand#offer) opens that service
+    const svc0 = { ux: 0, brand: 1, graphic: 2 }[new URLSearchParams(location.search).get('offer')] || 0;
+    this.state = { open: null, svc: svc0, note: '', grid: null, compact: false };
     // CV file: replace '#cv' with the uploaded PDF link
     this.cvHref = '#cv';
     // Magnet grid settings (from index.html)
@@ -172,6 +174,21 @@ class Component extends DCLogic {
     this.htBuild();
     // the hero text's width (does it clear Download CV?) depends on the web fonts: measure again once they have loaded
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!this.dead) this.mgBuild(); });
+    // arriving with #work / #offer / #contact (links from the case pages): the browser jumps there before the grid layout is
+    // set, while the sections are still stacked and taller, and ends up too far down. Jump again once the layout is in place
+    // (next frames, fonts, load), unless the visitor has started scrolling by then.
+    if (location.hash.length > 1) {
+      let moved = false;
+      const stop = () => { moved = true; };
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, stop, { once: true, passive: true }));
+      const toHash = () => {
+        const t = !moved && !this.dead && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+      };
+      requestAnimationFrame(() => requestAnimationFrame(toHash));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(toHash);
+      window.addEventListener('load', () => requestAnimationFrame(toHash), { once: true });
+    }
   }
 
   componentDidUpdate(prev) {

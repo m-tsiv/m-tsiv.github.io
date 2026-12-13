@@ -7,7 +7,8 @@
      data-cols="6 3 2"  on a .cs-row → cells per line on desktop / tablet / phone, equal widths in whole grid cells
      data-intro         on the intro: on desktop the metadata row sits beside the text, its three columns under the header's
                         Work / What I offer / Contact cells; on tablets and phones it spans the frame under the text
-     data-hdr           on the header nav (logo + three links, sized like the compact main header)
+     data-hdr           on the header nav (logo + three items, sized like the compact main header); the item whose menu is open
+                        (nav.js, data-open on the nav) grows by whole grid cells taken from the logo
      data-ft-h          on the footer column whose min-height is one footer cell (as on the main page)
      data-flow          on the user flow block: on desktop the picture takes about two thirds of the frame in whole grid cells and
                         the layers the rest; on tablets and phones both span the frame. Its layers open like What I offer.
@@ -66,8 +67,12 @@
       logo.style.flex = '0 0 100%';
       links.forEach((a, i) => { a.style.flex = i === N - 1 ? '1 1 ' + px(G, b(N) - b(i), -1) : '0 0 ' + px(G, b(i + 1) - b(i), 1); });
     } else {
-      logo.style.flex = '0 0 ' + px(G, closedLogo, 1);
-      links.forEach((a, i) => { a.style.flex = i === N - 1 ? '1 1 ' + px(G, k, -1) : '0 0 ' + px(G, k, 1); });
+      // the open menu (nav.js, data-open) grows by whole grid cells taken from the name cell, as on the main page (script.js, headerLayout)
+      const open = links.findIndex((a) => a.dataset.key && a.dataset.key === nav.dataset.open);
+      const share = (G.n * G.c - 260 - 96 * N) / (N + 3), room = Math.floor((closedLogo * G.c - 320) / G.c);
+      const e = open < 0 ? 0 : Math.max(0, Math.min(room, Math.max(1, Math.round(share / G.c))));
+      logo.style.flex = '0 0 ' + px(G, closedLogo - e, 1);
+      links.forEach((a, i) => { const w = k + (i === open ? e : 0); a.style.flex = i === N - 1 ? '1 1 ' + px(G, w, -1) : '0 0 ' + px(G, w, 1); });
     }
   }
 
@@ -259,6 +264,9 @@
   }
 
   layout();
+  // header menus (nav.js): opening or closing one resizes the header cells
+  const hdr = document.querySelector('[data-hdr]');
+  if (hdr) hdr.addEventListener('cs:hdr', () => layoutHeader(hdr, grid()));
   const flow = document.querySelector('[data-flow]');
   if (flow) initFlow(flow);
   document.querySelectorAll('[data-kd]').forEach(initKd);

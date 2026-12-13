@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Sofia+Sans:wght@500&amp;display=swap">
 <link rel="stylesheet" href="styles.css?v=20261211a">
-<link rel="stylesheet" href="case.css?v=20261213">
+<link rel="stylesheet" href="case.css?v=20261213g">
 </head>
 <body>
 <div class="cs-page">
@@ -239,6 +239,65 @@
 </div>
 </section>
 
+<!-- 15. validation plan: a section heading, a sub-heading cell, then a table built like the hypotheses table (#, task, signal);
+     tablets and phones: the signal moves under the task, with a small label -->
+<section class="cell cell-light cs-section" aria-labelledby="validation">
+<h2 id="validation">Validation plan and iteration</h2>
+<p class="cs-lead">I did not run usability tests on this prototype, so I report no test findings. What I can show is how I would test it.</p>
+</section>
+<div class="cell cell-light cs-kd-head"><h3 id="val-test">What I would test.</h3><p>Each hypothesis becomes a task with a measurable signal:</p></div>
+<table class="cs-hyp" role="table" aria-labelledby="val-test">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col" class="cell cell-light cs-hyp-num">#</th>
+<th role="columnheader" scope="col" class="cell cell-light cs-hyp-text">Test task</th>
+<th role="columnheader" scope="col" class="cell cell-light cs-hyp-sig">Signal</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell" class="cell cell-light cs-hyp-num">1</td>
+<td role="cell" class="cell cell-light cs-hyp-text">Find the complete applications in a list of 20</td>
+<td role="cell" class="cell cell-light cs-hyp-text cs-hyp-sig"><span class="cs-hyp-label" aria-hidden="true">Signal</span>Time and errors</td>
+</tr>
+<tr role="row">
+<td role="cell" class="cell cell-light cs-hyp-num">2</td>
+<td role="cell" class="cell cell-light cs-hyp-text">Decline several applications and request documents from others</td>
+<td role="cell" class="cell cell-light cs-hyp-text cs-hyp-sig"><span class="cs-hyp-label" aria-hidden="true">Signal</span>Time compared with doing it one by one</td>
+</tr>
+<tr role="row">
+<td role="cell" class="cell cell-light cs-hyp-num">3</td>
+<td role="cell" class="cell cell-light cs-hyp-text">Find all applicants who meet the income rule</td>
+<td role="cell" class="cell cell-light cs-hyp-text cs-hyp-sig"><span class="cs-hyp-label" aria-hidden="true">Signal</span>Filter chips used instead of manual scanning</td>
+</tr>
+<tr role="row">
+<td role="cell" class="cell cell-light cs-hyp-num">4</td>
+<td role="cell" class="cell cell-light cs-hyp-text">Pick a tenant from three candidates, then from six</td>
+<td role="cell" class="cell cell-light cs-hyp-text cs-hyp-sig"><span class="cs-hyp-label" aria-hidden="true">Signal</span>Decision time and confidence</td>
+</tr>
+<tr role="row">
+<td role="cell" class="cell cell-light cs-hyp-num">5</td>
+<td role="cell" class="cell cell-light cs-hyp-text">Return to the list after a day and say what to do next</td>
+<td role="cell" class="cell cell-light cs-hyp-text cs-hyp-sig"><span class="cs-hyp-label" aria-hidden="true">Signal</span>Applications left without a next step</td>
+</tr>
+</tbody>
+</table>
+
+<!-- 16. result and conclusions: a section heading, then two cells with a sub-heading each (what I learned as a list with round
+     markers, what I would do next as a sentence) -->
+<section class="cell cell-light cs-section" aria-labelledby="results">
+<h2 id="results">Result and conclusions</h2>
+</section>
+<div class="cell cell-light cs-kd-head cs-concl"><h3 id="learned">What I learned.</h3>
+<ul aria-labelledby="learned">
+<li>The biggest challenge was keeping one clear, readable interface across many functions, and the design system was my answer to it.</li>
+<li>A hypothesis becomes useful when it points to a specific interface element, so every claim in this case can be checked on a screen.</li>
+<li>A large scope needs ruthless prioritisation: three rounds of cutting screens left a portal focused on the applications workflow.</li>
+<li>Guidance works best where the landlord is already working, not in a separate help area.</li>
+</ul></div>
+<div class="cell cell-light cs-kd-head cs-concl"><h3>What I would do next.</h3>
+<p>Test the prototype with real landlords against the five hypotheses, and design the Viewings area in high fidelity.</p></div>
+
 <div class="cs-rail" aria-hidden="true" style="height: 120px; margin-top: -1px"></div>
 </div>
 </main>
@@ -260,7 +319,7 @@
 
 </div>
 <script src="case.js?v=20261213"></script>
-<script src="nav.js?v=20261213"></script>
+<script src="nav.js?v=20261213b"></script>
 <script src="tone.js?v=20261209"></script>
 <script src="hlines.js?v=20261209"></script>
 <script src="parallax.js?v=20261209"></script>

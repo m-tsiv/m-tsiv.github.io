@@ -51,11 +51,12 @@
   function close() {
     if (!open) return;
     const link = open.querySelector('.cs-navlink'), drop = open.querySelector('.drop');
+    // clear the state first: removing a drop that holds the focused link fires focusout, which calls close() again
+    open = null;
+    delete nav.dataset.open;
     link.classList.remove('is-open');
     link.setAttribute('aria-expanded', 'false');
     if (drop) drop.remove();
-    open = null;
-    delete nav.dataset.open;
     nav.dispatchEvent(new Event('cs:hdr'));
   }
 

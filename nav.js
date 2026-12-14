@@ -23,7 +23,7 @@
   // one-line entry (LinkedIn, Behance)
   const short = (href, title) => '<a href="' + esc(href) + '" class="' + CELL + '" target="_blank" rel="noopener" style="display: block; min-height: 44px; padding: 12px; margin-bottom: -1px; ' +
     CAPS.replace('display: block; ', '') + '">' + esc(title) + '</a>';
-  const cv = '<a href="index.html#cv" class="' + CELL + '" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; padding: 12px; margin-bottom: -1px; ' +
+  const cv = '<a href="assets/cv/Lebenslauf_Mykyta_Tsivkunov.pdf" download class="' + CELL + '" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; padding: 12px; margin-bottom: -1px; ' +
     CAPS.replace('display: block; ', '') + '">Download CV (PDF)<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 2v7.5M3.8 6.5 7 9.7l3.2-3.2M2.5 12h9"></path></svg></a>';
 
   const MENUS = {

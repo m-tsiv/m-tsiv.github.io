@@ -89,8 +89,8 @@ class Component extends DCLogic {
     // What I offer: a link from a case page header (nav.js, index.html?offer=brand#offer) opens that service
     const svc0 = { ux: 0, brand: 1, graphic: 2 }[new URLSearchParams(location.search).get('offer')] || 0;
     this.state = { open: null, svc: svc0, note: '', grid: null, compact: false };
-    // CV file: replace '#cv' with the uploaded PDF link
-    this.cvHref = '#cv';
+    // CV file (PDF, downloaded under its own name: the links carry the download attribute)
+    this.cvHref = 'assets/cv/Lebenslauf_Mykyta_Tsivkunov.pdf';
     // Magnet grid settings (from index.html)
     this.cfg = {
       // magnet: every dot within `range` (in grid cells) is drawn towards the pointer, the pull fading smoothly to zero at the

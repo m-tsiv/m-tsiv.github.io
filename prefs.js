@@ -12,7 +12,6 @@
    Events for other scripts: "mt-lang" and "mt-motion" on window. */
 (() => {
   const DE = {
-    "Your Name, UX/UI and brand designer": "Your Name, UX/UI- und Markendesigner",
     "Mykyta Tsivkunov, UX/UI designer": "Mykyta Tsivkunov, UX/UI-Designer",
     "Raumfinder Desk, case study by Mykyta Tsivkunov": "Raumfinder Desk, Fallstudie von Mykyta Tsivkunov",
     "Loading": "Laden",

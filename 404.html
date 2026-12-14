@@ -11,6 +11,8 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg?v=20261214" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-1d9f0c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin-a807ee.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=20261214">
 <!-- before the first paint: motion off (html.no-motion, window.mtNoMotion), German (html.i18n-wait until prefs.js has translated
      the page) and the loading screen (loader.css, loader.js) on the first page opened in this tab, unless motion is off.
@@ -24,8 +26,11 @@
     if (localStorage.getItem('mt-lang') === 'de') { d.lang = 'de'; d.classList.add('i18n-wait'); setTimeout(function () { d.classList.remove('i18n-wait'); }, 1500); }
     if (!d.classList.contains('no-motion') && !sessionStorage.getItem('mt-loaded')) d.classList.add('is-loading');
   } catch (e) {}
+  // the grid layout (header, intro, rows) is set by script.js / case.js: the page stays hidden until then, so nothing jumps
+  // into place on a first visit (styles.css, html.lay-wait). Fallback: shown after 2.5 s whatever happens
+  d.classList.add('lay-wait'); setTimeout(function () { d.classList.remove('lay-wait'); }, 2500);
 })();</script>
-<link rel="stylesheet" href="styles.css?v=20261214s">
+<link rel="stylesheet" href="styles.css?v=20261214t">
 <link rel="stylesheet" href="loader.css?v=20261214p">
 <script src="loader.js?v=20261214b" defer></script>
 <link rel="stylesheet" href="case.css?v=20261214n">
@@ -85,7 +90,7 @@
 
 </div>
 <script src="prefs.js?v=20261214m"></script>
-<script src="case.js?v=20261214v"></script>
+<script src="case.js?v=20261214w"></script>
 <script src="nav.js?v=20261214j"></script>
 <script src="tone.js?v=20261214p"></script>
 <script src="hlines.js?v=20261209"></script>

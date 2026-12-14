@@ -260,6 +260,7 @@
   }
 
   layout();
+  root.classList.remove('lay-wait');   // the page is shown once its layout is in place (inline script in <head>, styles.css)
   // header menus (nav.js): opening or closing one resizes the header cells
   const hdr = document.querySelector('[data-hdr]');
   if (hdr) hdr.addEventListener('cs:hdr', () => layoutHeader(hdr, grid()));

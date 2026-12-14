@@ -202,6 +202,8 @@ html.no-motion .rise, html.no-motion .drop { animation-duration: 0s !important; 
 /* the hero's drifting background rests while Selected Works covers it (script.js adds is-covered) */
 .mg-hero.is-covered .mg-blob { animation-play-state: paused; }
 html.i18n-wait body { visibility: hidden; }
+/* until the first grid layout (script.js, case.js): the page's contents are hidden, its background and the loading screen are not */
+html.lay-wait body > :not(.loader) > * { visibility: hidden; }
 
 /* Main page header: the language and motion switches at the right end of the name cell (index.html, .hd-ctl). Same type as the
    nav cells (Inter Tight Bold 16px, uppercase), centred on the 40px nav row. Only on the hero: once the page scrolls they dissolve

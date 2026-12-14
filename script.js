@@ -78,6 +78,9 @@ const DC = (() => {
       render();
       document.querySelectorAll('[data-ref]').forEach((el) => { const fn = get(vals, el.dataset.ref); if (typeof fn === 'function') fn(el); });
       if (comp.componentDidMount) comp.componentDidMount();
+      // the page is shown once its layout is in place (inline script in <head>, styles.css): this frame runs after the render that
+      // componentDidMount scheduled, before the next paint
+      requestAnimationFrame(() => document.documentElement.classList.remove('lay-wait'));
     }
   };
 })();

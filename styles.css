@@ -152,6 +152,8 @@ header nav > div { min-width: 0; }
 .view-case svg { display: block; transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); }
 .view-case:hover { background-color: #F2F0EF; color: #2C423F; }
 .view-case:hover svg { transform: translateX(3px); }
+/* Coming Soon (Raumfinder App, Raumfinder Landing Page): the same pill, faded, not a link, no hover */
+.view-case.is-soon, .view-case.is-soon:hover { opacity: 0.5; background-color: #DCE5DF; cursor: default; }
 
 /* parallax: while its frame (.px-frame, which clips) crosses the screen, the image (.px) slides from --px-from to --px-to
    (% of its own height): it enters on its lower part and leaves on its upper part, so it moves slower than the page.

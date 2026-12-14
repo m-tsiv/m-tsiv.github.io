@@ -13,17 +13,18 @@
    top; the image's translate goes from --px-from to --px-to (% of its own height). Only frames on screen are updated, once per frame. */
 (() => {
   if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const items = Array.from(document.querySelectorAll('.px')).map((img) => {
     const cs = getComputedStyle(img);
     return { img, frame: img.closest('.px-frame') || img.parentElement,
       a: parseFloat(cs.getPropertyValue('--px-from')) || 0, b: parseFloat(cs.getPropertyValue('--px-to')) || 0 };
   });
   if (!items.length) return;
-  let raf = 0;
+  let raf = 0, still = false;
   function update() {
     raf = 0;
-    if (window.mtNoMotion && window.mtNoMotion()) { items.forEach((it) => { it.img.style.translate = ''; }); return; }   // Motion off (prefs.js)
+    // Motion off (prefs.js, or the system's Reduce Motion): images back in place once, then nothing to do until it is on again
+    if (window.mtNoMotion && window.mtNoMotion()) { if (!still) { still = true; items.forEach((it) => { it.img.style.translate = ''; }); } return; }
+    still = false;
     const vh = window.innerHeight;
     for (const it of items) {
       const r = it.frame.getBoundingClientRect();
@@ -35,5 +36,6 @@
   const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
+  window.addEventListener('mt-motion', queue);   // the Motion switch takes effect at once, not at the next scroll
   update();
 })();

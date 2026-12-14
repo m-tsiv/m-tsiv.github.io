@@ -177,15 +177,20 @@ class Component extends DCLogic {
       if (this.sheetEl) this.sheetEl.style.setProperty('--sheet', p.toFixed(3));
     };
     // header: the name cell shrinks to the nav height once the hero has scrolled under the header
-    this.onScroll = () => {
+    // scroll work runs once per frame and reads the layout before writing to it (sheetFx), so the browser lays out only once
+    this.scrollWork = () => {
       if (!this.heroEl) return;
-      this.sheetFx();
       const compact = window.scrollY > 0;   // collapse as soon as the page starts scrolling (the hero itself is sticky)
       // the floating Download CV dissolves into a blur once Case Studies has slid over about a third of the screen,
       // and comes back when the page is scrolled up again (Contact further down has its own button)
       const cvHidden = !!(this.sheetEl && this.sheetEl.getBoundingClientRect().top < window.innerHeight * 2 / 3);
+      // once Case Studies covers the hero completely, its drifting background stops (styles.css, .mg-hero.is-covered)
+      const covered = window.scrollY >= this.heroEl.offsetHeight;
+      this.sheetFx();
+      if (covered !== this.covered) { this.covered = covered; this.heroEl.classList.toggle('is-covered', covered); }
       if (compact !== this.state.compact || cvHidden !== this.state.cvHidden) this.setState({ compact, cvHidden });
     };
+    this.onScroll = () => { if (!this.scrollRaf) this.scrollRaf = requestAnimationFrame(() => { this.scrollRaf = 0; this.scrollWork(); }); };
     document.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
     // Contact + footer fill at least one screen: Contact's min-height subtracts the footer height (index.html, #contact)
     const footer = document.querySelector('footer');
@@ -222,10 +227,17 @@ class Component extends DCLogic {
     else if (['radius', 'drag', 'scatter', 'chaos', 'stretch', 'spring', 'damping', 'dots'].some((k) => prev[k] !== this.props[k])) { this.htDraw(); this.htWake(); }
   }
 
+  // a halftone line in the current language (prefs.js), looked up once per line and language
+  htLine(s) {
+    const key = (window.mtI18n ? window.mtI18n.lang() : 'en') + '|' + s;
+    if (!this.htT9 || !(key in this.htT9)) this.htT9 = Object.assign(this.htT9 || {}, { [key]: T(s) });
+    return this.htT9[key];
+  }
+
   htS() {
     const p = this.props, n = (v, d) => (v === undefined || v === null || v === '' || isNaN(+v)) ? d : +v;
     return {
-      line1: T(p.line1 ?? 'Complexity,'), line2: T(p.line2 ?? 'made clear'), font: p.font ?? '900|Sofia Sans', size: n(p.size, 64),
+      line1: this.htLine(p.line1 ?? 'Complexity,'), line2: this.htLine(p.line2 ?? 'made clear'), font: p.font ?? '900|Sofia Sans', size: n(p.size, 64),
       pattern: p.pattern ?? 'dots', angle: n(p.angle, 0), spacing: Math.max(2, n(p.spacing, 5)), dotSize: n(p.dotSize, 91), fade: n(p.fade, 83),
       radius: n(p.radius, 78), drag: n(p.drag, 44), scatter: n(p.scatter, 52), chaos: n(p.chaos, 18), stretch: n(p.stretch, 122),
       spring: n(p.spring, 42), damping: n(p.damping, 9), fg: p.dots ?? '#efece4'
@@ -399,6 +411,7 @@ class Component extends DCLogic {
     if (this.onMotion) window.removeEventListener('mt-motion', this.onMotion);
     if (this.onLang) window.removeEventListener('mt-lang', this.onLang);
     if (this.raf) cancelAnimationFrame(this.raf);
+    if (this.scrollRaf) cancelAnimationFrame(this.scrollRaf);
     if (this.htRaf) cancelAnimationFrame(this.htRaf);
     clearTimeout(this.htT);
   }
@@ -521,14 +534,16 @@ class Component extends DCLogic {
       const ax = (tx - d.x) * k - d.vx * c, ay = (ty - d.y) * k - d.vy * c;
       d.vx += ax * dt; d.vy += ay * dt; d.x += d.vx * dt; d.y += d.vy * dt;
       d.trail.unshift({ x: d.x, y: d.y }); if (d.trail.length > C.trailLen) d.trail.pop();
-      energy += held ? 1 : Math.abs(d.vx) + Math.abs(d.vy) + Math.abs(d.x - d.hx) + Math.abs(d.y - d.hy);
+      // until every dot (held ones included) has settled on its target; then the loop stops, even with the pointer resting
+      // on the hero, and the next pointer move wakes it again
+      energy += Math.abs(d.vx) + Math.abs(d.vy) + Math.abs(d.x - tx) + Math.abs(d.y - ty);
     }
     const follow = this.reduced ? 1 : Math.min(1, dt * 18);   // motion off: the diamond sits on the pointer
     ring.x += (mouse.x - ring.x) * follow;
     ring.y += (mouse.y - ring.y) * follow;
     const target = mouse.inside ? 1 : 0;
     ring.a += (target - ring.a) * Math.min(1, dt * 8);
-    return energy + Math.abs(ring.a - target) * 100;
+    return energy + Math.abs(ring.a - target) * 100 + (mouse.inside ? Math.abs(ring.x - mouse.x) + Math.abs(ring.y - mouse.y) : 0);
   }
 
   // the horizontal grid lines continue past the hero's left and right edges (two narrow static canvases, .mg-ext),
@@ -725,6 +740,14 @@ class Component extends DCLogic {
       openOffer: open('offer'),
       openContact: open('contact'),
       close: open(null),
+      // the name cell: back to the hero. The hero is sticky, so the browser counts #top as already on screen and would not scroll
+      toTop: (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;   // new tab / window: the browser's own
+        e.preventDefault();
+        this.setState({ open: null });
+        window.scrollTo({ top: 0, behavior: noMotion() ? 'auto' : 'smooth' });
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      },
       svc: { ux: s === 0, brand: s === 1, graphic: s === 2 },
       svcCls: { ux: s === 0 ? 'is-open' : '', brand: s === 1 ? 'is-open' : '', graphic: s === 2 ? 'is-open' : '' },   // What I offer: open panel, picture shown
       sign: { ux: s === 0 ? '−' : '+', brand: s === 1 ? '−' : '+', graphic: s === 2 ? '−' : '+' },

@@ -45,5 +45,5 @@ html.is-loading .rise { animation-play-state: paused; }
 .loader.is-out { opacity: 0; transition: opacity 0.5s var(--ld-ease); pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .loader.is-closing .ld-box, .loader.is-closing .ld-sq { transition: none; }
+  html:not(.motion-on) .loader.is-closing .ld-box, html:not(.motion-on) .loader.is-closing .ld-sq { transition: none; }
 }

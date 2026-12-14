@@ -263,11 +263,22 @@
     for (let n = tw.nextNode(); n; n = tw.nextNode()) n.nodeType === 3 ? doText(n) : doAttrs(n);
   }
 
+  // a node removed from the page no longer needs its English kept (header menus are rebuilt on every hover, nav.js)
+  function forget(node) {
+    if (node.isConnected) return;
+    if (node.nodeType === 3) { textOrig.delete(node); return; }
+    if (node.nodeType !== 1) return;
+    attrOrig.delete(node);
+    if (!textOrig.size && !attrOrig.size) return;
+    const tw = document.createTreeWalker(node, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) n.nodeType === 3 ? textOrig.delete(n) : attrOrig.delete(n);
+  }
+
   let titleEn = null, descEn = null;
   const desc = document.querySelector('meta[name="description"]');
   const mo = new MutationObserver((list) => {
     for (const m of list) {
-      if (m.type === 'childList') m.addedNodes.forEach(walk);
+      if (m.type === 'childList') { m.removedNodes.forEach(forget); m.addedNodes.forEach(walk); }
       else if (m.type === 'characterData') doText(m.target);
       else if (m.type === 'attributes') doAttrs(m.target);
     }
@@ -306,8 +317,10 @@
   }
   langBtns.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
   if (motionBtn) motionBtn.addEventListener('click', () => {
-    const off = !root.classList.contains('no-motion');
+    // the switch shows what is in effect (the system's Reduce Motion included) and flips it; motion-on overrides that setting
+    const off = !window.mtNoMotion();
     root.classList.toggle('no-motion', off);
+    root.classList.toggle('motion-on', !off);
     store('mt-motion', off ? 'off' : 'on');
     paint();
     window.dispatchEvent(new CustomEvent('mt-motion', { detail: off ? 'off' : 'on' }));

@@ -98,7 +98,7 @@ header nav > div { min-width: 0; }
   .mg-copy { bottom: 96px; }
   .mg-pills { gap: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .mg-blob { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-on) .mg-blob { animation: none; } }
 .rise { animation: rise 1s cubic-bezier(0.19, 1, 0.22, 1) both; animation-delay: var(--d, 0ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 /* header dropdowns open as one piece: the list's height grows from 0 to full (grid row 0fr → 1fr) and the items are revealed
@@ -107,7 +107,7 @@ header nav > div { min-width: 0; }
 .drop { display: grid; grid-template-rows: 1fr; animation: drop 0.6s cubic-bezier(0.19, 1, 0.22, 1) both; }
 .drop-in { min-height: 0; overflow: hidden; display: flex; flex-direction: column; margin: -4px; padding: 4px; }
 @keyframes drop { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .drop { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-on) .drop { animation-duration: 0s; } }
 .cell.cell-light:focus-within { background-color: rgba(242, 240, 239, 0.06); }
 
 /* What I offer: an accordion. The chosen discipline opens (its height grows, grid row 0fr → 1fr) while the previous one closes,
@@ -125,7 +125,7 @@ header nav > div { min-width: 0; }
 .offer-img { position: absolute; left: 0; top: 50%; width: 100%; height: auto; margin-top: -37.33%; display: block; scale: 1.13;
   --px-from: -5.5%; --px-to: 5.5%; opacity: 0; transition: opacity 0.6s ease; }
 .offer-img.is-open { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .acc-title, .acc-body, .acc-in, .offer-img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-on) .acc-title, html:not(.motion-on) .acc-body, html:not(.motion-on) .acc-in, html:not(.motion-on) .offer-img { transition: none; } }
 
 /* card images (all 2000 × 1650): full frame width and centred vertically in the markup (top: 50 %; margin-top: −41.25 %, half the
    image's height as a share of the frame's width), so they sit right even where the parallax does not run; zoomed 13 %.
@@ -179,20 +179,30 @@ header nav > div { min-width: 0; }
 .field input::placeholder, .field textarea::placeholder { color: #5A6B68; }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html:not(.motion-on) { scroll-behavior: auto; }
+  html:not(.motion-on) *, html:not(.motion-on) *::before, html:not(.motion-on) *::after { transition: none !important; }
+  html:not(.motion-on) *:not(.rise):not(.drop), html:not(.motion-on) *::before, html:not(.motion-on) *::after { animation: none !important; }
+  html:not(.motion-on) .rise, html:not(.motion-on) .drop { animation-duration: 0s !important; animation-delay: 0s !important; }
 }
 
 /* Motion off (the main page switch, prefs.js; kept for every page): no animation and no transitions anywhere, like the
    system's reduced-motion setting above. German: the page stays hidden until prefs.js has translated it (at most 1.5 s). */
 html.no-motion { scroll-behavior: auto; }
-html.no-motion *, html.no-motion *::before, html.no-motion *::after { animation: none !important; transition: none !important; }
+html.no-motion *, html.no-motion *::before, html.no-motion *::after { transition: none !important; }
+html.no-motion *:not(.rise):not(.drop), html.no-motion *::before, html.no-motion *::after { animation: none !important; }
+/* entrance animations end at once instead of being removed: removing the name would replay them when Motion comes back on */
+html.no-motion .rise, html.no-motion .drop { animation-duration: 0s !important; animation-delay: 0s !important; }
+/* the hero's drifting background rests while Selected Works covers it (script.js adds is-covered) */
+.mg-hero.is-covered .mg-blob { animation-play-state: paused; }
 html.i18n-wait body { visibility: hidden; }
 
 /* Main page header: the language and motion switches at the right end of the name cell (index.html, .hd-ctl). Same type as the
    nav cells (Inter Tight Bold 16px, uppercase), centred on the 40px nav row. Only on the hero: once the page scrolls they dissolve
    into a blur like Download CV (script.js adds is-off); is-lang keeps only EN | DE where the cell is too narrow for both. */
-.hd-ctl { position: absolute; top: 0; right: 14px; height: 40px; display: flex; align-items: center; }
+.hd-ctl { position: absolute; top: 0; right: 14px; height: 40px; display: flex; align-items: center; pointer-events: none; }
+/* only the buttons take clicks: the rest of the box lets them through to the name link underneath */
+.hd-ctl .hd-btn { pointer-events: auto; }
+.hd-ctl.is-off .hd-btn { pointer-events: none; }
 .hd-ctl-in { display: flex; align-items: center; gap: 24px; transition: opacity 0.45s ease, filter 0.45s ease, visibility 0s; }
 .hd-ctl.is-off .hd-ctl-in { opacity: 0; filter: blur(10px); visibility: hidden; pointer-events: none;
   transition: opacity 0.45s ease, filter 0.45s ease, visibility 0s linear 0.45s; }

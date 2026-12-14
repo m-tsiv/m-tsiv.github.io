@@ -10,7 +10,9 @@
   const DARK = [44, 66, 63];          // #2C423F, lines on light backgrounds
   const LIGHT = [242, 240, 239];      // #F2F0EF, lines on dark backgrounds
   const SHADE = [19, 37, 34];         // the hero's darkening layer (.mg-shade)
-  const STEP_X = 20, STEP_Y = 12;     // px between samples along horizontal / vertical edges (≈ 200 samples per frame)
+  const STEP_X = 32, STEP_Y = 16;     // px between samples along horizontal / vertical edges (≈ 100 samples per pass)
+  const SAMPLE_MS = 40;               // sampling is the costly part (a hit test per point): at most 25 passes a second;
+                                      // the colours still ease every frame, so the lines move just as smoothly
   const LO = 0.15, HI = 0.25;         // background luminance: below LO → light lines, above HI → dark lines, blended between
   const TAU = 0.09;                   // s, time constant of the fade
 
@@ -143,13 +145,14 @@
   }
 
   // sample while something moves (scroll, resize, header hover animations), then let the colours settle
-  let sampleUntil = 0, raf = 0, last = 0;
+  let sampleUntil = 0, raf = 0, last = 0, lastSample = -1e9;
   function frame(t) {
     raf = 0;
     const dt = last ? Math.min(0.1, (t - last) / 1000) : 1 / 60; last = t;
     const k = 1 - Math.exp(-dt / TAU);
     const header = document.querySelector('header');
-    const sampling = t < sampleUntil;
+    const sampling = t < sampleUntil && t - lastSample >= SAMPLE_MS;
+    if (sampling) lastSample = t;
     let moving = false;
     document.querySelectorAll('.tone').forEach((el) => {
       const fresh = !el._tone;
@@ -157,7 +160,7 @@
       if (!fresh) moving = ease(el, k) || moving;
       render(el);
     });
-    if (sampling || moving) raf = requestAnimationFrame(frame); else last = 0;
+    if (t < sampleUntil || moving) raf = requestAnimationFrame(frame); else last = 0;
   }
   function kick(ms) {
     sampleUntil = Math.max(sampleUntil, performance.now() + (ms || 0));

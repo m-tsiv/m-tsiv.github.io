@@ -172,7 +172,7 @@ html.lb-lock { overflow: hidden; }
   .lb-cap-title { font-size: 19px; }
   .lb-cap-text p { font-size: 15px; line-height: 1.5; }
 }
-@media (prefers-reduced-motion: reduce) { .lb::backdrop, .lb-box { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-on) .lb::backdrop, html:not(.motion-on) .lb-box { transition: none; } }
 
 /* 3. section heading cell (Overview and every later section), spacing as the main page's section titles */
 .cs-section { margin: 0 0 -1px 0; padding: 112px 20px 40px; }
@@ -234,7 +234,7 @@ html.lb-lock { overflow: hidden; }
 .cs-flow-item p { margin: 0; padding: 0 20px 20px; font-size: 16px; line-height: 1.55; letter-spacing: 0.2px; color: var(--case-muted); }
 .cs-flow-rest { flex: 1; border-right: 1px solid var(--case-text); }
 .cs-flow:not(.is-side) .cs-flow-rest { display: none; }
-@media (prefers-reduced-motion: reduce) { .cs-flow-img, .cs-flow-item, .cs-flow-btn .acc-title { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-on) .cs-flow-img, html:not(.motion-on) .cs-flow-item, html:not(.motion-on) .cs-flow-btn .acc-title { transition: none; } }
 
 /* 12. key decisions: a heading cell (title, then the hypotheses it covers), then three screens in a row. Desktop (case.js sets
    .is-side and the widths in whole grid cells): one screen is open (.is-on, the first by default) and takes about 60 % of the
@@ -284,7 +284,7 @@ html.lb-lock { overflow: hidden; }
 }
 .cs-next-card:focus-visible > .cs-text { background-color: rgba(242, 240, 239, 0.12); }
 .cs-next-card:focus-visible h3 { translate: 4px 0; }
-@media (prefers-reduced-motion: reduce) { .cs-next-card > .cs-text, .cs-next-card h3 { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-on) .cs-next-card > .cs-text, html:not(.motion-on) .cs-next-card h3 { transition: none; } }
 .cs-kd { position: relative; display: flex; align-items: flex-start; }
 .cs-kd::before { content: ""; position: absolute; inset: 0; border-left: 1px solid var(--case-text); border-right: 1px solid var(--case-text); pointer-events: none; }
 .cs-kd-item { margin: 0; min-width: 0; transition: flex-basis 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
@@ -349,4 +349,4 @@ html.lb-lock { overflow: hidden; }
 .cs-kd:not(.is-side) .cs-kd-frame { height: auto; aspect-ratio: 1498 / 921; }
 .cs-kd:not(.is-side) .cs-kd-body { grid-template-rows: 1fr; }
 .cs-kd:not(.is-side) .cs-kd-in { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .cs-kd-item, .cs-kd-shade, .cs-kd-cap, .cs-kd-title, .cs-kd-zoom, .cs-kd-body, .cs-kd-in, .cs-kd-item.is-on .cs-kd-in { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-on) .cs-kd-item, html:not(.motion-on) .cs-kd-shade, html:not(.motion-on) .cs-kd-cap, html:not(.motion-on) .cs-kd-title, html:not(.motion-on) .cs-kd-zoom, html:not(.motion-on) .cs-kd-body, html:not(.motion-on) .cs-kd-in, html:not(.motion-on) .cs-kd-item.is-on .cs-kd-in { transition: none; } }

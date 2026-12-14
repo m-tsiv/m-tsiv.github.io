@@ -6,6 +6,9 @@
    Closes on the cross, a click outside the picture or Esc; focus goes back to where it was opened from (the link, or a button
    that opened it through window.csLightbox.open(link), like the Key decisions zoom button).
 
+   Videos: a link whose href is an .mp4 (the Key decisions animations) opens it as a muted loop that plays at once; with
+   Motion off (prefs.js) it waits on its first frame with the player's controls, so the visitor chooses to play it.
+
    Galleries: links inside one [data-lb-group] element (a Key decisions subsection) page through each other. The lightbox then
    shows an arrow square outside the middle of each side (also the arrow keys and a swipe on touch screens; the ends wrap
    round), and under the picture a caption cell with the title and text of the link's own <figcaption> (its heading and
@@ -21,6 +24,7 @@
   dlg.className = 'lb';
   dlg.setAttribute('aria-label', 'Image');
   dlg.innerHTML = '<div class="lb-box"><figure class="cell cell-light lb-frame"><img alt="" decoding="async">' +
+    '<video muted loop playsinline disablepictureinpicture preload="auto" hidden></video>' +
     '<button type="button" class="lb-close" aria-label="Close" autofocus>' + chevron('M1 1l10 10M11 1 1 11') + '</button>' +
     '<button type="button" class="lb-nav lb-prev" aria-label="Previous image">' + chevron('M8 1 3 6l5 5') + '</button>' +
     '<button type="button" class="lb-nav lb-next" aria-label="Next image">' + chevron('M4 1l5 5-5 5') + '</button></figure>' +
@@ -28,6 +32,10 @@
     '<div class="lb-cap-text"></div></div></div>';
   document.body.appendChild(dlg);
   const box = dlg.querySelector('.lb-box'), frame = dlg.querySelector('.lb-frame'), img = frame.querySelector('img');
+  const vid = frame.querySelector('video');
+  let media = img;   // what is shown: the picture or the video
+  const isVideo = (a) => /\.mp4(\?|#|$)/i.test(a.getAttribute('href'));
+  const stopVideo = () => { vid.pause(); vid.removeAttribute('src'); vid.load(); };
   const count = dlg.querySelector('.lb-count'), btn = frame.querySelector('.lb-close');
   const prev = frame.querySelector('.lb-prev'), next = frame.querySelector('.lb-next');
   const cap = dlg.querySelector('.lb-cap'), capTitle = cap.querySelector('.lb-cap-title'), capText = cap.querySelector('.lb-cap-text');
@@ -52,8 +60,8 @@
     cap.style.minHeight = '';
     for (let pass = 0; pass < 5; pass += 1) {
       const s = Math.min((window.innerWidth - 2 * gx) / w, (window.innerHeight - 2 * g - capH) / h, 1);
-      img.style.width = Math.floor(w * s) + 'px';
-      img.style.height = Math.floor(h * s) + 'px';
+      media.style.width = Math.floor(w * s) + 'px';
+      media.style.height = Math.floor(h * s) + 'px';
       box.style.width = Math.floor(w * s) + 'px';   // the caption takes the picture's width
       if (cap.hidden) break;
       let tallest = 0;
@@ -69,9 +77,20 @@
     at = (i + list.length) % list.length;
     const a = list[at];
     w = +a.dataset.w || 1600; h = +a.dataset.h || 1000;
-    const inner = a.querySelector('img.is-open') || a.querySelector('img');   // stacked pictures: the one shown
-    img.src = a.href;
-    img.alt = inner ? inner.alt : '';
+    const inner = a.querySelector('img.is-open') || a.querySelector('img, video');   // stacked pictures: the one shown
+    const label = inner ? inner.getAttribute('alt') || inner.getAttribute('aria-label') || '' : '';
+    if (isVideo(a)) {
+      const still = !!(window.mtNoMotion && window.mtNoMotion());
+      img.hidden = true; img.removeAttribute('src');
+      vid.hidden = false; vid.controls = still; vid.setAttribute('aria-label', label);
+      if (vid.getAttribute('src') !== a.getAttribute('href')) vid.src = a.href;
+      if (!still) vid.play().catch(() => {});
+      media = vid;
+    } else {
+      if (!vid.hidden) { stopVideo(); vid.hidden = true; }
+      img.hidden = false; img.src = a.href; img.alt = label;
+      media = img;
+    }
     const many = list.length > 1;
     dlg.classList.toggle('is-gallery', many);
     count.textContent = many ? (at + 1) + ' / ' + list.length : '';
@@ -106,6 +125,7 @@
     if (group) group.dispatchEvent(new CustomEvent('lb:close', { detail: { link: last } }));
     const done = () => {
       dlg.close();
+      if (!vid.hidden) { stopVideo(); vid.hidden = true; }
       document.documentElement.classList.remove('lb-lock');
       if (back && back !== document.body && document.contains(back)) back.focus({ preventScroll: true });
       opener = null;

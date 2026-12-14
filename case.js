@@ -266,6 +266,24 @@
   const flow = document.querySelector('[data-flow]');
   if (flow) initFlow(flow);
   document.querySelectorAll('[data-kd]').forEach(initKd);
+
+  // Key decisions animations (video[data-anim], muted loops in place of GIFs): they load and play only while on screen and
+  // with Motion on (prefs.js); with Motion off they stop and show the still picture (data-still) instead
+  document.querySelectorAll('video[data-anim]').forEach((v) => {
+    let seen = false;
+    const sync = () => {
+      if (window.mtNoMotion && window.mtNoMotion()) {
+        v.pause();
+        if (v.dataset.still && !v.poster) v.poster = v.dataset.still;
+      } else if (seen) v.play().catch(() => {});
+      else v.pause();
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; sync(); }, { rootMargin: '200px 0px' }).observe(v);
+    else { seen = true; sync(); }
+    window.addEventListener('mt-motion', sync);
+    sync();
+  });
+
   let t;
   window.addEventListener('resize', () => { cancelAnimationFrame(t); t = requestAnimationFrame(layout); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);

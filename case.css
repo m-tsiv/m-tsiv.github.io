@@ -144,7 +144,8 @@ html.lb-lock { overflow: hidden; }
   transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
 .lb.is-in .lb-box { opacity: 1; transform: none; }
 .lb-frame { margin: 0; padding: 0; line-height: 0; background-color: rgba(9, 34, 42, 0.6); }
-.lb-frame img { display: block; }
+.lb-frame img, .lb-frame video { display: block; }
+.lb-frame [hidden] { display: none; }
 .lb-close, .lb-nav { position: absolute; z-index: 3; height: 32px; padding: 0; display: grid; place-items: center;
   border: 1px solid #F2F0EF; background-color: #0F5A70; color: #F2F0EF; }
 .lb-close, .lb-nav { width: 32px; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease; }
@@ -290,7 +291,7 @@ html.lb-lock { overflow: hidden; }
 .cs-kd-item { margin: 0; min-width: 0; transition: flex-basis 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
 .cs-kd-shot { padding: 0; }
 .cs-kd-frame { position: relative; height: var(--kd-h, 400px); overflow: hidden; background-color: #0F5A70; }
-.cs-kd-frame img { position: absolute; left: 0; top: -7%; display: block; width: 100%; height: 114%; object-fit: cover;
+.cs-kd-frame img, .cs-kd-frame video { position: absolute; left: 0; top: -7%; display: block; width: 100%; height: 114%; object-fit: cover;
   object-position: var(--kd-x, 50%) 50%; --px-from: -3%; --px-to: 3%; }
 .cs-kd-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background-color: rgba(9, 34, 42, 0);
   box-shadow: inset 0 0 28px rgba(9, 34, 42, 0.3); transition: box-shadow 0.4s ease, background-color 0.4s ease; }

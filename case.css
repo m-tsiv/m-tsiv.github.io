@@ -212,6 +212,10 @@ body:has(.cs-404) { background-color: #2C423F; }
 .nf-code { font-size: clamp(120px, 16vw, 260px); font-weight: 700; line-height: 0.82; letter-spacing: -0.03em; }
 .nf-msg { margin-top: clamp(16px, 1.8vw, 28px); font-size: clamp(20px, 2.1vw, 32px); font-weight: 500; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; }
 .nf-home { align-self: center; margin-top: clamp(28px, 3vw, 44px); text-transform: uppercase; }
+/* hover: the pill keeps its colour and only the text lightens a little (case pages' a:hover would turn it Off White,
+   the same as the pill) */
+.cs-page .nf-home { transition: color 0.3s ease; }
+.cs-page .nf-home:hover { background-color: #DCE5DF; color: #4F6B66; }
 /* the sockets hang on the side rails (the rail is their outer edge, the squares sit on it); the right one is the left one
    mirrored. Lines and squares in the grid's weight: 1px lines whatever the drawing's scale */
 .nf-socket { position: absolute; top: 50%; width: clamp(140px, 16vw, 280px); height: auto; overflow: visible; transform: translateY(-58%); pointer-events: none; }

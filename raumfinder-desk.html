@@ -7,10 +7,15 @@
 <meta name="description" content="A web portal where landlords, agents and property managers in Germany create listings, process applications and choose their tenant.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Sofia+Sans:wght@500&amp;display=swap">
+<!-- loading screen (loader.css, loader.js): on the first page opened in this tab, switched on before the first paint -->
+<script>try { if (!sessionStorage.getItem('mt-loaded')) document.documentElement.classList.add('is-loading'); } catch (e) {}</script>
 <link rel="stylesheet" href="styles.css?v=20261211a">
-<link rel="stylesheet" href="case.css?v=20261213g">
+<link rel="stylesheet" href="loader.css?v=20261214">
+<script src="loader.js?v=20261214" defer></script>
+<link rel="stylesheet" href="case.css?v=20261214b">
 </head>
 <body>
+<div class="loader" aria-hidden="true"><div class="ld-box"><div class="ld-mask"><span class="ld-text">Loading</span></div><i class="ld-line ld-top"></i><i class="ld-line ld-bottom"></i><i class="ld-line ld-left"></i><i class="ld-line ld-right"></i><i class="ld-sq ld-tl"></i><i class="ld-sq ld-tr"></i><i class="ld-sq ld-bl"></i><i class="ld-sq ld-br"></i></div></div>
 <div class="cs-page">
 
 <div class="top-blur" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -283,11 +288,12 @@
 </tbody>
 </table>
 
-<!-- 16. result and conclusions: a section heading, then two cells with a sub-heading each (what I learned as a list with round
-     markers, what I would do next as a sentence) -->
+<!-- 16. result and conclusions: a section heading, then two columns with a sub-heading each: what I learned (a list with round
+     markers) on the left, what I would do next (a sentence) on the right; on phones they stack in that order (case.js, data-cols) -->
 <section class="cell cell-light cs-section" aria-labelledby="results">
 <h2 id="results">Result and conclusions</h2>
 </section>
+<div class="cs-row" data-cols="2 2 1">
 <div class="cell cell-light cs-kd-head cs-concl"><h3 id="learned">What I learned.</h3>
 <ul aria-labelledby="learned">
 <li>The biggest challenge was keeping one clear, readable interface across many functions, and the design system was my answer to it.</li>
@@ -297,6 +303,24 @@
 </ul></div>
 <div class="cell cell-light cs-kd-head cs-concl"><h3>What I would do next.</h3>
 <p>Test the prototype with real landlords against the five hypotheses, and design the Viewings area in high fidelity.</p></div>
+</div>
+
+<!-- 17. next cases: a heading cell, then one card per case (the picture in a 4:3 frame with the main page Work parallax, then
+     its name and a sentence); 2 per line on desktop and tablets, 1 on phones (case.js, data-cols). The App and Landing Page
+     cases have no page yet, so they lead to Work on the main page, as in the header menu (nav.js). -->
+<section class="cs-next card" aria-labelledby="next-cases">
+<div class="cell cell-light cs-subhead"><h2 id="next-cases">Next cases:</h2></div>
+<div class="cs-row" data-cols="2 2 1">
+<a href="index.html#work" class="cs-next-card">
+<div class="cell cell-light cs-next-img"><div class="px-frame"><img class="art px" src="assets/img/raumfinder-app.webp?v=20261209" alt="" width="2000" height="1650" loading="lazy" decoding="async"></div></div>
+<div class="cell cell-light cs-text"><h3>Raumfinder App</h3><p>Now find out what happens on the tenants’ side, the other side of Raumfinder.</p></div>
+</a>
+<a href="index.html#work" class="cs-next-card">
+<div class="cell cell-light cs-next-img"><div class="px-frame"><img class="art px" src="assets/img/raumfinder-landing.webp?v=20261209" alt="" width="2000" height="1650" loading="lazy" decoding="async"></div></div>
+<div class="cell cell-light cs-text"><h3>Raumfinder Landing Page</h3><p>Landlords enter the portal from that page.</p></div>
+</a>
+</div>
+</section>
 
 <div class="cs-rail" aria-hidden="true" style="height: 120px; margin-top: -1px"></div>
 </div>
@@ -304,10 +328,10 @@
 
 <footer class="cs-footer">
 <div class="cs-wrap" style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.266">
-<div data-ft-h style="display: flex; flex-direction: column">
+<div style="display: flex; flex-direction: column">
 <div class="cs-rail" aria-hidden="true" style="flex: 1"></div>
 <div class="cs-row" data-cols="4 4 2" style="margin-top: -1px">
-<div class="cell cell-light" style="padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px"><span class="cs-ft-note">UX/UI, brand and graphic design</span><a href="impressum.html" lang="de">Impressum</a><a href="datenschutz.html" lang="de">Datenschutz</a></div>
+<div class="cell cell-light" style="padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px"><a href="impressum.html" lang="de">Impressum</a><a href="datenschutz.html" lang="de">Datenschutz</a></div>
 <div class="cell cell-light" style="padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px"><a href="index.html#work">Work</a><a href="index.html#offer">What I offer</a><a href="index.html#contact">Contact</a></div>
 <div class="cell cell-light" style="padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px"><a href="https://www.linkedin.com/in/mykyta-tsivkunov" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/tsivkunov" target="_blank" rel="noopener">Behance</a></div>
 <div class="cell cell-light" style="padding: 20px">© 2027 MYKYTA TSIVKUNOV</div>
@@ -318,7 +342,7 @@
 </footer>
 
 </div>
-<script src="case.js?v=20261213"></script>
+<script src="case.js?v=20261214"></script>
 <script src="nav.js?v=20261213b"></script>
 <script src="tone.js?v=20261209"></script>
 <script src="hlines.js?v=20261209"></script>

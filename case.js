@@ -9,7 +9,6 @@
                         Work / What I offer / Contact cells; on tablets and phones it spans the frame under the text
      data-hdr           on the header nav (logo + three items, sized like the compact main header); the item whose menu is open
                         (nav.js, data-open on the nav) grows by whole grid cells taken from the logo
-     data-ft-h          on the footer column whose min-height is one footer cell (as on the main page)
      data-flow          on the user flow block: on desktop the picture takes about two thirds of the frame in whole grid cells and
                         the layers the rest; on tablets and phones both span the frame. Its layers open like What I offer.
      data-kd            on a row of key-decision screens: on desktop one is open, about 60 % of the frame (whole grid cells), the
@@ -259,8 +258,6 @@
     const flow = document.querySelector('[data-flow]');
     if (flow) layoutFlow(flow, G);
     document.querySelectorAll('[data-kd]').forEach((kd) => layoutKd(kd, G));
-    const ft = document.querySelector('[data-ft-h]');
-    if (ft) ft.style.minHeight = G.wrap ? '0px' : px(G, Math.round(G.n / 4), 0);
   }
 
   layout();

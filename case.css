@@ -65,7 +65,7 @@ body:has(.cs-page) { background-color: #0F5A70; }
 .cs-principles { margin: 0 0 -1px 0; }
 .cs-subhead { margin: 0 0 -1px 0; padding: 72px 20px 24px; }
 @media (max-width: 760px) { .cs-subhead { padding-top: 56px; } }
-.cs-subhead h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(28.5px, 2.6125vw, 38px); font-weight: 700; line-height: 0.926;
+.cs-subhead h2, .cs-subhead h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(28.5px, 2.6125vw, 38px); font-weight: 700; line-height: 0.926;
   letter-spacing: -0.017em; color: var(--case-text); }
 .cs-principles ul { margin: 0; padding: 0; list-style: none; }
 /* each principle: icon on the left, title and text in a column beside it; the icon is centred on the title's first line */
@@ -200,7 +200,6 @@ html.lb-lock { overflow: hidden; }
 
 /* footer: the case page's own colours (page background, light lines and text), not the main page's light footer */
 .cs-footer { background-color: var(--case-bg); color: var(--case-text); }
-.cs-footer .cs-ft-note { color: var(--case-muted); }
 .cs-footer a { transition: color 0.25s ease; }
 .cs-page .cs-footer a:hover { color: var(--case-muted); }
 
@@ -265,6 +264,27 @@ html.lb-lock { overflow: hidden; }
 .cs-concl li { position: relative; padding-left: 21px; font-size: 18px; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; color: var(--case-text); text-wrap: pretty; }
 .cs-concl li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background-color: currentColor; }
 .cs-concl p { margin-top: 20px; max-width: 46em; line-height: 1.35; color: var(--case-text); }
+/* 17. next cases: each card is one link holding two cells, the picture (4:3 frame, the main page Work card motion: .card .art in
+   styles.css) and the name with a sentence (.cs-text). The cells overlap by 1px as everywhere on the grid. */
+.cs-next { margin: 0 0 -1px 0; }
+.cs-next-card { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.cs-next-card > .cell { margin: 0 0 -1px 0; }
+.cs-next-card > .cell:last-child { flex: 1 1 auto; margin-bottom: 0; }
+.cs-next-img { padding: 0; }
+.cs-next-img .px-frame { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.cs-next-img img { position: absolute; left: 0; top: 50%; margin-top: -41.25%; display: block; width: 100%; height: auto; }
+/* hover (mouse) or keyboard focus: the picture zooms a little, as on the main page, and the text cell lightens with the title
+   moving 4px, as the narrow key-decision screens do */
+.cs-next-card > .cs-text { transition: background-color 0.3s ease; }
+.cs-next-card h3 { transition: translate 0.3s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .cs-next-card:hover .art { scale: 1.15; }
+  .cs-next-card:hover > .cs-text { background-color: rgba(242, 240, 239, 0.12); }
+  .cs-next-card:hover h3 { translate: 4px 0; }
+}
+.cs-next-card:focus-visible > .cs-text { background-color: rgba(242, 240, 239, 0.12); }
+.cs-next-card:focus-visible h3 { translate: 4px 0; }
+@media (prefers-reduced-motion: reduce) { .cs-next-card > .cs-text, .cs-next-card h3 { transition: none; } }
 .cs-kd { position: relative; display: flex; align-items: flex-start; }
 .cs-kd::before { content: ""; position: absolute; inset: 0; border-left: 1px solid var(--case-text); border-right: 1px solid var(--case-text); pointer-events: none; }
 .cs-kd-item { margin: 0; min-width: 0; transition: flex-basis 0.4s cubic-bezier(0.4, 0, 0.2, 1); }

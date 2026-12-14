@@ -59,6 +59,9 @@
     return d.px[o + 3] < 128 ? null : [d.px[o], d.px[o + 1], d.px[o + 2]];
   }
 
+  // cursor.js reads the colour of pictures under the pointer with the same sampler
+  window.mtTone = { imageAt };
+
   // luminance of whatever is painted at (x, y) behind the tone elements and the header
   function lumAt(x, y, header) {
     if (x < 0 || y < 0 || x >= window.innerWidth || y >= window.innerHeight) return 1;

@@ -203,7 +203,14 @@ html.no-motion .rise, html.no-motion .drop { animation-duration: 0s !important; 
 .mg-hero.is-covered .mg-blob { animation-play-state: paused; }
 html.i18n-wait body { visibility: hidden; }
 /* until the first grid layout (script.js, case.js): the page's contents are hidden, its background and the loading screen are not */
-html.lay-wait body > :not(.loader) > * { visibility: hidden; }
+html.lay-wait body > :not(.loader):not(.mt-cursor) > * { visibility: hidden; }
+/* custom cursor (cursor.js, desktop only): a square on the pointer and a diamond outline gliding after it, as on the hero;
+   colour and size set by the script. html.mt-cur hides the system cursor while it runs */
+.mt-cursor { position: fixed; left: 0; top: 0; z-index: 2147483600; pointer-events: none; opacity: 0; color: #EEF7F0; }
+.mt-cursor i { position: absolute; left: 0; top: 0; opacity: 0.9; will-change: transform; }
+.mt-cur-dot { width: 5px; height: 5px; background-color: currentColor; }
+.mt-cur-ring { width: 30px; height: 30px; box-sizing: border-box; border: 1.5px solid currentColor; }
+html.mt-cur, html.mt-cur * { cursor: none !important; }
 
 /* Main page header: the language and motion switches at the right end of the name cell (index.html, .hd-ctl). Same type as the
    nav cells (Inter Tight Bold 16px, uppercase), centred on the 40px nav row. Only on the hero: once the page scrolls they dissolve

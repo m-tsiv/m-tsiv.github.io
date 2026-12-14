@@ -624,7 +624,7 @@ class Component extends DCLogic {
       ctx.fillRect(-s / 2, -s / 2, s, s); ctx.restore();
     }
     const ring = m.ring, mouse = m.mouse;
-    if (ring.a > 0.01 && this.fine) {
+    if (ring.a > 0.01 && this.fine && !window.mtCursor) {   // cursor.js draws it on every page instead
       ctx.globalAlpha = ring.a;
       ctx.strokeStyle = C.ring; ctx.lineWidth = 1.5;
       ctx.save(); ctx.translate(ring.x, ring.y); ctx.rotate(Math.PI / 4);

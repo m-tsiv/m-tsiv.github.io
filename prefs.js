@@ -81,7 +81,7 @@
     "Work permit in Germany": "Arbeitserlaubnis in Deutschland",
     "Unrestricted": "Uneingeschränkt",
     "Email: tsivkunovmykyta@gmail.com": "E-Mail: tsivkunovmykyta@gmail.com",
-    "Phone: +49 1515 87 477 3": "Telefon: +49 1515 87 477 3",
+    "Phone: +49 1515 8747735": "Telefon: +49 1515 8747735",
     "Download CV": "Lebenslauf",
     "Complexity,": "Komplexität,",
     "made clear": "klar gemacht",

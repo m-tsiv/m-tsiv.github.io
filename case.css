@@ -6,6 +6,12 @@
   min-height: 100%; position: relative; background-color: var(--case-bg); color: var(--case-text);
   font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.35; }
 body:has(.cs-page) { background-color: #0F5A70; }
+/* legal pages (Impressum, Datenschutz): the light palette of the main page's Contact block and footer instead of the case
+   colours: light green-grey page, dark lines and text (the header and the focus ring adapt by themselves: tone.js, focus.js) */
+.cs-page.cs-light { --case-bg: #DCE5DF; --case-text: #2C423F; --case-muted: #3A504C; }
+body:has(.cs-light) { background-color: #DCE5DF; }
+.cs-light .cell.cell-light { --line: #2C423F; }
+.cs-light .cell.cell-light:focus-within { background-color: rgba(236, 241, 244, 0.72); }
 .cs-page a:hover { color: inherit; }
 
 /* frame: same 1800px column and gutters as the main page */

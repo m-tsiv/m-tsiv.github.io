@@ -41,7 +41,7 @@
     contact: [
       cv,
       entry('mailto:tsivkunovmykyta@gmail.com', 'Email', 'tsivkunovmykyta@gmail.com', false, true),
-      entry('tel:+491515874773', 'Phone', '+49 1515 87 477 3', false, true),
+      entry('tel:+4915158747735', 'Phone', '+49 1515 8747735', false, true),
       short('https://www.linkedin.com/in/mykyta-tsivkunov', 'LinkedIn'),
       short('https://www.behance.net/tsivkunov', 'Behance')
     ]

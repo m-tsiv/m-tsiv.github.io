@@ -144,7 +144,7 @@ class Component extends DCLogic {
       if (this.reduced) {
         if (this.innerEl) this.innerEl.style.transform = '';
         if (this.shadeEl) this.shadeEl.style.opacity = '';
-        if (this.sheetEl) this.sheetEl.style.removeProperty('--sheet');
+        if (this.sheetShadowEl) this.sheetShadowEl.style.opacity = '';
         for (const d of this.mg.dots) { d.x = d.hx; d.y = d.hy; d.vx = d.vy = 0; d.trail = []; }
         this.mgDraw(); this.htSnap(); this.htDraw();
       } else if (this.sheetFx) this.sheetFx();
@@ -168,13 +168,14 @@ class Component extends DCLogic {
     this.innerEl = this.heroEl.querySelector('.mg-inner');
     this.shadeEl = this.heroEl.querySelector('.mg-shade');
     this.sheetEl = document.querySelector('.sheet');
+    this.sheetShadowEl = this.sheetEl && this.sheetEl.querySelector('.sheet-shadow');
     this.sheetFx = () => {
       if (!this.innerEl || this.reduced) return;
       const H = this.heroEl.offsetHeight || 1;
       const p = Math.min(1, Math.max(0, window.scrollY / H));
       this.innerEl.style.transform = p ? 'scale(' + (1 - 0.06 * p).toFixed(4) + ')' : '';
       if (this.shadeEl) this.shadeEl.style.opacity = (0.55 * p).toFixed(3);
-      if (this.sheetEl) this.sheetEl.style.setProperty('--sheet', p.toFixed(3));
+      if (this.sheetShadowEl) this.sheetShadowEl.style.opacity = p.toFixed(3);
     };
     // header: the name cell shrinks to the nav height once the hero has scrolled under the header
     // scroll work runs once per frame and reads the layout before writing to it (sheetFx), so the browser lays out only once

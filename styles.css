@@ -49,16 +49,21 @@ header nav > div { min-width: 0; }
 
 
 /* Hero → Selected Works transition: the hero stays put (sticky inside .hero-stack), shrinks a little and darkens
-   while Selected Works slides over it like a sheet; script.js sets the scale, the shade and --sheet (0 → 1) */
+   while Selected Works slides over it like a sheet; script.js sets the scale, the shade and the shadow's opacity (0 → 1).
+   All three are compositor-only (transform, opacity on their own layers): nothing is repainted while scrolling. Painting the
+   shadow on the sheet itself made the browser repaint the whole long sheet every frame, and on a fast scroll parts of it were
+   not ready in time, so the hero showed through. */
 /* full-width horizontal lines continue to the screen edges (hlines.js draws the pieces in the gutters) */
 .hl-layer { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 6; pointer-events: none; }
 .hl-layer i { position: absolute; display: block; height: 1px; }
 .hero-stack { position: relative; }
-.mg-inner { position: absolute; inset: 0; transform-origin: 50% 0; }
-.mg-shade { position: absolute; inset: 0; z-index: 3; background-color: #132522; opacity: 0; pointer-events: none; }
+.mg-inner { position: absolute; inset: 0; transform-origin: 50% 0; will-change: transform; }
+.mg-shade { position: absolute; inset: 0; z-index: 3; background-color: #132522; opacity: 0; pointer-events: none; will-change: opacity; }
 /* the sheet's shadow falls only upward onto the hero: clipped at the sheet's sides and bottom, otherwise it would darken
    the top 40px of What I offer and leave a faint step between the two sections */
-.sheet { position: relative; z-index: 5; box-shadow: 0 -40px 80px rgba(8, 20, 18, calc(0.35 * var(--sheet, 0))); clip-path: inset(-140px 0 0 0); }
+.sheet { position: relative; z-index: 5; }
+.sheet-shadow { position: absolute; top: 0; left: 0; right: 0; height: 160px; z-index: -1; pointer-events: none; opacity: 0; will-change: opacity;
+  box-shadow: 0 -40px 80px rgba(8, 20, 18, 0.35); clip-path: inset(-140px 0 0 0); }
 .mg-hero { position: sticky; top: 0; height: clamp(640px, 100vh, 1400px); height: clamp(640px, 100svh, 1400px); overflow: hidden; isolation: isolate; cursor: none; touch-action: pan-y; background-color: #4F9D71; color: #EEF7F0; font-family: 'Space Grotesk', 'Inter Tight', system-ui, sans-serif; }
 @media (pointer: coarse) { .mg-hero { cursor: auto; } }
 /* Hero → Selected Works: the section's top edge is the next line of the hero grid (same 1px line and 4px squares,

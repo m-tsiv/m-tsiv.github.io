@@ -8,7 +8,7 @@
    Language: the pages are written in English. In German every text node and the attributes aria-label, alt, title and
    placeholder whose text (whitespace collapsed) is a key in DE are replaced; English is restored from the kept originals.
    Text that scripts add later (header menus, lightbox, labels) is translated as it appears (MutationObserver).
-   Elements marked lang="de" (the Impressum text) are German already and are left alone.
+   Elements marked lang="de" are German already and are left alone.
    Events for other scripts: "mt-lang" and "mt-motion" on window. */
 (() => {
   const DE = {
@@ -218,6 +218,10 @@
     "Next cases:": "Weitere Fallstudien:",
     "Now find out what happens on the tenants’ side, the other side of Raumfinder.": "Erfahren Sie jetzt, was auf der Mieterseite passiert, der anderen Seite von Raumfinder.",
     "Landlords enter the portal from that page.": "Über diese Seite gelangen Vermieter ins Portal.",
+    // legal notice (impressum.html)
+    "Legal Notice": "Impressum",
+    "Legal Notice, Mykyta Tsivkunov": "Impressum, Mykyta Tsivkunov",
+    "Information pursuant to § 5 DDG": "Angaben gemäß § 5 DDG",
     // privacy policy (datenschutz.html)
     "Privacy Policy": "Datenschutz",
     "Privacy Policy, Mykyta Tsivkunov": "Datenschutz, Mykyta Tsivkunov",

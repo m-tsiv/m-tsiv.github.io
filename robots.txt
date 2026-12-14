@@ -1,0 +1,32 @@
+# robots.txt for mykytatsivkunov.de
+#
+# Search engines (Google, Bing, …) may crawl everything. The legal pages and the 404 page carry
+# <meta name="robots" content="noindex"> in their HTML, so they stay out of search results.
+#
+# Crawlers that collect pages to train AI models are not allowed anywhere on this site.
+# Bots that open a page because a person asked an AI assistant about it (ChatGPT-User, Claude-User,
+# Perplexity-User) and AI search indexes (OAI-SearchBot, Claude-SearchBot, PerplexityBot) are not listed: they stay allowed.
+# Google-Extended and Applebot-Extended only switch off AI training; Google and Apple search are not affected.
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+User-agent: FacebookBot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: Timpibot
+User-agent: ImagesiftBot
+User-agent: omgili
+User-agent: omgilibot
+Disallow: /
+
+User-agent: *
+Allow: /

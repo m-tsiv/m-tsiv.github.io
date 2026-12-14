@@ -89,7 +89,10 @@ class Component extends DCLogic {
     this.cvHref = '#cv';
     // Magnet grid settings (from index.html)
     this.cfg = {
-      cell: 67, stiffness: 120, damping: 7, pull: 0.55, range: 300, nearest: 6, maxDisp: 130,
+      // magnet: every dot within `range` (in grid cells) is drawn towards the pointer, the pull fading smoothly to zero at the
+      // edge, so dots join and leave gradually; the spring is critically damped (damping 1 = no overshoot), so a dot glides to
+      // its target and back home in a straight line instead of bouncing round it
+      cell: 67, stiffness: 90, damping: 1.05, pull: 0.5, range: 2.3, maxDisp: 130,
       sqRest: 4, sqActive: 7, trail: true, trailLen: 14, link: true,
       lattice: 'rgba(255,255,255,.13)', square: [238, 247, 240], ring: 'rgba(238,247,240,.9)'
     };
@@ -477,32 +480,24 @@ class Component extends DCLogic {
 
   mgStep(dt) {
     const C = this.cfg, m = this.mg, dots = m.dots, mouse = m.mouse, ring = m.ring;
+    const R = C.range * m.c, k = C.stiffness, c = 2 * Math.sqrt(k) * C.damping;
+    const on = mouse.inside && !this.reduced;
     let energy = 0;
-    const pulled = new Set();
-    if (mouse.inside && !this.reduced) {
-      const near = [];
-      for (let i = 0; i < dots.length; i++) {
-        const d = Math.hypot(dots[i].hx - mouse.x, dots[i].hy - mouse.y);
-        if (d < C.range) near.push([d, i]);
-      }
-      near.sort((a, b) => a[0] - b[0]);
-      for (let i = 0; i < Math.min(C.nearest, near.length); i++) pulled.add(near[i][1]);
-    }
     for (let i = 0; i < dots.length; i++) {
-      const d = dots[i]; let tx = d.hx, ty = d.hy;
-      if (pulled.has(i)) {
+      const d = dots[i]; let tx = d.hx, ty = d.hy, held = false;
+      if (on) {
         const dx = mouse.x - d.hx, dy = mouse.y - d.hy, dist = Math.hypot(dx, dy);
-        const f = C.pull * Math.pow(1 - dist / C.range, 1.5);
-        let px = dx * f, py = dy * f; const len = Math.hypot(px, py);
-        if (len > C.maxDisp) { px *= C.maxDisp / len; py *= C.maxDisp / len; }
-        tx += px; ty += py;
+        if (dist < R) {
+          const u = 1 - dist / R, f = C.pull * u * u * (3 - 2 * u);   // smoothstep: full pull at the pointer, none at the edge
+          let px = dx * f, py = dy * f; const len = Math.hypot(px, py);
+          if (len > C.maxDisp) { px *= C.maxDisp / len; py *= C.maxDisp / len; }
+          tx += px; ty += py; held = true;
+        }
       }
-      const ax = (tx - d.x) * C.stiffness - d.vx * C.damping * 2;
-      const ay = (ty - d.y) * C.stiffness - d.vy * C.damping * 2;
+      const ax = (tx - d.x) * k - d.vx * c, ay = (ty - d.y) * k - d.vy * c;
       d.vx += ax * dt; d.vy += ay * dt; d.x += d.vx * dt; d.y += d.vy * dt;
       d.trail.unshift({ x: d.x, y: d.y }); if (d.trail.length > C.trailLen) d.trail.pop();
-      if (!pulled.has(i)) energy += Math.abs(d.vx) + Math.abs(d.vy) + Math.abs(d.x - d.hx) + Math.abs(d.y - d.hy);
-      else energy += 1;
+      energy += held ? 1 : Math.abs(d.vx) + Math.abs(d.vy) + Math.abs(d.x - d.hx) + Math.abs(d.y - d.hy);
     }
     ring.x += (mouse.x - ring.x) * Math.min(1, dt * 18);
     ring.y += (mouse.y - ring.y) * Math.min(1, dt * 18);

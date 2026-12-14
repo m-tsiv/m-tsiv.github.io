@@ -47,6 +47,10 @@
     "A platform for landlords to publish listings, handle applications and choose the right tenant in one place. I designed the full flow: creating listings, accepting or declining applications, shortlisting candidates and inviting them to viewings. A daily dashboard shows today's tasks and AI assistant tips, and a statistics section gives an overview of performance for any selected period.": "Eine Plattform, auf der Vermieter an einem Ort Inserate veröffentlichen, Bewerbungen bearbeiten und den passenden Mieter auswählen. Ich habe den gesamten Ablauf gestaltet: Inserate erstellen, Bewerbungen annehmen oder ablehnen, Kandidaten in die engere Wahl nehmen und zu Besichtigungen einladen. Ein tägliches Dashboard zeigt die Aufgaben des Tages und Tipps des KI-Assistenten, und ein Statistikbereich gibt einen Überblick über die Performance in jedem gewählten Zeitraum.",
     "View Case": "Fallstudie ansehen",
     "Coming Soon": "Demnächst",
+    // 404 page (404.html)
+    "Page Not Found, Mykyta Tsivkunov": "Seite nicht gefunden, Mykyta Tsivkunov",
+    "Page not found": "Seite nicht gefunden",
+    "Go back home": "Zur Startseite",
     "Mobile app": "Mobile App",
     "A mobile app for people searching for an apartment, built as the tenant side of the Raumfinder ecosystem. I designed the search with filters, listing details and the viewing request flow, so applying for a flat takes a few taps instead of long email threads. Requests land directly in the landlord platform, which connects both sides of the process.": "Eine mobile App für Wohnungssuchende, gebaut als Mieterseite des Raumfinder-Ökosystems. Ich habe die Suche mit Filtern, die Inseratsdetails und den Ablauf der Besichtigungsanfrage gestaltet, sodass eine Bewerbung um eine Wohnung nur wenige Fingertipps statt langer E-Mail-Verläufe braucht. Anfragen landen direkt in der Vermieterplattform, die so beide Seiten des Prozesses verbindet.",
     "Landing page": "Landingpage",

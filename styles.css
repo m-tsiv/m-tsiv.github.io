@@ -142,8 +142,8 @@ header nav > div { min-width: 0; }
 .card-img { display: block; }
 .card-img:hover .art { scale: 1.15; }
 /* case tags: the same glass pills as Figma / Adobe CC on the hero (.mg-pill), as labels without hover */
-.card-tags { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0; }
-.card .card-tag { padding: 6px 14px 7px; font-size: 18px; font-weight: 400; line-height: 1.2; color: #F2F0EF; pointer-events: none; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0; }
+.card .card-tag { padding: 5px 12px 6px; font-size: 16px; font-weight: 400; line-height: 1.2; color: #F2F0EF; pointer-events: none; }
 /* View Case: pale green pill (the Contact colour) with the dark sheet colour for the text; on hover it turns Off White
    and the chevron steps right */
 .view-case { display: inline-flex; align-self: flex-start; align-items: center; gap: 12px; min-height: 48px; margin-top: 12px; padding: 0 24px 0 26px;

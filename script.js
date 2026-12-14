@@ -207,6 +207,14 @@ class Component extends DCLogic {
       setFt();
       if (typeof ResizeObserver !== 'undefined') new ResizeObserver(setFt).observe(footer);
     }
+    // header menus open on click only: a click anywhere outside the header or Esc closes the open one
+    document.addEventListener('click', (e) => { if (this.state.open && !e.target.closest('header nav')) this.setState({ open: null }); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !this.state.open) return;
+      const link = document.querySelector('header nav a[aria-expanded="true"]');
+      this.setState({ open: null });
+      if (link) link.focus();
+    });
     this.onScroll();
     this.mgBuild();
     this.htBuild();
@@ -733,6 +741,8 @@ class Component extends DCLogic {
     const o = this.state.open;
     const s = this.state.svc;
     const open = (k) => () => { if (this.state.open !== k) this.setState({ open: k }); };
+    // header items: a click opens their menu or closes it again; it does not scroll to the section (the menu entries do)
+    const toggle = (k) => (e) => { e.preventDefault(); this.setState({ open: this.state.open === k ? null : k }); };
     const pick = (i, close) => () => this.setState(close ? { svc: i, open: null } : { svc: i });
     return {
       gc: 'g-' + (this.props.glass ?? 'frosted'),
@@ -759,9 +769,9 @@ class Component extends DCLogic {
       g: { logo: o ? 2 : 3, work: o === 'work' ? 2 : 1, offer: o === 'offer' ? 2 : 1, contact: o === 'contact' ? 2 : 1 },
       hdr: this.headerLayout(o),
       wk: this.workLayout(),
-      openWork: open('work'),
-      openOffer: open('offer'),
-      openContact: open('contact'),
+      toggleWork: toggle('work'),
+      toggleOffer: toggle('offer'),
+      toggleContact: toggle('contact'),
       close: open(null),
       // the name cell: back to the hero. The hero is sticky, so the browser counts #top as already on screen and would not scroll
       toTop: (e) => {

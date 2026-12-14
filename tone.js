@@ -68,6 +68,9 @@
       if (forced) return forced.getAttribute('data-tone') === 'dark' ? 0 : 1;
       if (el.tagName === 'IMG') { const c = imageAt(el, x, y); if (c) return luminance(c); continue; }
       if (el.tagName === 'CANVAS' || el.tagName === 'VIDEO') continue;
+      // the hero's drifting background (blurred, half transparent blobs): the lines follow the hero's own colour and its darkening,
+      // so they stay dark on the green hero instead of flickering to light over a dark blob
+      if (el.closest('.mg-bg')) continue;
       let c = bgOf(el);
       if (!c) continue;
       if (el.classList.contains('mg-hero')) {               // the sticky hero darkens while Selected Works covers it

@@ -1,7 +1,7 @@
 /* Header menus on the case pages (and the other pages built on the case page shell: impressum.html, datenschutz.html).
-   Same behaviour as the main page header (index.html + script.js): pointing at (or keyboard focus on) Work, What I offer or
-   Contact opens its dropdown (styles.css, .drop) and the cell grows by whole grid cells taken from the name cell (case.js,
-   layoutHeader, listens for "cs:hdr"); leaving the header, pointing at the name or clicking a link closes it.
+   Same behaviour as the main page header (index.html + script.js): a click (or Enter) on Work, What I offer or Contact opens
+   its dropdown (styles.css, .drop) and the cell grows by whole grid cells taken from the name cell (case.js, layoutHeader,
+   listens for "cs:hdr"); a second click, a click outside the header, a menu entry, Esc or tabbing out of the header closes it.
 
    Markup hook (case page header): <div class="cs-navitem" data-key="work|offer|contact"><a class="cs-navlink" …></a></div>.
    A new case page only needs that header and this script. The menu entries live here, once for all case pages; keep them
@@ -11,9 +11,9 @@
   if (!nav) return;
 
   const CAPS = "display: block; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: 15px; font-weight: 700; text-transform: uppercase";
-  const SUB = "display: block; margin-top: 3px; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; color: #4E5F5C; overflow-wrap: anywhere";
-  // the email address and phone number: the same size in the sans serif, as in the main page header
-  const SUB_SANS = SUB.replace("'Source Serif 4', Georgia, serif", "'Inter Tight', 'Helvetica Neue', Arial, sans-serif");
+  // the second line of an entry (what it is, the email address, the phone number): sans serif, as in the main page header
+  const SUB = "display: block; margin-top: 3px; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #31403D; overflow-wrap: anywhere";
+  const SUB_SANS = SUB;
   const CELL = 'cell glass g-frosted tone';
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   // two-line entry (title + serif note, or sans), as in the main page dropdowns
@@ -83,14 +83,19 @@
   items.forEach((w) => {
     const link = w.querySelector('.cs-navlink');
     link.setAttribute('aria-expanded', 'false');
-    link.addEventListener('mouseenter', () => show(w));
-    link.addEventListener('focus', () => show(w));
-    link.addEventListener('click', close);
+    link.setAttribute('aria-haspopup', 'true');
+    // a click opens the menu or closes it again; it does not go to the main page section (the menu entries do)
+    link.addEventListener('click', (e) => { e.preventDefault(); if (open === w) close(); else show(w); });
     w.addEventListener('click', (e) => { if (e.target.closest('.drop a')) close(); });
   });
-  const logo = nav.querySelector('.cs-logo');
-  if (logo) { logo.addEventListener('mouseenter', close); logo.addEventListener('focus', close); }
-  nav.addEventListener('mouseleave', close);
+  // a click anywhere outside the header, or Esc, closes the open menu
+  document.addEventListener('click', (e) => { if (open && !nav.contains(e.target)) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !open) return;
+    const link = open.querySelector('.cs-navlink');
+    close();
+    link.focus();
+  });
   // keyboard: tabbing out of the header closes the open menu
   nav.addEventListener('focusout', (e) => { if (!e.relatedTarget || !nav.contains(e.relatedTarget)) close(); });
   // coming back to a page from the browser cache: start closed

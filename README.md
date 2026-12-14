@@ -30,7 +30,7 @@ python3 -m http.server 8000
 
 и открыть http://localhost:8000. Можно и просто открыть `index.html` двойным щелчком: сайт заработает, но над картинками проектов линии шапки могут определяться менее точно.
 
-Шрифты Space Grotesk, Inter Tight, Source Serif 4 и Sofia Sans (для частиц) загружаются из Google Fonts, поэтому для полного вида нужен интернет.
+Шрифты Space Grotesk, Inter Tight, Source Serif 4 и Sofia Sans (заголовок hero) лежат в `assets/fonts/` и подключаются через `fonts.css`, так что сайт работает и без интернета.
 
 ## Где что менять
 

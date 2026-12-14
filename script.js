@@ -103,7 +103,11 @@ class Component extends DCLogic {
     this.mg = { W: 0, H: 0, c: 67, cols: 0, rows: 0, ox: 0, oy: 0, dots: [], mouse: { x: -9999, y: -9999, inside: false }, ring: { x: 0, y: 0, a: 0 }, running: false, last: 0 };
     this.setHero = (el) => { this.heroEl = el; };
     this.setCanvas = (el) => { this.cvEl = el; };
-    this.mgMove = (e) => { this.mgPointer(e); this.htPointer(e); };
+    // phones (the same 760px breakpoint as styles.css): a still grid that does not follow the finger, the headline in plain
+    // solid letters instead of halftone dots, and no floating Download CV (styles.css, .hero-cv; Contact has its own button)
+    this.phoneMq = matchMedia('(max-width: 760px)');
+    this.isPhone = () => this.phoneMq.matches;
+    this.mgMove = (e) => { if (this.isPhone()) return; this.mgPointer(e); this.htPointer(e); };
     this.mgLeave = () => { this.mg.mouse.inside = false; this.mgWake(); this.ht.ptr.inside = false; this.htWake(); };
     this.mgUp = (e) => { if (e.pointerType !== 'mouse') { this.mg.mouse.inside = false; this.mgWake(); this.ht.ptr.inside = false; this.htWake(); } };
     // Halftone Wordmark (engine from "Halftone Wordmark — эффект частиц")
@@ -284,6 +288,13 @@ class Component extends DCLogic {
     const base2 = base1 + t1.actualBoundingBoxDescent + gap * k + t2.actualBoundingBoxAscent;
     const x1 = left + t1.actualBoundingBoxLeft;
     const x2 = right - t2.actualBoundingBoxRight;
+    // phones: the two lines as plain text in the same font, size and place, drawn by htDraw; no dots, no pointer
+    if (this.isPhone()) {
+      h.plain = { font: font(fs), l1, x1, base1, l2, x2, base2 }; h.P = []; h.ptr.inside = false;
+      this.htDraw();
+      return;
+    }
+    h.plain = null;
     mc.fillStyle = '#fff';
     mc.fillText(l1, x1, base1);
     if (l2) mc.fillText(l2, x2, base2);
@@ -325,7 +336,7 @@ class Component extends DCLogic {
   }
 
   htPointer(e) {
-    if (!this.heroEl || this.reduced) return;
+    if (!this.heroEl || this.reduced || this.ht.plain) return;
     // canvas coordinates: the hero content may be scaled down by the scroll transition
     const p = this.ht.ptr, r = (this.htEl || this.heroEl).getBoundingClientRect(), s = r.width / (this.ht.W || r.width) || 1;
     const x = (e.clientX - r.left) / s, y = (e.clientY - r.top) / s;
@@ -376,6 +387,12 @@ class Component extends DCLogic {
     const h = this.ht, S = this.htS(), P = h.P;
     ctx.clearRect(0, 0, h.W, h.H);               // transparent: the green gradient and grid show through
     ctx.fillStyle = S.fg; ctx.strokeStyle = S.fg;
+    if (h.plain) {
+      const q = h.plain;
+      ctx.font = q.font; ctx.fillText(q.l1, q.x1, q.base1);
+      if (q.l2) ctx.fillText(q.l2, q.x2, q.base2);
+      return;
+    }
     const st = S.stretch / 100;
     if (S.pattern === 'dots') {
       ctx.beginPath();
@@ -445,6 +462,7 @@ class Component extends DCLogic {
     document.documentElement.style.setProperty('--grid-c', c.toFixed(2) + 'px');
     cv.width = m.W * dpr; cv.height = m.H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     m.cols = Math.ceil((m.W - m.ox) / c) + 1; m.rows = Math.ceil((m.H - m.oy) / cy) + 1;
+    if (this.isPhone()) m.mouse.inside = false;   // phones: the dots stay in place
     m.dots = [];
     for (let r = 0; r < m.rows; r++) for (let k = 0; k < m.cols; k++) {
       const x = m.ox + k * c, y = m.oy + r * cy;
@@ -490,7 +508,8 @@ class Component extends DCLogic {
           rg.selectNodeContents(n); right = Math.max(right, rg.getBoundingClientRect().right);
         }
         info.querySelectorAll('.mg-pill').forEach((p) => { right = Math.max(right, p.getBoundingClientRect().right); });
-        const clear = (right - ir.left) / s + 16 <= x;
+        // phones: no floating Download CV, so the text always ends on the hero's last row line
+        const clear = this.isPhone() || (right - ir.left) / s + 16 <= x;
         shift = (clear ? box.y + box.h : box.y) - (info.offsetTop + line.offsetTop + line.offsetHeight);
       }
       info.style.transform = Math.abs(shift) > 0.5 ? 'translateY(' + shift.toFixed(2) + 'px)' : '';

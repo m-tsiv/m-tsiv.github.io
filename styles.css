@@ -226,3 +226,6 @@ html.i18n-wait body { visibility: hidden; }
 .hd-motion[aria-checked="true"] .hd-sw::before { transform: translateX(14px); }
 .hd-motion[aria-checked="false"] .hd-sw { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
 .hd-motion[aria-checked="false"] .hd-sw::before { background: currentColor; }
+
+/* phones: no floating Download CV on the hero (Contact and the header menu have the CV link); script.js uses the same breakpoint */
+@media (max-width: 760px) { .hero-cv { display: none !important; } }

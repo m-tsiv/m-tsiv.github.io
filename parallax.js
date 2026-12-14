@@ -23,6 +23,7 @@
   let raf = 0;
   function update() {
     raf = 0;
+    if (window.mtNoMotion && window.mtNoMotion()) { items.forEach((it) => { it.img.style.translate = ''; }); return; }   // Motion off (prefs.js)
     const vh = window.innerHeight;
     for (const it of items) {
       const r = it.frame.getBoundingClientRect();

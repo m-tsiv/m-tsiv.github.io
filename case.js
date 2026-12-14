@@ -203,7 +203,6 @@
   function initKd(kd) {
     const items = Array.from(kd.children);
     const side = () => kd.classList.contains('is-side');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let timer = 0;
 
     function labels() {
@@ -220,7 +219,7 @@
       sizeKd(kd);
       labels();
       clearTimeout(timer);
-      timer = setTimeout(() => item.classList.add('is-ready'), reduce.matches ? 0 : KD_MS);
+      timer = setTimeout(() => item.classList.add('is-ready'), (window.mtNoMotion && window.mtNoMotion()) ? 0 : KD_MS);
     }
 
     items.forEach((el) => {

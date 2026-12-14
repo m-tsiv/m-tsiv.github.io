@@ -110,7 +110,7 @@
       if (back && back !== document.body && document.contains(back)) back.focus({ preventScroll: true });
       opener = null;
     };
-    closing = setTimeout(done, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300);
+    closing = setTimeout(done, (window.mtNoMotion ? window.mtNoMotion() : matchMedia('(prefers-reduced-motion: reduce)').matches) ? 0 : 300);
   }
 
   links.forEach((a) => a.addEventListener('click', (e) => {

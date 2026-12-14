@@ -13,7 +13,7 @@
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = (window.mtNoMotion ? window.mtNoMotion() : matchMedia('(prefers-reduced-motion: reduce)').matches);
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const loaded = new Promise((r) => (document.readyState === 'complete' ? r() : window.addEventListener('load', r, { once: true })));
 

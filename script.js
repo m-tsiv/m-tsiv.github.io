@@ -27,6 +27,10 @@ const SETTINGS = {
   dots: "#efece4"
 };
 
+// German texts (prefs.js): the halftone lines are drawn on a canvas, so they are translated here
+const T = (s) => (window.mtI18n ? window.mtI18n.t(s) : s);
+const noMotion = () => (window.mtNoMotion ? window.mtNoMotion() : matchMedia('(prefers-reduced-motion: reduce)').matches);
+
 /* ===== 2. Runtime ===== */
 /* Small render runtime.
    The page markup in index.html carries bindings instead of a framework:
@@ -130,7 +134,25 @@ class Component extends DCLogic {
   componentDidMount() {
     if (!this.heroEl || !this.cvEl) return;
     this.ctx = this.cvEl.getContext('2d');
-    this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.reduced = noMotion();
+    // the switches in the name cell (index.html, .hd-ctl): headerLayout measures them to see what fits next to the name
+    this.langEl = document.querySelector('.hd-lang');
+    this.motionEl = document.querySelector('.hd-motion');
+    // Motion switched off (prefs.js): the hero stops at once, dots and headline back in place; switched on: the scroll effect resumes
+    this.onMotion = () => {
+      this.reduced = noMotion();
+      if (this.reduced) {
+        if (this.innerEl) this.innerEl.style.transform = '';
+        if (this.shadeEl) this.shadeEl.style.opacity = '';
+        if (this.sheetEl) this.sheetEl.style.removeProperty('--sheet');
+        for (const d of this.mg.dots) { d.x = d.hx; d.y = d.hy; d.vx = d.vy = 0; d.trail = []; }
+        this.mgDraw(); this.htSnap(); this.htDraw();
+      } else if (this.sheetFx) this.sheetFx();
+    };
+    window.addEventListener('mt-motion', this.onMotion);
+    // language changed (prefs.js): new halftone lines, and the switches' widths may differ
+    this.onLang = () => { clearTimeout(this.htT); this.htBuild(); this.setState({}); };
+    window.addEventListener('mt-lang', this.onLang);
     this.fine = matchMedia('(pointer: fine)').matches;
     if (this.htEl) this.htCtx = this.htEl.getContext('2d');
     this.extEls = Array.from(this.heroEl.querySelectorAll('.mg-ext'));
@@ -176,7 +198,7 @@ class Component extends DCLogic {
     this.mgBuild();
     this.htBuild();
     // the hero text's width (does it clear Download CV?) depends on the web fonts: measure again once they have loaded
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!this.dead) this.mgBuild(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!this.dead) { this.mgBuild(); this.setState({}); } });
     // arriving with #work / #offer / #contact (links from the case pages): the browser jumps there before the grid layout is
     // set, while the sections are still stacked and taller, and ends up too far down. Jump again once the layout is in place
     // (next frames, fonts, load), unless the visitor has started scrolling by then.
@@ -203,7 +225,7 @@ class Component extends DCLogic {
   htS() {
     const p = this.props, n = (v, d) => (v === undefined || v === null || v === '' || isNaN(+v)) ? d : +v;
     return {
-      line1: p.line1 ?? 'Complexity,', line2: p.line2 ?? 'made clear', font: p.font ?? '900|Sofia Sans', size: n(p.size, 64),
+      line1: T(p.line1 ?? 'Complexity,'), line2: T(p.line2 ?? 'made clear'), font: p.font ?? '900|Sofia Sans', size: n(p.size, 64),
       pattern: p.pattern ?? 'dots', angle: n(p.angle, 0), spacing: Math.max(2, n(p.spacing, 5)), dotSize: n(p.dotSize, 91), fade: n(p.fade, 83),
       radius: n(p.radius, 78), drag: n(p.drag, 44), scatter: n(p.scatter, 52), chaos: n(p.chaos, 18), stretch: n(p.stretch, 122),
       spring: n(p.spring, 42), damping: n(p.damping, 9), fg: p.dots ?? '#efece4'
@@ -374,6 +396,8 @@ class Component extends DCLogic {
     if (this.ro) this.ro.disconnect();
     if (this.onVis) document.removeEventListener('visibilitychange', this.onVis);
     if (this.onScroll) document.removeEventListener('scroll', this.onScroll, { capture: true });
+    if (this.onMotion) window.removeEventListener('mt-motion', this.onMotion);
+    if (this.onLang) window.removeEventListener('mt-lang', this.onLang);
     if (this.raf) cancelAnimationFrame(this.raf);
     if (this.htRaf) cancelAnimationFrame(this.htRaf);
     clearTimeout(this.htT);
@@ -499,8 +523,9 @@ class Component extends DCLogic {
       d.trail.unshift({ x: d.x, y: d.y }); if (d.trail.length > C.trailLen) d.trail.pop();
       energy += held ? 1 : Math.abs(d.vx) + Math.abs(d.vy) + Math.abs(d.x - d.hx) + Math.abs(d.y - d.hy);
     }
-    ring.x += (mouse.x - ring.x) * Math.min(1, dt * 18);
-    ring.y += (mouse.y - ring.y) * Math.min(1, dt * 18);
+    const follow = this.reduced ? 1 : Math.min(1, dt * 18);   // motion off: the diamond sits on the pointer
+    ring.x += (mouse.x - ring.x) * follow;
+    ring.y += (mouse.y - ring.y) * follow;
     const target = mouse.inside ? 1 : 0;
     ring.a += (target - ring.a) * Math.min(1, dt * 8);
     return energy + Math.abs(ring.a - target) * 100;
@@ -563,13 +588,27 @@ class Component extends DCLogic {
     }
   }
 
-  // Header cells snap to the hero grid: every divider sits on a grid line; the hovered cell grows by whole grid cells
+  // the switches' widths (EN | DE, and Motion with its toggle), measured: they change with the language and the web fonts
+  ctlWidths() {
+    const lang = this.langEl ? this.langEl.offsetWidth : 0, motion = this.motionEl ? this.motionEl.offsetWidth : 0;
+    if (lang && motion) this.ctlW = { lang, motion };
+    return this.ctlW || { lang: 60, motion: 130 };
+  }
+
+  // Header cells snap to the hero grid: every divider sits on a grid line; the hovered cell grows by whole grid cells.
+  // On the hero (not compact) the name cell also holds the switches at its right end (index.html, .hd-ctl): both when they fit
+  // next to the name, otherwise only EN | DE, for which the name may shrink (down to 18px); on phones (name on its own row, under
+  // 760px) only EN | DE. Once the page scrolls they dissolve (is-off). The name never grows on the way down: compact it keeps the smaller size.
   headerLayout(o) {
-    const G = this.state.grid;
+    const G = this.state.grid, top = !this.state.compact;
     const logoH = this.state.compact ? '40px' : (G ? ((G.cy || G.c) + 1).toFixed(2) + 'px' : '72px');   // hero: one grid row, edge to edge on the grid lines
-    const logoFont = this.state.compact ? '28px' : '30px';   // full size on the hero, shrinks with the cell
+    const full = top ? 30 : 28;   // the name: full size on the hero, shrinks with the cell
     const NAV = ['work', 'offer', 'contact'];
-    if (!G) return { wrap: 'wrap', logo: '50%', work: 'calc(50% / 3)', offer: 'calc(50% / 3)', contact: 'calc(50% / 3)', logoH, logoFont };
+    if (!G) return { wrap: 'wrap', logo: '50%', work: 'calc(50% / 3)', offer: 'calc(50% / 3)', contact: 'calc(50% / 3)', logoH, logoFont: full + 'px', ctl: 'is-off' };
+    // "MYKYTA TSIVKUNOV" in Inter Tight Bold, letter-spacing -0.038em, is about 9.5 × the font size wide
+    const NAME = 9.5, PAD = 28, GAP = 24, MIN_FONT = 18;
+    const w = this.ctlWidths(), needLang = w.lang + GAP, needBoth = needLang + w.motion + GAP;
+    const fit = (room) => Math.floor(room / NAME * 10) / 10;   // the largest name font for this much room
     const c = G.c, n = G.n, px = (k, extra) => (k * c + extra).toFixed(2) + 'px';
     const MIN_LOGO = 320;   // the name in Inter Tight Bold 30px + padding
     const free = n * c - 260 - 96 * NAV.length, share = free / (NAV.length + 3);
@@ -579,17 +618,29 @@ class Component extends DCLogic {
       // name on its own row, the nav cells share the row below, still on grid lines
       const b = [0, 1, 2, 3].map((i) => Math.round(n * i / 3));
       // very narrow phones (under ~355px): the name would be wider than the row and push the page sideways, so it shrinks to fit
-      // ("MYKYTA TSIVKUNOV" in Inter Tight Bold, letter-spacing -0.038em, is about 9.5 × the font size wide; 32px = padding, borders and a little air)
-      const fit = Math.floor((n * c - 32) / 9.5 * 10) / 10;
+      // (32px = padding, borders and a little air); on the hero it also leaves room for EN | DE
+      // (tablets in portrait, where the row is wide enough, show both switches; phones only EN | DE)
+      const L = n * c, fLang = fit(L - 32 - needLang), lang = fLang >= MIN_FONT;
+      const both = window.innerWidth >= 760 && L - PAD - NAME * 30 >= needBoth;
+      const fTop = Math.min(30, lang ? fLang : fit(L - 32));
       return { wrap: 'wrap', logo: px(n, 0), work: px(b[1] - b[0], 1), offer: px(b[2] - b[1], 1), contact: px(b[3] - b[2], 0), logoH,
-               logoFont: Math.min(parseFloat(logoFont), fit) + 'px' };
+               logoFont: Math.min(full, fTop, fit(L - 32)) + 'px', ctl: !top ? 'is-off' : both ? '' : lang ? 'is-lang' : 'is-off' };
     }
-    // closed: equal nav cells in whole grid cells; hovered: grows by whole cells taken from the name cell
-    const room = Math.floor((closedLogo * c - MIN_LOGO) / c);
+    // which switches fit next to the name in the closed name cell
+    const L0 = closedLogo * c;
+    let mode = 'is-off', fTop = 30;
+    if (L0 - PAD - NAME * 30 >= needBoth) mode = '';
+    else if (L0 - PAD - NAME * 30 >= needLang) mode = 'is-lang';
+    else if (fit(L0 - PAD - needLang) >= MIN_FONT) { mode = 'is-lang'; fTop = fit(L0 - PAD - needLang); }
+    // closed: equal nav cells in whole grid cells; hovered: grows by whole cells taken from the name cell, which keeps room for
+    // the name (and, on the hero, the switches)
+    const keep = top && mode !== 'is-off' ? PAD + NAME * fTop + (mode === '' ? needBoth : needLang) : MIN_LOGO;
+    const room = Math.max(0, Math.floor((L0 - Math.max(MIN_LOGO, keep)) / c));
     const e = o ? Math.max(0, Math.min(room, Math.max(1, Math.round(share / c)))) : 0;
     const cols = {}; NAV.forEach((key) => { cols[key] = k + (o === key ? e : 0); });
     const logo = Math.max(1, n - NAV.reduce((a, key) => a + cols[key], 0));
-    return { wrap: 'nowrap', logo: px(logo, 1), work: px(cols.work, 1), offer: px(cols.offer, 1), contact: px(cols.contact, 0), logoH, logoFont };
+    return { wrap: 'nowrap', logo: px(logo, 1), work: px(cols.work, 1), offer: px(cols.offer, 1), contact: px(cols.contact, 0), logoH,
+             logoFont: Math.min(full, fTop) + 'px', ctl: top ? mode : 'is-off' };
   }
 
   // Selected Work and What I offer: every preview is exactly 14 hero-grid cells wide, the text block takes the remaining cells
@@ -661,7 +712,7 @@ class Component extends DCLogic {
       setCanvas: this.setCanvas,
       setHt: this.setHt,
       setInfo: this.setInfo,
-      ht: { line1: this.props.line1 ?? 'Complexity,', line2: this.props.line2 ?? 'made clear' },
+      ht: { line1: T(this.props.line1 ?? 'Complexity,'), line2: T(this.props.line2 ?? 'made clear') },
       mgMove: this.mgMove,
       mgLeave: this.mgLeave,
       mgUp: this.mgUp,

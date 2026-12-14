@@ -12,12 +12,14 @@
 
   const CAPS = "display: block; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: 15px; font-weight: 700; text-transform: uppercase";
   const SUB = "display: block; margin-top: 3px; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; color: #4E5F5C; overflow-wrap: anywhere";
+  // the email address and phone number: the same size in the sans serif, as in the main page header
+  const SUB_SANS = SUB.replace("'Source Serif 4', Georgia, serif", "'Inter Tight', 'Helvetica Neue', Arial, sans-serif");
   const CELL = 'cell glass g-frosted tone';
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  // two-line entry (title + serif note), as in the main page dropdowns
-  const entry = (href, title, note, ext) => '<a href="' + esc(href) + '" class="' + CELL + '"' + (ext ? ' target="_blank" rel="noopener"' : '') +
+  // two-line entry (title + serif note, or sans), as in the main page dropdowns
+  const entry = (href, title, note, ext, sans) => '<a href="' + esc(href) + '" class="' + CELL + '"' + (ext ? ' target="_blank" rel="noopener"' : '') +
     ' style="display: block; min-height: 68px; padding: 10px 12px; margin-bottom: -1px"><span style="' + CAPS + '">' + esc(title) +
-    '</span><span style="' + SUB + '">' + esc(note) + '</span></a>';
+    '</span><span style="' + (sans ? SUB_SANS : SUB) + '">' + esc(note) + '</span></a>';
   // one-line entry (LinkedIn, Behance)
   const short = (href, title) => '<a href="' + esc(href) + '" class="' + CELL + '" target="_blank" rel="noopener" style="display: block; min-height: 44px; padding: 12px; margin-bottom: -1px; ' +
     CAPS.replace('display: block; ', '') + '">' + esc(title) + '</a>';
@@ -38,8 +40,8 @@
     ],
     contact: [
       cv,
-      entry('mailto:tsivkunovmykyta@gmail.com', 'Email', 'tsivkunovmykyta@gmail.com'),
-      entry('tel:+491515874773', 'Phone', '+49 1515 87 477 3'),
+      entry('mailto:tsivkunovmykyta@gmail.com', 'Email', 'tsivkunovmykyta@gmail.com', false, true),
+      entry('tel:+491515874773', 'Phone', '+49 1515 87 477 3', false, true),
       short('https://www.linkedin.com/in/mykyta-tsivkunov', 'LinkedIn'),
       short('https://www.behance.net/tsivkunov', 'Behance')
     ]

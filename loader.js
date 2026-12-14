@@ -1,4 +1,4 @@
-/* Loading screen (loader.css): runs only when the inline script in <head> has set html.is-loading, i.e. on the first page
+/* Loading screen (styles.css, last section): runs only when the inline script in <head> has set html.is-loading, i.e. on the first page
    opened in this browser tab. Frame 1 stays while the page loads (at least 0.6 s, at most 8 s), then: box closes vertically
    0.8 s → line shrinks to a square 0.7 s → short pause → the screen fades 0.5 s and is removed. About 2.5 s in all.
    With reduced motion the box does not move: the screen only fades. */

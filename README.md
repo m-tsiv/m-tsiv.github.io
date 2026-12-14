@@ -6,8 +6,7 @@
 
 ```
 index.html            разметка всех секций: шапка, главный экран, Selected Works, What I offer, Contact, подвал
-styles.css            стили, стекло, анимации
-fonts.css             шрифты с самого сайта (assets/fonts: Space Grotesk, Inter Tight, Sofia Sans, Source Serif 4), без запросов к Google
+styles.css            все стили (стекло, анимации); в начале шрифты с самого сайта (assets/fonts: Space Grotesk, Inter Tight, Sofia Sans, Source Serif 4, без запросов к Google), в конце экран загрузки
 script.js             1. SETTINGS — настройки (стекло, заголовок с частицами)
                       2. маленький рантайм, который связывает разметку и логику
                       3. логика страницы: шапка, magnet grid, частицы, цвет линий, раскладка по сетке
@@ -31,7 +30,7 @@ python3 -m http.server 8000
 
 и открыть http://localhost:8000. Можно и просто открыть `index.html` двойным щелчком: сайт заработает, но над картинками проектов линии шапки могут определяться менее точно.
 
-Шрифты Space Grotesk, Inter Tight, Source Serif 4 и Sofia Sans (заголовок hero) лежат в `assets/fonts/` и подключаются через `fonts.css`, так что сайт работает и без интернета.
+Шрифты Space Grotesk, Inter Tight, Source Serif 4 и Sofia Sans (заголовок hero) лежат в `assets/fonts/` и подключаются в начале `styles.css`, так что сайт работает и без интернета.
 
 ## Где что менять
 

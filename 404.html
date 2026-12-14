@@ -13,9 +13,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/space-grotesk-latin-1d9f0c.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight-latin-a807ee.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=20261214">
 <!-- before the first paint: motion off (html.no-motion, window.mtNoMotion), German (html.i18n-wait until prefs.js has translated
-     the page) and the loading screen (loader.css, loader.js) on the first page opened in this tab, unless motion is off.
+     the page) and the loading screen (styles.css, end; loader.js) on the first page opened in this tab, unless motion is off.
      The system's Reduce Motion setting is the default; a choice made with the Motion switch (motion-on / no-motion) wins. -->
 <script>(function () { var d = document.documentElement, rm = matchMedia('(prefers-reduced-motion: reduce)');
   window.mtNoMotion = function () { return d.classList.contains('no-motion') || (rm.matches && !d.classList.contains('motion-on')); };
@@ -30,9 +29,8 @@
   // into place on a first visit (styles.css, html.lay-wait). Fallback: shown after 2.5 s whatever happens
   d.classList.add('lay-wait'); setTimeout(function () { d.classList.remove('lay-wait'); }, 2500);
 })();</script>
-<link rel="stylesheet" href="styles.css?v=20261214v">
-<link rel="stylesheet" href="loader.css?v=20261214p">
-<script src="loader.js?v=20261214b" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261214w">
+<script src="loader.js?v=20261214c" defer></script>
 <link rel="stylesheet" href="case.css?v=20261214n">
 </head>
 <body>

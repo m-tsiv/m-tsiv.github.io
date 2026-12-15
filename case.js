@@ -33,12 +33,13 @@
   const mode = (G) => (G.wrap ? 2 : G.n >= 18 ? 0 : 1);
 
   // span: the row's width in grid cells (default: the whole frame)
-  function layoutRow(row, G, span) {
+  // edges: the cells' borders in grid cells, when they are not equal (the intro's metadata under the header cells, layoutIntro)
+  function layoutRow(row, G, span, edges) {
     const per = row.dataset.cols.split(/\s+/).map(Number)[mode(G)] || 1;
     const n = span || G.n;
     const cells = Array.from(row.children);
     const lines = Math.ceil(cells.length / per);
-    const b = (i) => Math.round(n * i / per);
+    const b = (i) => (edges && edges.length === per + 1 ? edges[i] : Math.round(n * i / per));
     cells.forEach((el, i) => {
       const line = Math.floor(i / per), pos = i % per;
       const lastInLine = pos === per - 1 || i === cells.length - 1;
@@ -69,7 +70,7 @@
 
   // Phones (the name on its own row): the three nav cells share the row below in whole grid cells, split by the length of
   // their labels: of all splits, the one where the most cramped label has the most room (ties: the most even). Where even that
-  // is too narrow at 16px (narrow phones, long German labels), all three labels shrink alike just enough to fit, down to 11px,
+  // is too narrow at 16px (narrow phones, long German labels), all three labels shrink alike just enough to fit, down to 10px,
   // with 10px instead of 12px at the sides. texts: the labels' widths at 16px. Same rule in case.js / script.js (navSplit).
   function navTexts(nav) {
     const texts = Array.from(nav.querySelectorAll('.cs-navlink > span')).map((el) => {
@@ -93,14 +94,31 @@
     if (!best) return { cells: [1, 1, Math.max(1, n - 2)], fs: 16, px: 12 };
     if (best.s >= 1) return { cells: best.cells, fs: 16, px: 12 };
     const s2 = Math.min.apply(null, best.cells.map((k, i) => (k * c - 22) / texts[i]));
-    return { cells: best.cells, fs: Math.max(11, Math.min(16, Math.floor(16 * s2 * 2) / 2)), px: 10 };
+    return { cells: best.cells, fs: Math.max(10, Math.min(16, Math.floor(16 * s2 * 2) / 2)), px: 10 };
   }
 
-  function layoutHeader(nav, G) {
-    const cell = nav.firstElementChild, links = Array.from(nav.children).slice(1), N = links.length;
-    const name = cell.querySelector('.cs-logo') || cell, ctl = cell.querySelector('.hd-ctl');
+  // One row (wider screens): equal cells of k grid cells; a label too long for its cell (German "Schwerpunkte") first takes
+  // whole grid cells from the name cell, the most cramped label first, as far as the name cell has spare room (spare: what is
+  // left next to the name and its switches at the top of the page, so the cells do not change on scroll); only then do all
+  // labels shrink alike, down to 10px. Same rule in script.js (navFit).
+  function navFit(texts, k, c, spare) {
+    const cols = texts.map(() => k);
+    const fits = (i) => (cols[i] * c - 26) / texts[i];
+    for (let left = spare; left > 0; left -= 1) {
+      let i = 0; cols.forEach((_, j) => { if (fits(j) < fits(i)) i = j; });
+      if (fits(i) >= 1) break;
+      cols[i] += 1;
+    }
+    if (Math.min.apply(null, cols.map((_, i) => fits(i))) >= 1) return { cols, fs: 16, px: 12 };
+    const s2 = Math.min.apply(null, cols.map((m, i) => (m * c - 22) / texts[i]));
+    return { cols, fs: Math.max(10, Math.min(16, Math.floor(16 * s2 * 2) / 2)), px: 10 };
+  }
+
+  // what the header looks like at this width: the switches' mode, the name's font and, in one row, the nav cells (in grid cells)
+  function headerPlan(nav, G) {
+    const cell = nav.firstElementChild, N = nav.children.length - 1, ctl = cell.querySelector('.hd-ctl');
     const { k, closedLogo, oneRow } = headerSplit(G, N);
-    let mode = 'is-off', font = FULL, keep = MIN_LOGO;
+    let mode = 'is-off', font = FULL, keepTop = MIN_LOGO;
     const lw = ctl ? ctl.querySelector('.hd-lang').offsetWidth : 0, mw = ctl ? ctl.querySelector('.hd-motion').offsetWidth : 0;
     const needLang = lw + GAP, needBoth = needLang + mw + GAP;
     if (!oneRow) {
@@ -113,8 +131,19 @@
       if (L0 - PAD - NAME * FULL >= needBoth) mode = '';
       else if (L0 - PAD - NAME * FULL >= needLang) mode = 'is-lang';
       else if (fit(L0 - PAD - needLang) >= MIN_FONT) { mode = 'is-lang'; font = fit(L0 - PAD - needLang); }
-      if (atTop() && mode !== 'is-off') keep = PAD + NAME * font + (mode === '' ? needBoth : needLang);
+      if (mode !== 'is-off') keepTop = PAD + NAME * font + (mode === '' ? needBoth : needLang);
     }
+    const texts = navTexts(nav);
+    const one = oneRow && texts.length === N
+      ? navFit(texts, k, G.c, Math.max(0, Math.floor((closedLogo * G.c - Math.max(MIN_LOGO, keepTop)) / G.c)))
+      : { cols: Array(N).fill(k), fs: 16, px: 12 };
+    return { k, closedLogo, oneRow, mode, font, keepTop, ...one };
+  }
+
+  function layoutHeader(nav, G) {
+    const cell = nav.firstElementChild, links = Array.from(nav.children).slice(1), N = links.length;
+    const name = cell.querySelector('.cs-logo') || cell, ctl = cell.querySelector('.hd-ctl');
+    const P = headerPlan(nav, G), { k, closedLogo, oneRow, mode, font } = P;
     name.style.fontSize = font < FULL ? font + 'px' : '';
     if (ctl) {
       const m = atTop() ? mode : 'is-off';
@@ -132,26 +161,26 @@
       cell.style.flex = '0 0 100%';
       links.forEach((a, i) => { a.style.flex = i === N - 1 ? '1 1 ' + px(G, b(N) - b(i), -1) : '0 0 ' + px(G, b(i + 1) - b(i), 1); });
     } else {
-      // one row: equal cells, so the labels only shrink, all alike, when the longest one does not fit (script.js, navFit)
-      const texts = navTexts(nav), s1 = Math.min.apply(null, texts.map((t) => (k * G.c - 26) / t));
-      if (s1 >= 1) ['--nav-fs', '--nav-px', '--nav-pt'].forEach((v) => nav.style.removeProperty(v));
+      // one row: the cells and label size from navFit (headerPlan)
+      if (P.fs >= 16 && P.px === 12) ['--nav-fs', '--nav-px', '--nav-pt'].forEach((v) => nav.style.removeProperty(v));
       else {
-        const fs = Math.max(11, Math.min(16, Math.floor(16 * Math.min.apply(null, texts.map((t) => (k * G.c - 22) / t)) * 2) / 2));
-        nav.style.setProperty('--nav-fs', fs + 'px');
-        nav.style.setProperty('--nav-px', '10px');
-        nav.style.setProperty('--nav-pt', ((40 - fs) / 2 - 0.75).toFixed(2) + 'px');
+        nav.style.setProperty('--nav-fs', P.fs + 'px');
+        nav.style.setProperty('--nav-px', P.px + 'px');
+        nav.style.setProperty('--nav-pt', ((40 - P.fs) / 2 - 0.75).toFixed(2) + 'px');
       }
       // the open menu (nav.js, data-open) grows by whole grid cells taken from the name cell, as on the main page (script.js,
       // headerLayout); at the top of the page the name cell keeps room for the name and the switches
       const open = links.findIndex((a) => a.dataset.key && a.dataset.key === nav.dataset.open);
-      const share = (G.n * G.c - 260 - 96 * N) / (N + 3), room = Math.max(0, Math.floor((closedLogo * G.c - Math.max(MIN_LOGO, keep)) / G.c));
+      const keep = atTop() ? P.keepTop : MIN_LOGO, used = P.cols.reduce((a, m) => a + m, 0) - N * k;
+      const share = (G.n * G.c - 260 - 96 * N) / (N + 3);
+      const room = Math.max(0, Math.floor((closedLogo * G.c - Math.max(MIN_LOGO, keep)) / G.c) - used);
       const e = open < 0 ? 0 : Math.max(0, Math.min(room, Math.max(1, Math.round(share / G.c))));
-      cell.style.flex = '0 0 ' + px(G, closedLogo - e, 1);
-      links.forEach((a, i) => { const w = k + (i === open ? e : 0); a.style.flex = i === N - 1 ? '1 1 ' + px(G, w, -1) : '0 0 ' + px(G, w, 1); });
+      cell.style.flex = '0 0 ' + px(G, closedLogo - used - e, 1);
+      links.forEach((a, i) => { const w = P.cols[i] + (i === open ? e : 0); a.style.flex = i === N - 1 ? '1 1 ' + px(G, w, -1) : '0 0 ' + px(G, w, 1); });
     }
   }
 
-  // intro, desktop: the metadata block has the header nav's three columns (k grid cells each), so its left edge and inner lines
+  // intro, desktop: the metadata block has the header nav's three columns (headerPlan), so its left edge and inner lines
   // continue the header's Work / What I offer / Contact cells; right and bottom borders on the frame line and the intro's bottom
   // line; the text takes the rest. Tablets and phones: full width under the text (styles in case.css).
   // Desktop: both rows get the same height (the taller one), so the block is an even 3 × 2 grid; on tablets and phones each line
@@ -160,13 +189,15 @@
     const meta = intro.querySelector('.cs-metas');
     const nav = document.querySelector('[data-hdr]');
     const N = nav ? nav.children.length - 1 : 3;
-    const h = headerSplit(G, N);
+    const h = nav ? headerPlan(nav, G) : { ...headerSplit(G, N), cols: Array(N).fill(headerSplit(G, N).k) };
     const side = mode(G) === 0 && h.oneRow;
     intro.classList.toggle('is-side', side);
     if (!meta) return;
-    meta.style.flex = side ? '0 0 ' + px(G, N * h.k, 0) : '';
+    // under the header's cells, which are not always equal (a long label takes a grid cell more, headerPlan)
+    const edges = h.cols.reduce((a, m) => a.concat(a[a.length - 1] + m), [0]), span = edges[edges.length - 1];
+    meta.style.flex = side ? '0 0 ' + px(G, span, 0) : '';
     meta.style.margin = side ? '0 -1px -1px 0' : '';
-    layoutRow(meta, G, side ? N * h.k : 0);
+    layoutRow(meta, G, side ? span : 0, side ? edges : null);
     const cells = Array.from(meta.children);
     cells.forEach((el) => { el.style.minHeight = ''; });
     if (!side) return;
@@ -345,7 +376,8 @@
   if (hdr) {
     let top = atTop();
     window.addEventListener('scroll', () => { if (atTop() !== top) { top = !top; layoutHeader(hdr, grid()); } }, { passive: true });
-    window.addEventListener('mt-lang', () => layoutHeader(hdr, grid()));
+    // the intro's metadata columns follow the header cells, which can change with the labels' language (headerPlan)
+    window.addEventListener('mt-lang', () => { const G = grid(), intro = document.querySelector('[data-intro]'); if (intro) layoutIntro(intro, G); layoutHeader(hdr, G); });
   }
   const flow = document.querySelector('[data-flow]');
   if (flow) initFlow(flow);

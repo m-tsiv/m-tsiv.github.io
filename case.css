@@ -191,11 +191,16 @@ html.lb-lock { overflow: hidden; }
 @media (max-width: 760px) { .cs-section { padding-top: 72px; } }
 .cs-section h1, .cs-section h2 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 5vw, 80px); font-weight: 600; line-height: 0.95; letter-spacing: -0.015em;
   color: var(--case-text); }
-/* phones, German: long compound words ("Schlüsselentscheidungen") are wider than the screen at this size, so they break with a
-   hyphen (words of 12 letters or more only); overflow-wrap is the fallback for browsers without a German dictionary */
+/* phones, German: long compound words are wider than the screen at this size, so they break with a hyphen (words of 12 letters
+   or more only); overflow-wrap is the fallback for browsers without a German dictionary. Tablets: the same for the headings of the
+   three-column text rows ("Die Herausforderung." is wider than its column between 760 and 1000px) */
 @media (max-width: 760px) {
   .cs-section h1:lang(de), .cs-section h2:lang(de) { -webkit-hyphens: auto; hyphens: auto; -webkit-hyphenate-limit-before: 5;
     -webkit-hyphenate-limit-after: 5; hyphenate-limit-chars: 12 5 5; overflow-wrap: break-word; }
+}
+@media (max-width: 1024px) {
+  .cs-text h3:lang(de) { -webkit-hyphens: auto; hyphens: auto; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5;
+    hyphenate-limit-chars: 12 5 5; overflow-wrap: break-word; }
 }
 .cs-section .cs-lead { margin-top: 24px; }
 /* legal pages (impressum.html, datenschutz.html): the text cell under the heading, parts as small headings */

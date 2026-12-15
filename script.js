@@ -654,15 +654,25 @@ class Component extends DCLogic {
   // 760px) only EN | DE. Once the page scrolls they dissolve (is-off). The name never grows on the way down: compact it keeps the smaller size.
   // Phones (the name on its own row): the three nav cells share the row below in whole grid cells, split by the length of
   // their labels: of all splits, the one where the most cramped label has the most room (ties: the most even). Where even that
-  // is too narrow at 16px (narrow phones, long German labels), all three labels shrink alike just enough to fit, down to 11px,
+  // is too narrow at 16px (narrow phones, long German labels), all three labels shrink alike just enough to fit, down to 10px,
   // with 10px instead of 12px at the sides. texts: the labels' widths at 16px. Same rule in case.js / script.js (navSplit).
-  // one row (wider screens): the cells are equal, so the labels only shrink, all alike, when the longest one does not fit
-  navFit(k, c) {
-    const s = Math.min.apply(null, this.navTexts().map((t) => (k * c - 26) / t));
-    if (s >= 1) return { navFs: '16px', navPx: '12px', navPt: '11.25px' };
-    const s2 = Math.min.apply(null, this.navTexts().map((t) => (k * c - 22) / t));
-    const fs = Math.max(11, Math.min(16, Math.floor(16 * s2 * 2) / 2));
-    return { navFs: fs + 'px', navPx: '10px', navPt: ((40 - fs) / 2 - 0.75).toFixed(2) + 'px' };
+  // One row (wider screens): equal cells of k grid cells; a label too long for its cell (German "Schwerpunkte") first takes
+  // whole grid cells from the name cell, the most cramped label first, as far as the name cell has spare room (spare: what is
+  // left next to the name and its switches at the top of the page, so the cells do not change on scroll); only then do all
+  // labels shrink alike, down to 10px. Same rule in case.js (navFit).
+  navFit(k, c, spare) {
+    const texts = this.navTexts(), cols = texts.map(() => k);
+    const fits = (i) => (cols[i] * c - 26) / texts[i];
+    for (let left = spare; left > 0; left -= 1) {
+      let i = 0; cols.forEach((_, j) => { if (fits(j) < fits(i)) i = j; });
+      if (fits(i) >= 1) break;
+      cols[i] += 1;
+    }
+    const nav = { cols };
+    if (Math.min.apply(null, cols.map((_, i) => fits(i))) >= 1) return { ...nav, navFs: '16px', navPx: '12px', navPt: '11.25px' };
+    const s2 = Math.min.apply(null, cols.map((m, i) => (m * c - 22) / texts[i]));
+    const fs = Math.max(10, Math.min(16, Math.floor(16 * s2 * 2) / 2));
+    return { ...nav, navFs: fs + 'px', navPx: '10px', navPt: ((40 - fs) / 2 - 0.75).toFixed(2) + 'px' };
   }
 
   navTexts() {
@@ -687,7 +697,7 @@ class Component extends DCLogic {
     if (!best) return { cells: [1, 1, Math.max(1, n - 2)], fs: 16, px: 12 };
     if (best.s >= 1) return { cells: best.cells, fs: 16, px: 12 };
     const s2 = Math.min.apply(null, best.cells.map((k, i) => (k * c - 22) / texts[i]));
-    return { cells: best.cells, fs: Math.max(11, Math.min(16, Math.floor(16 * s2 * 2) / 2)), px: 10 };
+    return { cells: best.cells, fs: Math.max(10, Math.min(16, Math.floor(16 * s2 * 2) / 2)), px: 10 };
   }
 
   headerLayout(o) {
@@ -728,13 +738,16 @@ class Component extends DCLogic {
     else if (fit(L0 - PAD - needLang) >= MIN_FONT) { mode = 'is-lang'; fTop = fit(L0 - PAD - needLang); }
     // closed: equal nav cells in whole grid cells; hovered: grows by whole cells taken from the name cell, which keeps room for
     // the name (and, on the hero, the switches)
-    const keep = top && mode !== 'is-off' ? PAD + NAME * fTop + (mode === '' ? needBoth : needLang) : MIN_LOGO;
-    const room = Math.max(0, Math.floor((L0 - Math.max(MIN_LOGO, keep)) / c));
+    const keepTop = mode !== 'is-off' ? PAD + NAME * fTop + (mode === '' ? needBoth : needLang) : MIN_LOGO;
+    const { cols: fitCols, ...navType } = this.navFit(k, c, Math.max(0, Math.floor((L0 - Math.max(MIN_LOGO, keepTop)) / c)));
+    const used = fitCols.reduce((a, m) => a + m, 0) - NAV.length * k;   // grid cells the labels took from the name cell
+    const keep = top ? keepTop : MIN_LOGO;
+    const room = Math.max(0, Math.floor((L0 - Math.max(MIN_LOGO, keep)) / c) - used);
     const e = o ? Math.max(0, Math.min(room, Math.max(1, Math.round(share / c)))) : 0;
-    const cols = {}; NAV.forEach((key) => { cols[key] = k + (o === key ? e : 0); });
+    const cols = {}; NAV.forEach((key, i) => { cols[key] = fitCols[i] + (o === key ? e : 0); });
     const logo = Math.max(1, n - NAV.reduce((a, key) => a + cols[key], 0));
     return { wrap: 'nowrap', logo: px(logo, 1), work: px(cols.work, 1), offer: px(cols.offer, 1), contact: px(cols.contact, 0), logoH,
-             logoFont: Math.min(full, fTop) + 'px', ctl: top ? mode : 'is-off', ...this.navFit(k, c) };
+             logoFont: Math.min(full, fTop) + 'px', ctl: top ? mode : 'is-off', ...navType };
   }
 
   // Selected Work and What I offer: every preview is exactly 14 hero-grid cells wide, the text block takes the remaining cells

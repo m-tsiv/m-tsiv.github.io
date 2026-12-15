@@ -700,6 +700,13 @@ class Component extends DCLogic {
     return { cells: best.cells, fs: Math.max(10, Math.min(16, Math.floor(16 * s2 * 2) / 2)), px: 10 };
   }
 
+  // the switches' classes: at the top of the page their mode ('' both, 'is-lang' EN | DE only, 'is-off'); scrolled, is-off. EN | DE
+  // keeps is-lang while it dissolves, so the Motion switch does not appear next to it for the fade (phones: the row grew over the
+  // name and the blurred toggle showed as a dark smudge behind it)
+  ctlClass(mode, top) {
+    return top ? mode : mode === 'is-lang' ? 'is-lang is-off' : 'is-off';
+  }
+
   headerLayout(o) {
     const G = this.state.grid, top = !this.state.compact;
     const logoH = this.state.compact ? '40px' : (G ? ((G.cy || G.c) + 1).toFixed(2) + 'px' : '72px');   // hero: one grid row, edge to edge on the grid lines
@@ -728,7 +735,7 @@ class Component extends DCLogic {
       const both = window.innerWidth >= 760 && L - PAD - NAME * 30 >= needBoth;
       const fTop = Math.min(30, lang ? fLang : fit(L - 32));
       return { wrap: 'wrap', logo: px(n, 0), work: px(b[1] - b[0], 1), offer: px(b[2] - b[1], 1), contact: px(b[3] - b[2], -0.05), logoH,
-               logoFont: Math.min(full, fTop, fit(L - 32)) + 'px', ctl: !top ? 'is-off' : both ? '' : lang ? 'is-lang' : 'is-off', ...nav };
+               logoFont: Math.min(full, fTop, fit(L - 32)) + 'px', ctl: this.ctlClass(both ? '' : lang ? 'is-lang' : 'is-off', top), ...nav };
     }
     // which switches fit next to the name in the closed name cell
     const L0 = closedLogo * c;
@@ -747,7 +754,7 @@ class Component extends DCLogic {
     const cols = {}; NAV.forEach((key, i) => { cols[key] = fitCols[i] + (o === key ? e : 0); });
     const logo = Math.max(1, n - NAV.reduce((a, key) => a + cols[key], 0));
     return { wrap: 'nowrap', logo: px(logo, 1), work: px(cols.work, 1), offer: px(cols.offer, 1), contact: px(cols.contact, 0), logoH,
-             logoFont: Math.min(full, fTop) + 'px', ctl: top ? mode : 'is-off', ...navType };
+             logoFont: Math.min(full, fTop) + 'px', ctl: this.ctlClass(mode, top), ...navType };
   }
 
   // Selected Work and What I offer: every preview is exactly 14 hero-grid cells wide, the text block takes the remaining cells

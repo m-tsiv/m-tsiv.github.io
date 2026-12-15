@@ -146,9 +146,9 @@
     const P = headerPlan(nav, G), { k, closedLogo, oneRow, mode, font } = P;
     name.style.fontSize = font < FULL ? font + 'px' : '';
     if (ctl) {
-      const m = atTop() ? mode : 'is-off';
-      ctl.classList.toggle('is-off', m === 'is-off');
-      ctl.classList.toggle('is-lang', m === 'is-lang');
+      // scrolled: is-off; EN | DE keeps is-lang while it dissolves, so the Motion switch does not appear for the fade (script.js, ctlClass)
+      ctl.classList.toggle('is-off', !atTop() || mode === 'is-off');
+      ctl.classList.toggle('is-lang', mode === 'is-lang');
     }
     if (!oneRow) {
       const sp = N === 3 ? navSplit(nav, G.n, G.c) : null;

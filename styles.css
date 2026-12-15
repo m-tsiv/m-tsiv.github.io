@@ -348,7 +348,14 @@ header nav > div { min-width: 0; }
 /* What I offer: an accordion. The chosen discipline opens (its height grows, grid row 0fr → 1fr) while the previous one closes,
    both in one motion; the text fades in a little after the panel starts to open, and the open title grows slightly.
    Closed panels are hidden from keyboard and screen readers once they have closed (visibility) */
-.acc-title { font-size: 18px; transition: font-size 0.55s cubic-bezier(0.4, 0, 0.2, 1); }
+.acc-title { font-size: 18px; transition: font-size 0.55s cubic-bezier(0.4, 0, 0.2, 1), translate 0.3s ease; }
+/* hover, as on the case page's user flow layers (case.css, .cs-flow-btn): the discipline's cell lights up a little and its title
+   steps to the right, so the rows read as clickable */
+.cell:has(> .acc-btn) { transition: background-color 0.3s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .cell:has(> .acc-btn:hover) { background-color: rgba(242, 240, 239, 0.12); }
+  .acc-btn:hover .acc-title { translate: 4px 0; }
+}
 .acc-btn.is-open .acc-title { font-size: 22px; }
 .acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s cubic-bezier(0.4, 0, 0.2, 1); }
 .acc-body.is-open { grid-template-rows: 1fr; }
@@ -360,7 +367,7 @@ header nav > div { min-width: 0; }
 .offer-img { position: absolute; left: 0; top: 50%; width: 100%; height: auto; margin-top: -37.33%; display: block; scale: 1.13;
   --px-from: -5.5%; --px-to: 5.5%; opacity: 0; transition: opacity 0.6s ease; }
 .offer-img.is-open { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { html:not(.motion-on) .acc-title, html:not(.motion-on) .acc-body, html:not(.motion-on) .acc-in, html:not(.motion-on) .offer-img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-on) .cell:has(> .acc-btn), html:not(.motion-on) .acc-title, html:not(.motion-on) .acc-body, html:not(.motion-on) .acc-in, html:not(.motion-on) .offer-img { transition: none; } }
 
 /* card images (all 2000 × 1650): full frame width and centred vertically in the markup (top: 50 %; margin-top: −41.25 %, half the
    image's height as a share of the frame's width), so they sit right even where the parallax does not run; zoomed 13 %.

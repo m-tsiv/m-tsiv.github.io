@@ -67,6 +67,9 @@
     if (x < 0 || y < 0 || x >= window.innerWidth || y >= window.innerHeight) return 1;
     for (const el of document.elementsFromPoint(x, y)) {
       if ((header && header.contains(el)) || el.closest('.tone')) continue;
+      // the loading screen (loader.js) covers the page only for the first seconds: the lines follow the page under it, so they
+      // are already right when it fades out (sampled under the dark loader, the hero header started with light lines in Chrome)
+      if (el.closest('.loader')) continue;
       const forced = el.closest('[data-tone]');
       if (forced) return forced.getAttribute('data-tone') === 'dark' ? 0 : 1;
       if (el.tagName === 'IMG') { const c = imageAt(el, x, y); if (c) return luminance(c); continue; }
@@ -180,5 +183,8 @@
     document.addEventListener(ev, (e) => { if (e.target.closest && e.target.closest('header, .tone')) kick(750); }, true));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => kick(400));
   window.addEventListener('load', () => kick(400));
+  // once the loading screen is gone (loader.js removes html.is-loading), sample again
+  new MutationObserver(() => { if (!document.documentElement.classList.contains('is-loading')) kick(400); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   kick(400);
 })();

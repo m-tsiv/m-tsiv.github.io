@@ -1,82 +1,82 @@
 # Mykyta Tsivkunov — Portfolio
 
-Сайт-портфолио UX/UI дизайнера. Обычный статический сайт: HTML, CSS и JavaScript без сборки и зависимостей.
+Portfolio website of a UX/UI designer. A plain static site: HTML, CSS and JavaScript, with no build step and no dependencies.
 
-## Структура
+## Structure
 
 ```
-index.html            разметка всех секций: шапка, главный экран, Selected Works, What I offer, Contact, подвал
-styles.css            все стили (стекло, анимации); в начале шрифты с самого сайта (assets/fonts: Space Grotesk, Inter Tight, Sofia Sans, Source Serif 4, без запросов к Google), в конце экран загрузки
-script.js             1. SETTINGS — настройки (стекло, заголовок с частицами)
-                      2. маленький рантайм, который связывает разметку и логику
-                      3. логика страницы: шапка, magnet grid, частицы, цвет линий, раскладка по сетке
-raumfinder-desk.html  страница кейса Raumfinder Desk (case.css, case.js — раскладка по сетке)
-lightbox.js           лайтбокс для картинок кейса
-parallax.js           параллакс картинок для браузеров без scroll-driven анимаций
-focus.js              цвет фокус-рамки по правилу accessibility-focus-color (подключается на каждой странице)
-hlines.js             продление горизонтальных линий сетки до краёв экрана
-tone.js               цвет линий плавающих стеклянных ячеек (шапка, Download CV)
-cursor.js             курсор как на hero (квадрат + ромб) на всех страницах, только десктоп; цвет под фон (после tone.js); виден и в лайтбоксе, и в любом модальном окне
-prefs.js              язык EN | DE и Motion на всех страницах; в шапке кейсов, Impressum, Datenschutz и 404 переключатели добавляет сам (раскладка — case.js)
-assets/img/           превью проектов Raumfinder и картинки кейсов
+index.html            markup of all sections: header, hero, Selected Works, What I offer, Contact, footer
+styles.css            all styles (glass, animations); at the top the self-hosted fonts (assets/fonts: Space Grotesk, Inter Tight, Sofia Sans, Source Serif 4, no requests to Google), at the end the loading screen
+script.js             1. SETTINGS — settings (glass, the particle headline)
+                      2. a small runtime that connects the markup and the logic
+                      3. page logic: header, magnet grid, particles, line colour, grid layout
+raumfinder-desk.html  the Raumfinder Desk case study page (case.css, case.js — grid layout)
+lightbox.js           lightbox for the case study images
+parallax.js           image parallax for browsers without scroll-driven animations
+focus.js              focus ring colour following the accessibility-focus-color rule (loaded on every page)
+hlines.js             extends the horizontal grid lines to the edges of the screen
+tone.js               line colour of the floating glass cells (header, Download CV)
+cursor.js             the hero cursor (square + diamond) on every page, desktop only; its colour follows the background (after tone.js); also shown in the lightbox and in any modal
+prefs.js              EN | DE language and Motion on every page; adds the switches itself to the header of the case studies, Impressum, Datenschutz and 404 (layout: case.js)
+assets/img/           Raumfinder project previews and case study images
 ```
 
-## Как посмотреть
+## How to view it
 
-Самый точный вариант — через локальный сервер (так работает всё, включая автоматический цвет линий шапки над картинками):
+The most accurate way is a local server (everything works this way, including the automatic header line colour over images):
 
 ```
 python3 -m http.server 8000
 ```
 
-и открыть http://localhost:8000. Можно и просто открыть `index.html` двойным щелчком: сайт заработает, но над картинками проектов линии шапки могут определяться менее точно.
+then open http://localhost:8000. You can also simply double-click `index.html`: the site works, but the header lines over the project images may be detected less accurately.
 
-Шрифты Space Grotesk, Inter Tight, Source Serif 4 и Sofia Sans (заголовок hero) лежат в `assets/fonts/` и подключаются в начале `styles.css`, так что сайт работает и без интернета.
+The fonts Space Grotesk, Inter Tight, Source Serif 4 and Sofia Sans (hero headline) live in `assets/fonts/` and are loaded at the top of `styles.css`, so the site also works offline.
 
-## Где что менять
+## Where to change what
 
-- **Тексты, ссылки, контакты** — прямо в `index.html`.
-- **Стекло, текст и параметры заголовка с частицами** — объект `SETTINGS` в начале `script.js`.
-- **Цвета, отступы, шрифты** — `styles.css` и инлайн-стили в `index.html`.
-- **Ширины колонок по сетке** — в `script.js`: `headerLayout`, `workLayout`, `contactLayout`, `footerLayout`. Превью проектов занимают 14 клеток сетки главного экрана.
+- **Texts, links, contacts** — directly in `index.html`.
+- **Glass, text and settings of the particle headline** — the `SETTINGS` object at the top of `script.js`.
+- **Colours, spacing, fonts** — `styles.css` and the inline styles in `index.html`.
+- **Column widths on the grid** — in `script.js`: `headerLayout`, `workLayout`, `contactLayout`, `footerLayout`. Project previews take 14 cells of the hero grid.
 
-- **Картинки кейса** — блок `figure.cs-hero` в `raumfinder-desk.html`: картинка 2000 × 1400 в рамке 2:1 с параллаксом. Чтобы картинка открывалась в лайтбоксе, она обёрнута в `a.cs-zoom[data-lightbox]`: `href` — полноразмерный файл, `data-w` / `data-h` — его размер в пикселях.
+- **Case study images** — the `figure.cs-hero` block in `raumfinder-desk.html`: a 2000 × 1400 image in a 2:1 frame with parallax. To open in the lightbox, the image is wrapped in `a.cs-zoom[data-lightbox]`: `href` is the full-size file, `data-w` / `data-h` its size in pixels.
 
-## Привязки в разметке
+## Markup bindings
 
-Вместо фреймворка в `index.html` используются атрибуты, которые заполняет `script.js`:
+Instead of a framework, `index.html` uses attributes that `script.js` fills in:
 
-- `data-text="путь"` — текст из `renderVals()`;
-- `data-tpl-атрибут="… {{ путь }} …"` — значение атрибута (например, `data-tpl-style`, `data-tpl-class`);
-- `data-if="путь"` — элемент виден, только пока значение истинно;
-- `data-on-событие="путь"` — обработчик события;
-- `data-ref="путь"` — функция, которая получает элемент один раз при загрузке.
+- `data-text="path"` — text from `renderVals()`;
+- `data-tpl-attribute="… {{ path }} …"` — an attribute value (for example `data-tpl-style`, `data-tpl-class`);
+- `data-if="path"` — the element is shown only while the value is true;
+- `data-on-event="path"` — an event handler;
+- `data-ref="path"` — a function that receives the element once on load.
 
-## Дизайн-система: правила
+## Design system: rules
 
-Правила действуют на всех текущих и будущих страницах портфолио. Новая страница подключает `styles.css` и общие скрипты (`focus.js`, `hlines.js`, `tone.js`, `cursor.js`) — тогда правила работают на ней сами.
+The rules apply to all current and future pages of the portfolio. A new page loads `styles.css` and the shared scripts (`focus.js`, `hlines.js`, `tone.js`, `cursor.js`), and the rules then work on it by themselves.
 
 ### accessibility-focus-color
 
-Всё, до чего можно дойти с клавиатуры (Tab), показывает фокус-рамку: 2 px, на 3 px от элемента (`:focus-visible` в `styles.css`).
+Everything that can be reached with the keyboard (Tab) shows a focus ring: 2 px, 3 px away from the element (`:focus-visible` in `styles.css`).
 
-Цвет рамки берётся от фона, на котором стоит элемент, в системе HSL: тот же оттенок (H) и насыщенность (S), а светлота (L) **на 30 больше**. Если L + 30 выходит за 100 %, рамка, наоборот, **на 30 темнее** фона.
+The ring colour is taken from the background the element sits on, in HSL: the same hue (H) and saturation (S), with lightness (L) **30 higher**. If L + 30 goes above 100 %, the ring is **30 darker** than the background instead.
 
-| Фон | HSL фона | Рамка |
+| Background | Background HSL | Ring |
 |---|---|---|
-| страница кейса Raumfinder Desk, `#0F5A70` | 194 76 25 | 194 76 55 |
-| Selected Works и What I offer, `#2C423F` | 172 20 22 | 172 20 52 |
-| Contact и подвал главной, `#DCE5DF` | 140 15 88 | 140 15 58 (88 + 30 > 100, поэтому − 30) |
+| Raumfinder Desk case study page, `#0F5A70` | 194 76 25 | 194 76 55 |
+| Selected Works and What I offer, `#2C423F` | 172 20 22 | 172 20 52 |
+| Contact and the main page footer, `#DCE5DF` | 140 15 88 | 140 15 58 (88 + 30 > 100, so − 30) |
 
-- Цвет не задаётся руками: `focus.js` в момент фокуса измеряет, что реально нарисовано вокруг элемента (полупрозрачное стекло шапки, подложка лайтбокса и т. п. складываются, картинки пропускаются до поверхности под ними), и пишет результат в `--focus`. Поэтому правило работает и на новых страницах, и в новых секциях с любым фоном.
-- Ни одна страница и ни один компонент не задаёт свой цвет фокуса. Менять можно только отступ: например, у картинок-ссылок (`.cs-zoom`) рамка стоит на 6 px внутри края картинки.
-- `outline: none` без замены запрещён: если элемент сам рисует фокус иначе, рамка того же цвета (`var(--focus)`) должна остаться.
+- The colour is never set by hand: at the moment of focus, `focus.js` measures what is actually painted around the element (the semi-transparent header glass, the lightbox backdrop and so on are blended, images are skipped down to the surface beneath them) and writes the result to `--focus`. So the rule also works on new pages and in new sections with any background.
+- No page or component sets its own focus colour. Only the offset may change: for example, on image links (`.cs-zoom`) the ring sits 6 px inside the image edge.
+- `outline: none` without a replacement is not allowed: if an element draws its focus differently, a ring of the same colour (`var(--focus)`) must remain.
 
-### Горизонтальные линии сетки
+### Horizontal grid lines
 
-Линия, которая проходит через всю ширину рамки сетки (от левой до правой направляющей), продолжается до краёв экрана (`hlines.js`). Линии, которые обрываются внутри рамки, остаются как есть.
+A line that runs across the full width of the grid frame (from the left to the right guide) continues to the edges of the screen (`hlines.js`). Lines that end inside the frame stay as they are.
 
-## Публикация
+## Publishing
 
-Сайт живёт на GitHub Pages: всё, что попадает в ветку `main` на GitHub, через минуту-две появляется на сайте. Сборки нет,
-GitHub отдаёт файлы как есть (`.nojekyll` выключает обработку Jekyll).
+The site runs on GitHub Pages: everything pushed to the `main` branch on GitHub appears on the site within a minute or two. There is no build step;
+GitHub serves the files as they are (`.nojekyll` turns off Jekyll processing).

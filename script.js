@@ -65,6 +65,8 @@ const DC = (() => {
   return {
     schedule() { if (!queued && comp) { queued = true; requestAnimationFrame(render); } },
     start(Component, props) {
+      const root = document.documentElement;
+      root.classList.add('lay-still');   // styles.css: no header transitions until the first layout is on screen
       comp = new Component(props);
       document.querySelectorAll('*').forEach((el) => {
         for (const a of Array.from(el.attributes)) {
@@ -80,7 +82,11 @@ const DC = (() => {
       if (comp.componentDidMount) comp.componentDidMount();
       // the page is shown once its layout is in place (inline script in <head>, styles.css): this frame runs after the render that
       // componentDidMount scheduled, before the next paint
-      requestAnimationFrame(() => document.documentElement.classList.remove('lay-wait'));
+      // (two frames later the header's transitions come back, once its first widths have been drawn)
+      requestAnimationFrame(() => {
+        root.classList.remove('lay-wait');
+        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('lay-still')));
+      });
     }
   };
 })();
@@ -145,6 +151,7 @@ class Component extends DCLogic {
     // the switches in the name cell (index.html, .hd-ctl): headerLayout measures them to see what fits next to the name
     this.langEl = document.querySelector('.hd-lang');
     this.motionEl = document.querySelector('.hd-motion');
+    this.navLabelEls = document.querySelectorAll('header nav a[aria-haspopup] > span');   // Work, What I offer, Contact (navSplit)
     // Motion switched off (prefs.js): the hero stops at once, dots and headline back in place; switched on: the scroll effect resumes
     this.onMotion = () => {
       this.reduced = noMotion();
@@ -645,32 +652,73 @@ class Component extends DCLogic {
   // On the hero (not compact) the name cell also holds the switches at its right end (index.html, .hd-ctl): both when they fit
   // next to the name, otherwise only EN | DE, for which the name may shrink (down to 18px); on phones (name on its own row, under
   // 760px) only EN | DE. Once the page scrolls they dissolve (is-off). The name never grows on the way down: compact it keeps the smaller size.
+  // Phones (the name on its own row): the three nav cells share the row below in whole grid cells, split by the length of
+  // their labels: of all splits, the one where the most cramped label has the most room (ties: the most even). Where even that
+  // is too narrow at 16px (narrow phones, long German labels), all three labels shrink alike just enough to fit, down to 11px,
+  // with 10px instead of 12px at the sides. texts: the labels' widths at 16px. Same rule in case.js / script.js (navSplit).
+  // one row (wider screens): the cells are equal, so the labels only shrink, all alike, when the longest one does not fit
+  navFit(k, c) {
+    const s = Math.min.apply(null, this.navTexts().map((t) => (k * c - 26) / t));
+    if (s >= 1) return { navFs: '16px', navPx: '12px', navPt: '11.25px' };
+    const s2 = Math.min.apply(null, this.navTexts().map((t) => (k * c - 22) / t));
+    const fs = Math.max(11, Math.min(16, Math.floor(16 * s2 * 2) / 2));
+    return { navFs: fs + 'px', navPx: '10px', navPt: ((40 - fs) / 2 - 0.75).toFixed(2) + 'px' };
+  }
+
+  navTexts() {
+    const texts = Array.from(this.navLabelEls || []).map((el) => {
+      const r = document.createRange(); r.selectNodeContents(el);
+      return r.getBoundingClientRect().width * 16 / (parseFloat(getComputedStyle(el).fontSize) || 16);
+    });
+    return texts.length === 3 && texts.every((t) => t) ? texts : [50, 110, 80];
+  }
+
+  navSplit(n, c) {
+    const texts = this.navTexts();
+    let best = null;
+    for (let a = 1; a <= n - 2; a += 1) {
+      for (let b = 1; a + b <= n - 1; b += 1) {
+        const cells = [a, b, n - a - b];
+        const s = Math.min.apply(null, cells.map((k, i) => (k * c - 26) / texts[i]));
+        const spread = Math.max.apply(null, cells) - Math.min.apply(null, cells);
+        if (!best || s > best.s + 1e-6 || (Math.abs(s - best.s) <= 1e-6 && spread < best.spread)) best = { cells, s, spread };
+      }
+    }
+    if (!best) return { cells: [1, 1, Math.max(1, n - 2)], fs: 16, px: 12 };
+    if (best.s >= 1) return { cells: best.cells, fs: 16, px: 12 };
+    const s2 = Math.min.apply(null, best.cells.map((k, i) => (k * c - 22) / texts[i]));
+    return { cells: best.cells, fs: Math.max(11, Math.min(16, Math.floor(16 * s2 * 2) / 2)), px: 10 };
+  }
+
   headerLayout(o) {
     const G = this.state.grid, top = !this.state.compact;
     const logoH = this.state.compact ? '40px' : (G ? ((G.cy || G.c) + 1).toFixed(2) + 'px' : '72px');   // hero: one grid row, edge to edge on the grid lines
     const full = top ? 30 : 28;   // the name: full size on the hero, shrinks with the cell
     const NAV = ['work', 'offer', 'contact'];
-    if (!G) return { wrap: 'wrap', logo: '50%', work: 'calc(50% / 3)', offer: 'calc(50% / 3)', contact: 'calc(50% / 3)', logoH, logoFont: full + 'px', ctl: 'is-off' };
+    if (!G) return { wrap: 'wrap', logo: '50%', work: 'calc(50% / 3)', offer: 'calc(50% / 3)', contact: 'calc(50% / 3)', logoH, logoFont: full + 'px', ctl: 'is-off', navFs: '16px', navPx: '12px', navPt: '11.25px' };
     // "MYKYTA TSIVKUNOV" in Inter Tight Bold, letter-spacing -0.038em, is about 9.5 × the font size wide
     const NAME = 9.5, PAD = 28, GAP = 24, MIN_FONT = 18;
     const w = this.ctlWidths(), needLang = w.lang + GAP, needBoth = needLang + w.motion + GAP;
     const fit = (room) => Math.floor(room / NAME * 10) / 10;   // the largest name font for this much room
-    const c = G.c, n = G.n, px = (k, extra) => (k * c + extra).toFixed(2) + 'px';
+    // widths rounded down to 0.01px: rounded to nearest, three cells could add up to a hair more than the row (372.01 of 372px on a
+    // 412px phone) and the last one wrapped onto a row of its own
+    const c = G.c, n = G.n, px = (k, extra) => (Math.floor((k * c + extra) * 100) / 100).toFixed(2) + 'px';
     const MIN_LOGO = 320;   // the name in Inter Tight Bold 30px + padding
     const free = n * c - 260 - 96 * NAV.length, share = free / (NAV.length + 3);
     const k = Math.max(1, Math.round((96 + share) / c));
     const closedLogo = n - NAV.length * k;
     if (G.wrap || closedLogo * c < MIN_LOGO) {
       // name on its own row, the nav cells share the row below, still on grid lines
-      const b = [0, 1, 2, 3].map((i) => Math.round(n * i / 3));
+      const sp = this.navSplit(n, c), b = [0, sp.cells[0], sp.cells[0] + sp.cells[1], n];
+      const nav = { navFs: sp.fs + 'px', navPx: sp.px + 'px', navPt: ((40 - sp.fs) / 2 - 0.75).toFixed(2) + 'px' };
       // very narrow phones (under ~355px): the name would be wider than the row and push the page sideways, so it shrinks to fit
       // (32px = padding, borders and a little air); on the hero it also leaves room for EN | DE
       // (tablets in portrait, where the row is wide enough, show both switches; phones only EN | DE)
       const L = n * c, fLang = fit(L - 32 - needLang), lang = fLang >= MIN_FONT;
       const both = window.innerWidth >= 760 && L - PAD - NAME * 30 >= needBoth;
       const fTop = Math.min(30, lang ? fLang : fit(L - 32));
-      return { wrap: 'wrap', logo: px(n, 0), work: px(b[1] - b[0], 1), offer: px(b[2] - b[1], 1), contact: px(b[3] - b[2], 0), logoH,
-               logoFont: Math.min(full, fTop, fit(L - 32)) + 'px', ctl: !top ? 'is-off' : both ? '' : lang ? 'is-lang' : 'is-off' };
+      return { wrap: 'wrap', logo: px(n, 0), work: px(b[1] - b[0], 1), offer: px(b[2] - b[1], 1), contact: px(b[3] - b[2], -0.05), logoH,
+               logoFont: Math.min(full, fTop, fit(L - 32)) + 'px', ctl: !top ? 'is-off' : both ? '' : lang ? 'is-lang' : 'is-off', ...nav };
     }
     // which switches fit next to the name in the closed name cell
     const L0 = closedLogo * c;
@@ -686,7 +734,7 @@ class Component extends DCLogic {
     const cols = {}; NAV.forEach((key) => { cols[key] = k + (o === key ? e : 0); });
     const logo = Math.max(1, n - NAV.reduce((a, key) => a + cols[key], 0));
     return { wrap: 'nowrap', logo: px(logo, 1), work: px(cols.work, 1), offer: px(cols.offer, 1), contact: px(cols.contact, 0), logoH,
-             logoFont: Math.min(full, fTop) + 'px', ctl: top ? mode : 'is-off' };
+             logoFont: Math.min(full, fTop) + 'px', ctl: top ? mode : 'is-off', ...this.navFit(k, c) };
   }
 
   // Selected Work and What I offer: every preview is exactly 14 hero-grid cells wide, the text block takes the remaining cells

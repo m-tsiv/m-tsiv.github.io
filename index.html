@@ -40,7 +40,7 @@
   // into place on a first visit (styles.css, html.lay-wait). Fallback: shown after 2.5 s whatever happens
   d.classList.add('lay-wait'); setTimeout(function () { d.classList.remove('lay-wait'); }, 2500);
 })();</script>
-<link rel="stylesheet" href="styles.css?v=20261214w">
+<link rel="stylesheet" href="styles.css?v=20261215c">
 <script src="loader.js?v=20261214c" defer></script>
 </head>
 <body>
@@ -56,7 +56,7 @@
 
 <div class="top-blur" aria-hidden="true"><i></i><i></i><i></i></div>
 <header style="position: sticky; top: 0; z-index: 50; height: 0">
-<nav aria-label="Main" data-tpl-style="display: flex; flex-wrap: {{ hdr.wrap }}; align-items: flex-start; padding: 20px var(--gutter) 0; max-width: 1800px; margin: 0 auto">
+<nav aria-label="Main" data-tpl-style="--nav-fs: {{ hdr.navFs }}; --nav-px: {{ hdr.navPx }}; --nav-pt: {{ hdr.navPt }}; display: flex; flex-wrap: {{ hdr.wrap }}; align-items: flex-start; padding: 20px var(--gutter) 0; max-width: 1800px; margin: 0 auto">
 <!-- the name cell; on the hero its right end holds the language and motion switches (prefs.js), which dissolve into a blur once
      the page scrolls (script.js, headerLayout: on narrower screens only EN | DE, on phones the name shrinks to make room) -->
 <div data-tpl-style="position: relative; flex: 0 0 {{ hdr.logo }}; margin: 0 -1px -1px 0; transition: flex-basis 0.6s cubic-bezier(0.19, 1, 0.22, 1)">
@@ -68,7 +68,7 @@
 </div>
 
 <div data-tpl-style="position: relative; flex: 0 0 {{ hdr.work }}; margin: 0 -1px -1px 0; transition: flex-basis 0.6s cubic-bezier(0.19, 1, 0.22, 1), --line 0.45s ease">
-<a href="#work" data-tpl-class="cell glass tone {{ gc }} {{ cls.work }} rise" data-tpl-aria-expanded="{{ o.work }}" data-on-click="toggleWork" aria-haspopup="true" style="display: block; height: 40px; padding: 11.25px 12px 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: 16px; font-weight: 700; line-height: 1; text-transform: uppercase; --d: 180ms"><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Work</span></a>
+<a href="#work" data-tpl-class="cell glass tone {{ gc }} {{ cls.work }} rise" data-tpl-aria-expanded="{{ o.work }}" data-on-click="toggleWork" aria-haspopup="true" style="display: block; height: 40px; padding: var(--nav-pt, 11.25px) var(--nav-px, 12px) 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: var(--nav-fs, 16px); font-weight: 700; line-height: 1; text-transform: uppercase; --d: 180ms"><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Work</span></a>
 <div data-if="o.work" style="display: contents">
 <div class="drop" style="position: absolute; top: 39px; left: 0; width: 100%; min-width: 240px"><div class="drop-in">
 <a href="raumfinder-desk.html" data-tpl-class="cell glass tone {{ gc }}" data-on-click="close" style="display: block; min-height: 68px; padding: 10px 12px; margin-bottom: -1px"><span style="display: block; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: 15px; font-weight: 700; text-transform: uppercase">Raumfinder Desk</span><span style="display: block; margin-top: 3px; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #31403D; overflow-wrap: anywhere">Web platform, PropTech</span></a>
@@ -79,7 +79,7 @@
 </div>
 
 <div data-tpl-style="position: relative; flex: 0 0 {{ hdr.offer }}; margin: 0 -1px -1px 0; transition: flex-basis 0.6s cubic-bezier(0.19, 1, 0.22, 1), --line 0.45s ease">
-<a href="#offer" data-tpl-class="cell glass tone {{ gc }} {{ cls.offer }} rise" data-tpl-aria-expanded="{{ o.offer }}" data-on-click="toggleOffer" aria-haspopup="true" style="display: block; height: 40px; padding: 11.25px 12px 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: 16px; font-weight: 700; line-height: 1; text-transform: uppercase; --d: 240ms"><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">What I offer</span></a>
+<a href="#offer" data-tpl-class="cell glass tone {{ gc }} {{ cls.offer }} rise" data-tpl-aria-expanded="{{ o.offer }}" data-on-click="toggleOffer" aria-haspopup="true" style="display: block; height: 40px; padding: var(--nav-pt, 11.25px) var(--nav-px, 12px) 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: var(--nav-fs, 16px); font-weight: 700; line-height: 1; text-transform: uppercase; --d: 240ms"><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">What I offer</span></a>
 <div data-if="o.offer" style="display: contents">
 <div class="drop" style="position: absolute; top: 39px; left: 0; width: 100%; min-width: 240px"><div class="drop-in">
 <a href="#offer" data-tpl-class="cell glass tone {{ gc }}" data-on-click="pickUxClose" style="display: block; min-height: 68px; padding: 10px 12px; margin-bottom: -1px"><span style="display: block; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: 15px; font-weight: 700; text-transform: uppercase">UX/UI Design</span><span style="display: block; margin-top: 3px; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #31403D; overflow-wrap: anywhere">Websites, apps and product interfaces</span></a>
@@ -90,7 +90,7 @@
 </div>
 
 <div data-tpl-style="position: relative; flex: 0 0 {{ hdr.contact }}; margin: 0 0 -1px 0; transition: flex-basis 0.6s cubic-bezier(0.19, 1, 0.22, 1), --line 0.45s ease">
-<a href="#contact" data-tpl-class="cell glass tone {{ gc }} {{ cls.contact }} rise" data-tpl-aria-expanded="{{ o.contact }}" data-on-click="toggleContact" aria-haspopup="true" style="display: block; height: 40px; padding: 11.25px 12px 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: 16px; font-weight: 700; line-height: 1; text-transform: uppercase; --d: 300ms"><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Contact</span></a>
+<a href="#contact" data-tpl-class="cell glass tone {{ gc }} {{ cls.contact }} rise" data-tpl-aria-expanded="{{ o.contact }}" data-on-click="toggleContact" aria-haspopup="true" style="display: block; height: 40px; padding: var(--nav-pt, 11.25px) var(--nav-px, 12px) 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: var(--nav-fs, 16px); font-weight: 700; line-height: 1; text-transform: uppercase; --d: 300ms"><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Contact</span></a>
 <div data-if="o.contact" style="display: contents">
 <div class="drop" style="position: absolute; top: 39px; right: 0; width: 100%; min-width: 240px"><div class="drop-in">
 <a data-tpl-href="{{ cv.href }}" download data-tpl-class="cell glass tone {{ gc }}" data-on-click="close" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; padding: 12px; margin-bottom: -1px; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: 15px; font-weight: 700; text-transform: uppercase">Download CV (PDF)<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 2v7.5M3.8 6.5 7 9.7l3.2-3.2M2.5 12h9"></path></svg></a>
@@ -136,7 +136,7 @@
 <div style="max-width: 1800px; margin: 0 auto; padding: 0 var(--gutter)">
 <div class="cell cell-light no-top seam" style="margin: 0 0 -1px 0; padding: 112px 20px 40px">
 <div class="seam-top" aria-hidden="true"></div>
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(48px, 6.5vw, 104px); font-weight: 700; line-height: 0.95; letter-spacing: -0.01em; text-transform: uppercase; color: #F2F0EF">Case Studies</h2>
+<h2 class="h-sec" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(48px, 6.5vw, 104px); font-weight: 700; line-height: 0.95; letter-spacing: -0.01em; text-transform: uppercase; color: #F2F0EF">Case Studies</h2>
 <p style="margin: 20px 0 0; max-width: 30em; font-family: 'Sofia Sans', sans-serif; font-size: clamp(22px, 2.1vw, 30px); font-weight: 500; line-height: 1.15; letter-spacing: -0.005em; color: #F2F0EF">A selection of recent projects in UX/UI under one ecosystem "Raumfinder" - Desk, App and Landing Page.</p>
 </div>
 <div class="card" data-tpl-style="display: flex; flex-wrap: {{ wk.wrap }}; color: #F2F0EF">
@@ -161,7 +161,7 @@
 <section id="offer" style="background-color: #2c423f; color: #F2F0EF">
 <div style="max-width: 1800px; margin: 0 auto; padding: 0 var(--gutter)">
 <div class="cell cell-light no-top" style="margin: 0 0 -1px 0; padding: 56px 20px 40px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(48px, 6.5vw, 104px); font-weight: 700; line-height: 0.95; letter-spacing: -0.01em; text-transform: uppercase; color: #F2F0EF">What I offer</h2>
+<h2 class="h-sec" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(48px, 6.5vw, 104px); font-weight: 700; line-height: 0.95; letter-spacing: -0.01em; text-transform: uppercase; color: #F2F0EF">What I offer</h2>
 <p style="margin: 20px 0 0; max-width: 30em; font-family: 'Sofia Sans', sans-serif; font-size: clamp(22px, 2.1vw, 30px); font-weight: 500; line-height: 1.15; letter-spacing: -0.015em; color: #F2F0EF">Three disciplines with one way of working: understand the problem, build a system, then refine every detail.</p>
 </div>
 <div data-tpl-style="display: flex; flex-wrap: {{ wk.wrap }}">
@@ -228,7 +228,7 @@
      on tall screens the extra height is split evenly between the space above the title and the gap before the footer (both grow from 2 grid cells) -->
 <div style="max-width: 1800px; margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-direction: column; min-height: calc(100vh - var(--ft-h, 0px) + 1px)">
 <div class="cell" style="flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-end; margin: 0 0 -1px 0; padding: calc(var(--grid-c, 67px) * 2) 20px 40px">
-<h2 style="margin: 0; font-size: clamp(56px, 10vw, 126px); font-weight: 600; line-height: 0.78; letter-spacing: -0.04em; text-align: left; font-family: Space Grotesk, sans-serif">LET´S WORK TOGETHER</h2>
+<h2 class="h-together" style="margin: 0; font-size: clamp(56px, 10vw, 126px); font-weight: 600; line-height: 0.78; letter-spacing: -0.04em; text-align: left; font-family: Space Grotesk, sans-serif">LET´S WORK TOGETHER</h2>
 </div>
 <div style="display: flex; flex-wrap: wrap">
 <div class="cell px-frame" data-tpl-style="flex: 0 0 {{ ct.photo }}; margin: {{ ct.mPhoto }}; aspect-ratio: {{ ct.photoAR }}; min-height: 240px; position: relative; overflow: hidden"><!-- portrait (1864 × 2000), cover-cropped so the face stays in frame (object-position). Parallax as the other pictures (styles.css, .px):
@@ -239,7 +239,7 @@
 <h2 style="margin: 0; font-family: 'Sofia Sans', sans-serif; font-size: 28px; font-weight: 800; line-height: 0.986; letter-spacing: -0.24px">Hiring a UX/UI designer?</h2>
 <p style="margin: 0; max-width: 26em; font-size: 16px; font-weight: 500; line-height: 1.55; letter-spacing: 0.2px; color: #3A504C">I am looking for a full-time position in a product or design team in Germany. Download my CV, or contact me directly by email, on LinkedIn or by phone.</p>
 <a data-tpl-href="{{ cv.href }}" download style="display: inline-flex; align-self: flex-start; align-items: center; gap: 12px; min-height: 52px; padding: 14px 20px; background-color: #2C423F; color: #F2F0EF; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: 15px; font-weight: 700; padding-right: 26px; border-radius: 26px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="width: 24px; height: 24px"><path d="M7 2v7.5M3.8 6.5 7 9.7l3.2-3.2M2.5 12h9"></path></svg><span style="height: 18px">Download CV (PDF)</span></a>
-<dl style="margin: 0; font-size: 16px; line-height: 1.18; border-bottom: 1px solid rgba(44, 66, 63, 0.25)">
+<dl class="facts" style="margin: 0; font-size: 16px; line-height: 1.18; border-bottom: 1px solid rgba(44, 66, 63, 0.25)">
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid rgba(44, 66, 63, 0.25)"><dt style="font-weight: 500">Looking for</dt><dd style="margin: 0; text-align: right; font-weight: 700; color: #3A504C">Full-time UX/UI role (Vollzeit)</dd></div>
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid rgba(44, 66, 63, 0.25)"><dt style="font-weight: 500">Location</dt><dd style="margin: 0; text-align: right; font-weight: 700; color: #3A504C">Augsburg, Germany</dd></div>
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid rgba(44, 66, 63, 0.25)"><dt style="font-weight: 500">Available from</dt><dd style="margin: 0; text-align: right; font-weight: 700; color: #3A504C">January 2027</dd></div>
@@ -279,10 +279,10 @@
 <a data-tpl-href="{{ cv.href }}" download data-tpl-class="cell glass tone hero-cv {{ gc }}" data-tpl-aria-hidden="{{ cvb.ariaHidden }}" data-tpl-tabindex="{{ cvb.tab }}" data-tpl-style="position: fixed; left: {{ cvb.left }}; top: {{ cvb.top }}; width: {{ cvb.width }}; height: {{ cvb.height }}; z-index: 40; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 14px; font-size: 20px; font-weight: 700; opacity: {{ cvb.opacity }}; filter: {{ cvb.filter }}; pointer-events: {{ cvb.pe }}; transition: opacity 0.5s ease, filter 0.5s ease, --line 0.45s ease; font-family: &quot;Inter Tight&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; letter-spacing: 0.015em; border-style: solid; container-type: inline-size"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="width: 28px; height: 28px"><path d="M7 2 L7 9.5 M3.022 6.5 L7 9.7 L10.978 6.5 M2.5 12 L11.5 12" style="stroke-width: 1.8px"></path></svg><span style="position: relative; top: -0.1em; height: 27px; font-size: min(24px, calc((100cqi - 38px) / 6.5)); white-space: nowrap">Download CV</span></a>
 
 </div>
-<script src="prefs.js?v=20261214m"></script>
-<script src="script.js?v=20261214v"></script>
+<script src="prefs.js?v=20261215a"></script>
+<script src="script.js?v=20261215d"></script>
 <script src="tone.js?v=20261214r"></script>
-<script src="cursor.js?v=20261214b"></script>
+<script src="cursor.js?v=20261215a"></script>
 <script src="hlines.js?v=20261209"></script>
 <script src="parallax.js?v=20261214p"></script>
 <script src="focus.js?v=20261211a"></script>

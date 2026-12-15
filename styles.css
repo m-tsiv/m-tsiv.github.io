@@ -434,6 +434,18 @@ html.no-motion .rise, html.no-motion .drop { animation-duration: 0s !important; 
 html.i18n-wait body { visibility: hidden; }
 /* until the first grid layout (script.js, case.js): the page's contents are hidden, its background and the loading screen are not */
 html.lay-wait body > :not(.loader):not(.mt-cursor) > * { visibility: hidden; }
+/* the first header layout (script.js) is set without its width transition: the cells start at placeholder widths and would
+   otherwise glide to the grid widths after the page is shown, which counts as a layout shift */
+html.lay-still header nav, html.lay-still header nav * { transition: none !important; }
+/* German on narrow phones: "FALLSTUDIEN" (Selected Works) and "ARBEITEN WIR ZUSAMMEN" (Contact) are one word wider than the
+   screen at the headings' smallest size, so below 420px they shrink with the screen, just enough for the word to fit
+   (What I offer's heading has the same style, so it shrinks alike and the section headings stay one size) */
+@media (max-width: 420px) {
+  .h-sec:lang(de) { font-size: min(48px, calc(16.3vw - 14px)) !important; }
+  .h-together:lang(de) { font-size: min(56px, calc(19.2vw - 16px)) !important; }
+  /* Contact facts: "Arbeitserlaubnis in Deutschland | Uneingeschränkt" is wider than the row, so long words break with a hyphen */
+  .facts dt:lang(de), .facts dd:lang(de) { min-width: 0; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+}
 /* custom cursor (cursor.js, desktop only): a square on the pointer and a diamond outline gliding after it, as on the hero;
    colour and size set by the script. html.mt-cur hides the system cursor while it runs */
 .mt-cursor { position: fixed; left: 0; top: 0; z-index: 2147483600; pointer-events: none; opacity: 0; color: #EEF7F0; }

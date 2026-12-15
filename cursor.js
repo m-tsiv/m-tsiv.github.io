@@ -6,7 +6,11 @@
    helpers read the colour under the pointer, pictures included). The green hero keeps the light cursor; the glass cells
    (header, its menus, Download CV) are pale, so the cursor turns dark over them.
    Over links and buttons the diamond grows a little. Motion off (prefs.js): the diamond sits on the pointer, no easing.
-   Touch, pen and devices without hover keep the system cursor. Load after tone.js; a new page only needs the script tag. */
+   Touch, pen and devices without hover keep the system cursor. Load after tone.js; a new page only needs the script tag.
+
+   Modal dialogs (the case lightbox, lightbox.js, and any later one opened with showModal): a modal sits in the browser's top
+   layer, above every z-index, so while one is open the cursor moves inside it and comes back to <body> when it closes.
+   Over its dimmed backdrop the colour follows the backdrop, over the picture the picture. */
 (() => {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const root = document.documentElement;
@@ -38,10 +42,26 @@
     return v;
   };
 
+  // the open modal dialog, if any (the cursor lives in it meanwhile, see the top of this file)
+  const modalOf = () => { try { return document.querySelector('dialog:modal'); } catch (e) { return document.querySelector('dialog[open]'); } };
+  let modal = null;
+  function follow() {
+    const m = modalOf();
+    if (m === modal) return;
+    modal = m;
+    (m || document.body).appendChild(el);
+    lastSample = -1e9; wake();
+  }
+  new MutationObserver(follow).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
+
   // luminance of what is under the pointer
   function lumAt(x, y) {
     for (const n of document.elementsFromPoint(x, y)) {
       if (n === el || el.contains(n)) continue;
+      if (modal && n === modal) {                              // a modal's own empty area: its backdrop, not the page under it
+        const m = getComputedStyle(modal, '::backdrop').backgroundColor.match(/[\d.]+/g);
+        return m ? lum([+m[0], +m[1], +m[2]]) : 0;
+      }
       if (n.closest('.glass')) return 1;                       // pale glass cells: dark cursor
       const forced = n.closest('[data-tone]');
       if (forced) return forced.getAttribute('data-tone') === 'dark' ? 0 : 1;

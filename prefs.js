@@ -1,5 +1,6 @@
-/* Site preferences, on every page: language (EN | DE) and motion (on | off). The switches sit in the main page header
-   (index.html, .hd-ctl); the choice is kept in localStorage and applies on every page.
+/* Site preferences, on every page: language (EN | DE) and motion (on | off). The switches sit in the header of every page: in
+   index.html's markup (.hd-ctl), on the case page shell added by this script (see "switches" below); the choice is kept in
+   localStorage and applies on every page.
 
    Before the first paint the inline script in each page's <head> reads the choice: it sets html.no-motion (no animation at all:
    styles.css, html.no-motion; scripts ask window.mtNoMotion()), skips the loading screen without motion, and for German sets
@@ -333,7 +334,23 @@
     textOrig.clear(); attrOrig.clear();
   }
 
-  // ----- switches (main page header) -----
+  // ----- switches (main page header; on the case page shell, below) -----
+  // Case pages, Impressum, Datenschutz, 404 (case.css, .cs-nav): the same switches at the right end of the name cell, added
+  // here so every page built on that shell gets them from its header alone. Buttons cannot sit inside the name link, so the
+  // link is wrapped in a cell box (.cs-logo-cell) that holds both; case.js (layoutHeader) decides what fits, as script.js
+  // does on the main page, and dissolves them once the page scrolls.
+  const csLogo = document.querySelector('.cs-nav[data-hdr] > a.cs-logo');
+  if (csLogo) {
+    const cellBox = document.createElement('div');
+    cellBox.className = 'cs-logo-cell';
+    csLogo.replaceWith(cellBox);
+    cellBox.appendChild(csLogo);
+    cellBox.insertAdjacentHTML('beforeend', '<div class="hd-ctl rise" style="--d: 160ms"><div class="hd-ctl-in">' +
+      '<div class="hd-lang" role="group" aria-label="Language"><button type="button" class="hd-btn" data-set-lang="en" lang="en" aria-pressed="true">EN</button>' +
+      '<span class="hd-sep" aria-hidden="true">|</span><button type="button" class="hd-btn" data-set-lang="de" lang="de" aria-pressed="false">DE</button></div>' +
+      '<button type="button" class="hd-btn hd-motion" role="switch" aria-checked="true" data-motion><span>Motion</span><i class="hd-sw" aria-hidden="true"></i></button>' +
+      '</div></div>');
+  }
   const langBtns = Array.from(document.querySelectorAll('[data-set-lang]'));
   const motionBtn = document.querySelector('[data-motion]');
   function paint() {

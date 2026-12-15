@@ -8,7 +8,8 @@
      data-intro         on the intro: on desktop the metadata row sits beside the text, its three columns under the header's
                         Work / What I offer / Contact cells; on tablets and phones it spans the frame under the text
      data-hdr           on the header nav (logo + three items, sized like the compact main header); the item whose menu is open
-                        (nav.js, data-open on the nav) grows by whole grid cells taken from the logo
+                        (nav.js, data-open on the nav) grows by whole grid cells taken from the logo. prefs.js wraps the logo in a
+                        cell box with the language and motion switches; this file decides which fit (layoutHeader)
      data-flow          on the user flow block: on desktop the picture takes about two thirds of the frame in whole grid cells and
                         the layers the rest; on tablets and phones both span the frame. Its layers open like What I offer.
      data-kd            on a row of key-decision screens: on desktop one is open, about 60 % of the frame (whole grid cells), the
@@ -58,19 +59,94 @@
     return { k, closedLogo, oneRow: !G.wrap && closedLogo * G.c >= 320 };
   }
 
+  // the switches in the name cell (prefs.js adds them, .hd-ctl), with the main page's rules (script.js, headerLayout): at the top
+  // of the page both when they fit next to the name, otherwise only EN | DE, for which the name may shrink (down to 18px); on
+  // phones (name on its own row, under 760px) only EN | DE, and on very narrow ones the name shrinks to fit its row. Once the
+  // page scrolls they dissolve (is-off); the name keeps its size either way.
+  const NAME = 9.5, PAD = 28, GAP = 24, MIN_FONT = 18, FULL = 28, MIN_LOGO = 320;   // NAME: the name's width ÷ its font size
+  const fit = (room) => Math.floor(room / NAME * 10) / 10;   // the largest name font for this much room
+  const atTop = () => window.scrollY <= 0;
+
+  // Phones (the name on its own row): the three nav cells share the row below in whole grid cells, split by the length of
+  // their labels: of all splits, the one where the most cramped label has the most room (ties: the most even). Where even that
+  // is too narrow at 16px (narrow phones, long German labels), all three labels shrink alike just enough to fit, down to 11px,
+  // with 10px instead of 12px at the sides. texts: the labels' widths at 16px. Same rule in case.js / script.js (navSplit).
+  function navTexts(nav) {
+    const texts = Array.from(nav.querySelectorAll('.cs-navlink > span')).map((el) => {
+      const r = document.createRange(); r.selectNodeContents(el);
+      return r.getBoundingClientRect().width * 16 / (parseFloat(getComputedStyle(el).fontSize) || 16);
+    });
+    return texts.length === 3 && texts.every((t) => t) ? texts : [50, 110, 80];
+  }
+
+  function navSplit(nav, n, c) {
+    const texts = navTexts(nav);
+    let best = null;
+    for (let a = 1; a <= n - 2; a += 1) {
+      for (let b = 1; a + b <= n - 1; b += 1) {
+        const cells = [a, b, n - a - b];
+        const s = Math.min.apply(null, cells.map((k, i) => (k * c - 26) / texts[i]));
+        const spread = Math.max.apply(null, cells) - Math.min.apply(null, cells);
+        if (!best || s > best.s + 1e-6 || (Math.abs(s - best.s) <= 1e-6 && spread < best.spread)) best = { cells, s, spread };
+      }
+    }
+    if (!best) return { cells: [1, 1, Math.max(1, n - 2)], fs: 16, px: 12 };
+    if (best.s >= 1) return { cells: best.cells, fs: 16, px: 12 };
+    const s2 = Math.min.apply(null, best.cells.map((k, i) => (k * c - 22) / texts[i]));
+    return { cells: best.cells, fs: Math.max(11, Math.min(16, Math.floor(16 * s2 * 2) / 2)), px: 10 };
+  }
+
   function layoutHeader(nav, G) {
-    const logo = nav.firstElementChild, links = Array.from(nav.children).slice(1), N = links.length;
+    const cell = nav.firstElementChild, links = Array.from(nav.children).slice(1), N = links.length;
+    const name = cell.querySelector('.cs-logo') || cell, ctl = cell.querySelector('.hd-ctl');
     const { k, closedLogo, oneRow } = headerSplit(G, N);
+    let mode = 'is-off', font = FULL, keep = MIN_LOGO;
+    const lw = ctl ? ctl.querySelector('.hd-lang').offsetWidth : 0, mw = ctl ? ctl.querySelector('.hd-motion').offsetWidth : 0;
+    const needLang = lw + GAP, needBoth = needLang + mw + GAP;
     if (!oneRow) {
-      const b = (i) => Math.round(G.n * i / N);
-      logo.style.flex = '0 0 100%';
+      const L = G.n * G.c, fLang = fit(L - 32 - needLang), lang = ctl && fLang >= MIN_FONT;
+      const both = ctl && window.innerWidth >= 760 && L - PAD - NAME * FULL >= needBoth;
+      font = Math.min(FULL, lang ? fLang : fit(L - 32));
+      mode = both ? '' : lang ? 'is-lang' : 'is-off';
+    } else if (ctl) {
+      const L0 = closedLogo * G.c;
+      if (L0 - PAD - NAME * FULL >= needBoth) mode = '';
+      else if (L0 - PAD - NAME * FULL >= needLang) mode = 'is-lang';
+      else if (fit(L0 - PAD - needLang) >= MIN_FONT) { mode = 'is-lang'; font = fit(L0 - PAD - needLang); }
+      if (atTop() && mode !== 'is-off') keep = PAD + NAME * font + (mode === '' ? needBoth : needLang);
+    }
+    name.style.fontSize = font < FULL ? font + 'px' : '';
+    if (ctl) {
+      const m = atTop() ? mode : 'is-off';
+      ctl.classList.toggle('is-off', m === 'is-off');
+      ctl.classList.toggle('is-lang', m === 'is-lang');
+    }
+    if (!oneRow) {
+      const sp = N === 3 ? navSplit(nav, G.n, G.c) : null;
+      const edges = sp ? [0, sp.cells[0], sp.cells[0] + sp.cells[1], G.n] : null;
+      const b = (i) => (edges ? edges[i] : Math.round(G.n * i / N));
+      const fs = sp ? sp.fs : 16;
+      nav.style.setProperty('--nav-fs', fs + 'px');
+      nav.style.setProperty('--nav-px', (sp ? sp.px : 12) + 'px');
+      nav.style.setProperty('--nav-pt', ((40 - fs) / 2 - 0.75).toFixed(2) + 'px');
+      cell.style.flex = '0 0 100%';
       links.forEach((a, i) => { a.style.flex = i === N - 1 ? '1 1 ' + px(G, b(N) - b(i), -1) : '0 0 ' + px(G, b(i + 1) - b(i), 1); });
     } else {
-      // the open menu (nav.js, data-open) grows by whole grid cells taken from the name cell, as on the main page (script.js, headerLayout)
+      // one row: equal cells, so the labels only shrink, all alike, when the longest one does not fit (script.js, navFit)
+      const texts = navTexts(nav), s1 = Math.min.apply(null, texts.map((t) => (k * G.c - 26) / t));
+      if (s1 >= 1) ['--nav-fs', '--nav-px', '--nav-pt'].forEach((v) => nav.style.removeProperty(v));
+      else {
+        const fs = Math.max(11, Math.min(16, Math.floor(16 * Math.min.apply(null, texts.map((t) => (k * G.c - 22) / t)) * 2) / 2));
+        nav.style.setProperty('--nav-fs', fs + 'px');
+        nav.style.setProperty('--nav-px', '10px');
+        nav.style.setProperty('--nav-pt', ((40 - fs) / 2 - 0.75).toFixed(2) + 'px');
+      }
+      // the open menu (nav.js, data-open) grows by whole grid cells taken from the name cell, as on the main page (script.js,
+      // headerLayout); at the top of the page the name cell keeps room for the name and the switches
       const open = links.findIndex((a) => a.dataset.key && a.dataset.key === nav.dataset.open);
-      const share = (G.n * G.c - 260 - 96 * N) / (N + 3), room = Math.floor((closedLogo * G.c - 320) / G.c);
+      const share = (G.n * G.c - 260 - 96 * N) / (N + 3), room = Math.max(0, Math.floor((closedLogo * G.c - Math.max(MIN_LOGO, keep)) / G.c));
       const e = open < 0 ? 0 : Math.max(0, Math.min(room, Math.max(1, Math.round(share / G.c))));
-      logo.style.flex = '0 0 ' + px(G, closedLogo - e, 1);
+      cell.style.flex = '0 0 ' + px(G, closedLogo - e, 1);
       links.forEach((a, i) => { const w = k + (i === open ? e : 0); a.style.flex = i === N - 1 ? '1 1 ' + px(G, w, -1) : '0 0 ' + px(G, w, 1); });
     }
   }
@@ -264,6 +340,13 @@
   // header menus (nav.js): opening or closing one resizes the header cells
   const hdr = document.querySelector('[data-hdr]');
   if (hdr) hdr.addEventListener('cs:hdr', () => layoutHeader(hdr, grid()));
+  // the header switches: shown at the top of the page only, so the header is laid out again when that changes; in German the
+  // labels are wider (Motion → Animation)
+  if (hdr) {
+    let top = atTop();
+    window.addEventListener('scroll', () => { if (atTop() !== top) { top = !top; layoutHeader(hdr, grid()); } }, { passive: true });
+    window.addEventListener('mt-lang', () => layoutHeader(hdr, grid()));
+  }
   const flow = document.querySelector('[data-flow]');
   if (flow) initFlow(flow);
   document.querySelectorAll('[data-kd]').forEach(initKd);

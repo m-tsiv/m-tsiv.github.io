@@ -15,9 +15,10 @@ lightbox.js           lightbox for the case study images
 parallax.js           image parallax for browsers without scroll-driven animations
 focus.js              focus ring colour following the accessibility-focus-color rule (loaded on every page)
 hlines.js             extends the horizontal grid lines to the edges of the screen
-tone.js               line colour of the floating glass cells (header, Download CV)
+header.js             widths of the header cells on every page, in whole grid columns (one row, two on phones)
+tone.js               line colour of the floating glass cells (header)
 cursor.js             the hero cursor (square + diamond) on every page, desktop only; its colour follows the background (after tone.js); also shown in the lightbox and in any modal
-prefs.js              EN | DE language and Motion on every page; adds the switches itself to the header of the case studies, Impressum, Datenschutz and 404 (layout: case.js)
+prefs.js              EN | DE language and Motion on every page; adds the switches' cell itself to the header of the case studies, Impressum, Datenschutz and 404 (layout: header.js)
 assets/img/           Raumfinder project previews and case study images
 ```
 
@@ -38,7 +39,7 @@ The fonts Space Grotesk, Inter Tight, Source Serif 4 and Sofia Sans (hero headli
 - **Texts, links, contacts** — directly in `index.html`.
 - **Glass, text and settings of the particle headline** — the `SETTINGS` object at the top of `script.js`.
 - **Colours, spacing, fonts** — `styles.css` and the inline styles in `index.html`.
-- **Column widths on the grid** — in `script.js`: `headerLayout`, `workLayout`, `contactLayout`, `footerLayout`. Project previews take 14 cells of the hero grid.
+- **Column widths on the grid** — in `script.js`: `workLayout`, `contactLayout`, `footerLayout`. Project previews take 14 cells of the hero grid. The header: `header.js`. The text on the hero: `placeInfo` in `script.js`.
 
 - **Case study images** — the `figure.cs-hero` block in `raumfinder-desk.html`: a 2000 × 1400 image in a 2:1 frame with parallax. To open in the lightbox, the image is wrapped in `a.cs-zoom[data-lightbox]`: `href` is the full-size file, `data-w` / `data-h` its size in pixels.
 

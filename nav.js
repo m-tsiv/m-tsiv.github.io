@@ -1,6 +1,6 @@
 /* Header menus on the case pages (and the other pages built on the case page shell: impressum.html, datenschutz.html).
    Same behaviour as the main page header (index.html + script.js): a click (or Enter) on Work, What I offer or Contact opens
-   its dropdown (styles.css, .drop) and the cell grows by whole grid cells taken from the name cell (case.js, layoutHeader,
+   its dropdown (styles.css, .drop) and the cell grows by whole grid cells taken from the name cell (header.js; case.js,
    listens for "cs:hdr"); a second click, a click outside the header, a menu entry, Esc or tabbing out of the header closes it.
 
    Markup hook (case page header): <div class="cs-navitem" data-key="work|offer|contact"><a class="cs-navlink" …></a></div>.

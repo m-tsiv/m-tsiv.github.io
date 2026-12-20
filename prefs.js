@@ -41,11 +41,12 @@
     "Next image": "Nächstes Bild",
     "UX/UI Designer": "UX/UI-Designer",
     "AI Tools": "KI-Tools",
-    "Augsburg, Germany Available from January 2027 Full-time": "Augsburg, Deutschland     Verfügbar ab Januar 2027     Vollzeit",
+    "Available from January 2027": "Verfügbar ab Januar 2027",
+    "Full-time": "Vollzeit",
     "Case Studies": "Case Studies",
     "A selection of recent projects in UX/UI under one ecosystem \"Raumfinder\" - Desk, App and Landing Page.": "Eine Auswahl aktueller UX/UI-Projekte rund um das Raumfinder-Ökosystem: Desk, App und Landingpage.",
     "Web platform": "Webplattform",
-    "A platform for landlords to publish listings, handle applications and choose the right tenant in one place. I designed the full flow: creating listings, accepting or declining applications, shortlisting candidates and inviting them to viewings. A daily dashboard shows today's tasks and AI assistant tips, and a statistics section gives an overview of performance for any selected period.": "Eine Plattform, auf der Vermieter an einem Ort Inserate veröffentlichen, Bewerbungen bearbeiten und den passenden Mieter auswählen. Ich habe den gesamten Ablauf gestaltet: Inserate erstellen, Bewerbungen annehmen oder ablehnen, Kandidaten in die engere Wahl nehmen und zu Besichtigungen einladen. Ein tägliches Dashboard zeigt die Aufgaben des Tages und Tipps des KI-Assistenten, und ein Statistikbereich gibt einen Überblick über die Performance für einen beliebigen Zeitraum.",
+    "A platform for landlords to publish listings, handle applications and choose the right tenant in one place.": "Eine Plattform, auf der Vermieter an einem Ort Inserate veröffentlichen, Bewerbungen bearbeiten und den passenden Mieter auswählen.",
     "View Case": "Case Study ansehen",
     "Coming Soon": "Demnächst",
     // 404 page (404.html)
@@ -53,9 +54,9 @@
     "Page not found": "Seite nicht gefunden",
     "Go back home": "Zur Startseite",
     "Mobile app": "Mobile App",
-    "A mobile app for people searching for an apartment, built as the tenant side of the Raumfinder ecosystem. I designed the search with filters, listing details and the viewing request flow, so applying for a flat takes a few taps instead of long email threads. Requests land directly in the landlord platform, which connects both sides of the process.": "Eine mobile App für Wohnungssuchende, die Mieterseite des Raumfinder-Ökosystems. Ich habe die Suche mit Filtern, die Inseratsdetails und den Ablauf der Besichtigungsanfrage gestaltet, sodass eine Bewerbung um eine Wohnung nur ein paar Taps statt langer E-Mail-Verläufe braucht. Anfragen landen direkt in der Vermieterplattform, die so beide Seiten des Prozesses verbindet.",
+    "A mobile app for people searching for an apartment, built as the tenant side of the Raumfinder ecosystem.": "Eine mobile App für Wohnungssuchende, die Mieterseite des Raumfinder-Ökosystems.",
     "Landing page": "Landingpage",
-    "A landing page with one goal: turn visitors into app downloads. I defined the page structure and message hierarchy, and designed the visuals and the call to action so the value of the app is clear within the first screen. It completes the Raumfinder ecosystem as the entry point for new users.": "Eine Landingpage mit einem Ziel: Besucher zu App-Downloads zu bewegen. Ich habe die Seitenstruktur und die Hierarchie der Botschaften festgelegt und die Visuals sowie den Call to Action so gestaltet, dass der Nutzen der App schon auf dem ersten Screen klar wird. Sie vervollständigt das Raumfinder-Ökosystem als Einstiegspunkt für neue Nutzer.",
+    "A landing page with one goal: turn visitors into app downloads.": "Eine Landingpage mit einem Ziel: Besucher zu App-Downloads zu bewegen.",
     "Three disciplines with one way of working: understand the problem, build a system, then refine every detail.": "Drei Disziplinen, eine Arbeitsweise: das Problem verstehen, ein System aufbauen und dann jedes Detail verfeinern.",
     "Websites, apps and product interfaces built around real user flows, from research and wireframes to a tested prototype and a design system ready for developers.": "Websites, Apps und Produktoberflächen, die auf realen Nutzungsszenarien aufbauen, von Research und Wireframes bis hin zum getesteten Prototyp und einem entwicklungsfertigen Designsystem.",
     "User research and flows": "User Research und User Flows",
@@ -73,7 +74,7 @@
     "Editorial layouts": "Editorial-Layouts",
     "Social media templates": "Social-Media-Vorlagen",
     // a soft hyphen (\u00AD) in ZUSAMMENARBEITEN: where the long word does not fit, it breaks there, at the join of its two parts
-    "LET´S WORK TOGETHER": "LASSEN SIE UNS ZUSAMMEN\u00ADARBEITEN",
+    "LET’S WORK TOGETHER": "LASSEN SIE UNS ZUSAMMEN\u00ADARBEITEN",
     "Hiring a UX/UI designer?": "Sie suchen einen UX/UI-Designer?",
     "I am looking for a full-time position in a product or design team in Germany. Download my CV, or contact me directly by email, on LinkedIn or by phone.": "Ich suche eine Vollzeitstelle in einem Produkt- oder Designteam in Deutschland. Laden Sie meinen Lebenslauf herunter oder melden Sie sich gern direkt per E-Mail, über LinkedIn oder telefonisch. Ich freue mich auf Ihre Nachricht.",
     "Looking for": "Gewünschte Stelle",
@@ -88,7 +89,6 @@
     "Unrestricted": "Uneingeschränkt",
     "Email: tsivkunovmykyta@gmail.com": "E-Mail: tsivkunovmykyta@gmail.com",
     "Phone: +49 1515 8747735": "Telefon: +49 1515 8747735",
-    "Download CV": "Lebenslauf",
     "Complexity,": "Komplexität",
     "made clear": "klar gestaltet",
     "A web portal where landlords, agents and property managers in Germany create listings, process applications and choose their tenant.": "Ein Webportal, in dem Vermieter, Makler und Hausverwaltungen in Deutschland Inserate erstellen, Bewerbungen bearbeiten und ihre Mieter auswählen.",
@@ -336,21 +336,15 @@
   }
 
   // ----- switches (main page header; on the case page shell, below) -----
-  // Case pages, Impressum, Datenschutz, 404 (case.css, .cs-nav): the same switches at the right end of the name cell, added
-  // here so every page built on that shell gets them from its header alone. Buttons cannot sit inside the name link, so the
-  // link is wrapped in a cell box (.cs-logo-cell) that holds both; case.js (layoutHeader) decides what fits, as script.js
-  // does on the main page, and dissolves them once the page scrolls.
-  const csLogo = document.querySelector('.cs-nav[data-hdr] > a.cs-logo');
-  if (csLogo) {
-    const cellBox = document.createElement('div');
-    cellBox.className = 'cs-logo-cell';
-    csLogo.replaceWith(cellBox);
-    cellBox.appendChild(csLogo);
-    cellBox.insertAdjacentHTML('beforeend', '<div class="hd-ctl rise" style="--d: 160ms"><div class="hd-ctl-in">' +
+  // Case pages, Impressum, Datenschutz, 404 (case.css, .cs-nav): the same cell at the right end of the header, added here so every
+  // page built on that shell gets it from its header alone. Widths: header.js, applied by case.js (layoutHeader).
+  const csNav = document.querySelector('.cs-nav[data-hdr]');
+  if (csNav) {
+    csNav.insertAdjacentHTML('beforeend', '<div class="hd-ctl cell glass g-frosted tone rise" style="--d: 360ms">' +
       '<div class="hd-lang" role="group" aria-label="Language"><button type="button" class="hd-btn" data-set-lang="en" lang="en" aria-pressed="true">EN</button>' +
       '<span class="hd-sep" aria-hidden="true">|</span><button type="button" class="hd-btn" data-set-lang="de" lang="de" aria-pressed="false">DE</button></div>' +
       '<button type="button" class="hd-btn hd-motion" role="switch" aria-checked="true" data-motion><span>Motion</span><i class="hd-sw" aria-hidden="true"></i></button>' +
-      '</div></div>');
+      '</div>');
   }
   const langBtns = Array.from(document.querySelectorAll('[data-set-lang]'));
   const motionBtn = document.querySelector('[data-motion]');

@@ -1,4 +1,4 @@
-/* Adaptive line colour for the floating glass cells (header, its dropdowns, Download CV): every element with class "tone".
+/* Adaptive line colour for the floating glass cells (header, its dropdowns): every element with class "tone".
    Instead of one colour per cell, each edge is sampled every few pixels against what is painted behind it, and drawn as a
    gradient: dark lines over light backgrounds, Off White lines over dark ones, with a soft blend where the background
    changes (like the frosted glass blurs it). Colours also ease over time, so a boundary sliding under a cell fades smoothly.
@@ -102,7 +102,7 @@
   function sample(el, header) {
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height || r.bottom < 0 || r.top > window.innerHeight) return false;
-    if (el._tone && getComputedStyle(el).opacity === '0') return false;   // faded out (Download CV over Contact)
+    if (el._tone && getComputedStyle(el).opacity === '0') return false;   // faded out
     const nx = Math.max(2, Math.round(r.width / STEP_X) + 1), ny = Math.max(2, Math.round(r.height / STEP_Y) + 1);
     const along = (n, a, b) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
     const xs = along(nx, r.left + 1, r.right - 1), ys = along(ny, r.top + 1, r.bottom - 1);

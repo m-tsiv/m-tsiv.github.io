@@ -12,7 +12,7 @@
 <meta property="og:title" content="Mykyta Tsivkunov, UX/UI designer">
 <meta property="og:description" content="UX/UI designer in Augsburg, Germany. Case studies in product and web design, open to a full-time role from January 2027.">
 <meta property="og:url" content="https://mykytatsivkunov.de/">
-<meta property="og:image" content="https://mykytatsivkunov.de/assets/img/og-home.jpg">
+<meta property="og:image" content="https://mykytatsivkunov.de/assets/img/og-home.jpg?v=20261220">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The portfolio’s first screen: the headline “Complexity, made clear” in dots on a green grid">
@@ -40,7 +40,7 @@
   // into place on a first visit (styles.css, html.lay-wait). Fallback: shown after 2.5 s whatever happens
   d.classList.add('lay-wait'); setTimeout(function () { d.classList.remove('lay-wait'); }, 2500);
 })();</script>
-<link rel="stylesheet" href="styles.css?v=20261215j">
+<link rel="stylesheet" href="styles.css?v=20261220a">
 <script src="loader.js?v=20261214c" defer></script>
 </head>
 <body>
@@ -56,19 +56,11 @@
 
 <div class="top-blur" aria-hidden="true"><i></i><i></i><i></i></div>
 <header style="position: sticky; top: 0; z-index: 50; height: 0">
-<nav aria-label="Main" data-tpl-style="--nav-fs: {{ hdr.navFs }}; --nav-px: {{ hdr.navPx }}; --nav-pt: {{ hdr.navPt }}; display: flex; flex-wrap: {{ hdr.wrap }}; align-items: flex-start; padding: 20px var(--gutter) 0; max-width: 1800px; margin: 0 auto">
-<!-- the name cell; on the hero its right end holds the language and motion switches (prefs.js), which dissolve into a blur once
-     the page scrolls (script.js, headerLayout: on narrower screens only EN | DE, on phones the name shrinks to make room) -->
-<div data-tpl-style="position: relative; flex: 0 0 {{ hdr.logo }}; margin: 0 -1px -1px 0; transition: flex-basis 0.6s cubic-bezier(0.19, 1, 0.22, 1)">
-<a href="#top" data-tpl-class="cell glass tone {{ gc }} rise" data-on-click="toTop" data-tpl-style="display: block; height: {{ hdr.logoH }}; padding: calc(4px - 0.12em) 14px 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: {{ hdr.logoFont }}; font-weight: 700; letter-spacing: -0.038em; line-height: 1.3; text-transform: uppercase; white-space: nowrap; transition: height 0.6s cubic-bezier(0.19, 1, 0.22, 1), font-size 0.6s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.35s ease, --line 0.45s ease; --d: 100ms">MYKYTA TSIVKUNOV</a>
-<div data-tpl-class="hd-ctl rise {{ hdr.ctl }}" style="--d: 160ms"><div class="hd-ctl-in">
-<div class="hd-lang" role="group" aria-label="Language"><button type="button" class="hd-btn" data-set-lang="en" lang="en" aria-pressed="true">EN</button><span class="hd-sep" aria-hidden="true">|</span><button type="button" class="hd-btn" data-set-lang="de" lang="de" aria-pressed="false">DE</button></div>
-<button type="button" class="hd-btn hd-motion" role="switch" aria-checked="true" data-motion><span>Motion</span><i class="hd-sw" aria-hidden="true"></i></button>
-</div></div>
-</div>
+<nav aria-label="Main" data-tpl-style="--nav-fs: {{ hdr.navFs }}; --nav-px: {{ hdr.navPx }}; --nav-pt: {{ hdr.navPt }}; display: flex; flex-wrap: wrap; align-items: flex-start; padding: 20px var(--gutter) 0; max-width: 1800px; margin: 0 auto">
+<a href="#top" data-tpl-class="hd-name cell glass tone {{ gc }} rise" data-on-click="toTop" data-tpl-style="flex: 0 0 {{ hdr.logo }}; font-size: {{ hdr.logoFont }}; --d: 100ms"><span>MYKYTA TSIVKUNOV</span></a>
 
 <div data-tpl-style="position: relative; flex: 0 0 {{ hdr.work }}; margin: 0 -1px -1px 0; transition: flex-basis 0.6s cubic-bezier(0.19, 1, 0.22, 1), --line 0.45s ease">
-<a href="#work" data-tpl-class="cell glass tone {{ gc }} {{ cls.work }} rise" data-tpl-aria-expanded="{{ o.work }}" data-on-click="toggleWork" aria-haspopup="true" style="display: block; height: 40px; padding: var(--nav-pt, 11.25px) var(--nav-px, 12px) 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: var(--nav-fs, 16px); font-weight: 700; line-height: 1; text-transform: uppercase; --d: 180ms"><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Work</span></a>
+<a href="#work" data-tpl-class="cell glass tone {{ gc }} {{ cls.work }} rise" data-tpl-aria-expanded="{{ o.work }}" data-on-click="toggleWork" aria-haspopup="true" style="display: block; height: 40px; padding: var(--nav-pt, 11.25px) var(--nav-px, 12px) 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: var(--nav-fs, 16px); font-weight: 700; line-height: 1; text-transform: uppercase; --d: 180ms"><span data-nav-label style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Work</span></a>
 <div data-if="o.work" style="display: contents">
 <div class="drop" style="position: absolute; top: 39px; left: 0; width: 100%; min-width: 240px"><div class="drop-in">
 <a href="raumfinder-desk.html" data-tpl-class="cell glass tone {{ gc }}" data-on-click="close" style="display: block; min-height: 68px; padding: 10px 12px; margin-bottom: -1px"><span style="display: block; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: 15px; font-weight: 700; text-transform: uppercase">Raumfinder Desk</span><span style="display: block; margin-top: 3px; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #31403D; overflow-wrap: anywhere">Web platform, PropTech</span></a>
@@ -79,7 +71,7 @@
 </div>
 
 <div data-tpl-style="position: relative; flex: 0 0 {{ hdr.offer }}; margin: 0 -1px -1px 0; transition: flex-basis 0.6s cubic-bezier(0.19, 1, 0.22, 1), --line 0.45s ease">
-<a href="#offer" data-tpl-class="cell glass tone {{ gc }} {{ cls.offer }} rise" data-tpl-aria-expanded="{{ o.offer }}" data-on-click="toggleOffer" aria-haspopup="true" style="display: block; height: 40px; padding: var(--nav-pt, 11.25px) var(--nav-px, 12px) 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: var(--nav-fs, 16px); font-weight: 700; line-height: 1; text-transform: uppercase; --d: 240ms"><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">What I offer</span></a>
+<a href="#offer" data-tpl-class="cell glass tone {{ gc }} {{ cls.offer }} rise" data-tpl-aria-expanded="{{ o.offer }}" data-on-click="toggleOffer" aria-haspopup="true" style="display: block; height: 40px; padding: var(--nav-pt, 11.25px) var(--nav-px, 12px) 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: var(--nav-fs, 16px); font-weight: 700; line-height: 1; text-transform: uppercase; --d: 240ms"><span data-nav-label style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">What I offer</span></a>
 <div data-if="o.offer" style="display: contents">
 <div class="drop" style="position: absolute; top: 39px; left: 0; width: 100%; min-width: 240px"><div class="drop-in">
 <a href="#offer" data-tpl-class="cell glass tone {{ gc }}" data-on-click="pickUxClose" style="display: block; min-height: 68px; padding: 10px 12px; margin-bottom: -1px"><span style="display: block; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: 15px; font-weight: 700; text-transform: uppercase">UX/UI Design</span><span style="display: block; margin-top: 3px; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #31403D; overflow-wrap: anywhere">Websites, apps and product interfaces</span></a>
@@ -89,8 +81,8 @@
 </div>
 </div>
 
-<div data-tpl-style="position: relative; flex: 0 0 {{ hdr.contact }}; margin: 0 0 -1px 0; transition: flex-basis 0.6s cubic-bezier(0.19, 1, 0.22, 1), --line 0.45s ease">
-<a href="#contact" data-tpl-class="cell glass tone {{ gc }} {{ cls.contact }} rise" data-tpl-aria-expanded="{{ o.contact }}" data-on-click="toggleContact" aria-haspopup="true" style="display: block; height: 40px; padding: var(--nav-pt, 11.25px) var(--nav-px, 12px) 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: var(--nav-fs, 16px); font-weight: 700; line-height: 1; text-transform: uppercase; --d: 300ms"><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Contact</span></a>
+<div data-tpl-style="position: relative; flex: 0 0 {{ hdr.contact }}; margin: 0 -1px -1px 0; transition: flex-basis 0.6s cubic-bezier(0.19, 1, 0.22, 1), --line 0.45s ease">
+<a href="#contact" data-tpl-class="cell glass tone {{ gc }} {{ cls.contact }} rise" data-tpl-aria-expanded="{{ o.contact }}" data-on-click="toggleContact" aria-haspopup="true" style="display: block; height: 40px; padding: var(--nav-pt, 11.25px) var(--nav-px, 12px) 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: var(--nav-fs, 16px); font-weight: 700; line-height: 1; text-transform: uppercase; --d: 300ms"><span data-nav-label style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Contact</span></a>
 <div data-if="o.contact" style="display: contents">
 <div class="drop" style="position: absolute; top: 39px; right: 0; width: 100%; min-width: 240px"><div class="drop-in">
 <a data-tpl-href="{{ cv.href }}" download data-tpl-class="cell glass tone {{ gc }}" data-on-click="close" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; padding: 12px; margin-bottom: -1px; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: 15px; font-weight: 700; text-transform: uppercase">Download CV (PDF)<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 2v7.5M3.8 6.5 7 9.7l3.2-3.2M2.5 12h9"></path></svg></a>
@@ -100,6 +92,11 @@
 <a href="https://www.behance.net/tsivkunov" target="_blank" rel="noopener" data-tpl-class="cell glass tone {{ gc }}" data-on-click="close" style="display: block; min-height: 44px; padding: 12px; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.015em; font-size: 15px; font-weight: 700; text-transform: uppercase">Behance</a>
 </div></div>
 </div>
+</div>
+<!-- language and motion (prefs.js), a cell of its own at the right end on every page -->
+<div data-tpl-class="hd-ctl cell glass tone {{ gc }} {{ hdr.ctlCls }} rise" data-tpl-style="flex: 0 0 {{ hdr.ctl }}; --d: 360ms">
+<div class="hd-lang" role="group" aria-label="Language"><button type="button" class="hd-btn" data-set-lang="en" lang="en" aria-pressed="true">EN</button><span class="hd-sep" aria-hidden="true">|</span><button type="button" class="hd-btn" data-set-lang="de" lang="de" aria-pressed="false">DE</button></div>
+<button type="button" class="hd-btn hd-motion" role="switch" aria-checked="true" data-motion><span>Motion</span><i class="hd-sw" aria-hidden="true"></i></button>
 </div>
 </nav>
 </header>
@@ -116,16 +113,15 @@
 <canvas class="mg-ext mg-ext-l" aria-hidden="true"></canvas><canvas class="mg-ext mg-ext-r" aria-hidden="true"></canvas>
 <canvas class="ht-canvas" data-ref="setHt" aria-hidden="true"></canvas>
 <h1 class="sr-only"><span data-text="ht.line1"></span> <span data-text="ht.line2"></span></h1>
+<!-- side by side, every line centred in a row of the hero grid (script.js, placeInfo) -->
 <div class="mg-copy" data-ref="setInfo">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 28px">
-<p style="margin: 0; font-weight: 300; font-size: clamp(18px, 1.9vw, 26px)">UX/UI Designer</p>
-<div class="mg-pills">
-<span class="mg-pill" style="font-weight: 400; font-size: clamp(18px, 1.85vw, 25px); padding: 6px 20px 8px">Figma</span>
-<span class="mg-pill" style="font-weight: 400; font-size: clamp(18px, 1.85vw, 25px); padding: 6px 20px 8px">Adobe CC</span>
-<span class="mg-pill" style="font-weight: 400; font-size: clamp(18px, 1.85vw, 25px); padding: 6px 20px 8px">AI Tools</span>
-</div>
-</div>
-<p style="margin: 18px 0 0; font-weight: 300; font-size: clamp(18px, 1.9vw, 26px)">Augsburg, Germany&nbsp; &nbsp; &nbsp;Available from January 2027&nbsp; &nbsp; &nbsp;Full-time</p>
+<p data-info="role">UX/UI Designer</p>
+<span class="mg-pill" data-info="pill">Figma</span>
+<span class="mg-pill" data-info="pill">Adobe CC</span>
+<span class="mg-pill" data-info="pill">AI Tools</span>
+<p data-info="place">Augsburg, Germany</p>
+<p data-info="date">Available from January 2027</p>
+<p data-info="time">Full-time</p>
 </div>
 </div>
 <div class="mg-shade" aria-hidden="true"></div>
@@ -140,17 +136,17 @@
 <p style="margin: 20px 0 0; max-width: 30em; font-family: 'Sofia Sans', sans-serif; font-size: clamp(22px, 2.1vw, 30px); font-weight: 500; line-height: 1.15; letter-spacing: -0.005em; color: #F2F0EF">A selection of recent projects in UX/UI under one ecosystem "Raumfinder" - Desk, App and Landing Page.</p>
 </div>
 <div class="card" data-tpl-style="display: flex; flex-wrap: {{ wk.wrap }}; color: #F2F0EF">
-<div class="cell cell-light" data-tpl-style="flex: 0 0 {{ wk.textA }}; order: {{ wk.textOrder }}; margin: {{ wk.firstMargin }}; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 12px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(28.5px, 2.6125vw, 38px); font-weight: 700; line-height: 0.926; letter-spacing: -0.017em; color: #F2F0EF">Raumfinder Desk</div><div class="card-tags"><span class="mg-pill card-tag">Web platform</span><span class="mg-pill card-tag">PropTech</span></div><p style="margin: 0; max-width: 30em; font-size: 16px; line-height: 1.55; letter-spacing: 0.2px; color: #C3CBC9">A platform for landlords to publish listings, handle applications and choose the right tenant in one place. I designed the full flow: creating listings, accepting or declining applications, shortlisting candidates and inviting them to viewings. A daily dashboard shows today's tasks and AI assistant tips, and a statistics section gives an overview of performance for any selected period.<br></p><a href="raumfinder-desk.html" class="view-case">View Case<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5"></path></svg></a></div>
+<div class="cell cell-light" data-tpl-style="flex: 0 0 {{ wk.textA }}; order: {{ wk.textOrder }}; margin: {{ wk.firstMargin }}; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 12px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(28.5px, 2.6125vw, 38px); font-weight: 700; line-height: 0.926; letter-spacing: -0.017em; color: #F2F0EF">Raumfinder Desk</div><div class="card-tags"><span class="mg-pill card-tag">Web platform</span><span class="mg-pill card-tag">PropTech</span></div><p class="card-lead">A platform for landlords to publish listings, handle applications and choose the right tenant in one place.</p><a href="raumfinder-desk.html" class="view-case">View Case<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5"></path></svg></a></div>
 <a href="raumfinder-desk.html" class="cell cell-light card-img" data-tpl-style="flex: 0 0 {{ wk.imgB }}; margin: {{ wk.imgBMargin }}; background-color: transparent; background-image: none" aria-label="Raumfinder Desk" tabindex="-1"><div class="px-frame" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden"><picture><source type="image/avif" srcset="assets/img/raumfinder-desk-800.avif?v=20261214 800w, assets/img/raumfinder-desk-1200.avif?v=20261214 1200w, assets/img/raumfinder-desk-1600.avif?v=20261214 1600w, assets/img/raumfinder-desk-2000.avif?v=20261214 2000w" sizes="(max-width: 1024px) 100vw, 57vw"><img class="art px" src="assets/img/raumfinder-desk.webp?v=20261209" alt="" decoding="async" width="2000" height="1650" style="position: absolute; left: 0; top: 50%; margin-top: -41.25%; width: 100%; height: auto; display: block"></picture></div></a>
 </div>
 <div aria-hidden="true" style="height: 40px; border-left: 1px solid #F2F0EF; border-right: 1px solid #F2F0EF"></div>
 <div class="card" data-tpl-style="display: flex; flex-wrap: {{ wk.wrap }}; color: #F2F0EF">
 <a href="#work" class="cell cell-light card-img" data-tpl-style="flex: 0 0 {{ wk.imgA }}; margin: {{ wk.firstMargin }}" aria-label="Raumfinder App" tabindex="-1"><div class="px-frame" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden"><picture><source type="image/avif" srcset="assets/img/raumfinder-app-800.avif?v=20261214 800w, assets/img/raumfinder-app-1200.avif?v=20261214 1200w, assets/img/raumfinder-app-1600.avif?v=20261214 1600w, assets/img/raumfinder-app-2000.avif?v=20261214 2000w" sizes="(max-width: 1024px) 100vw, 57vw"><img class="art px" src="assets/img/raumfinder-app.webp?v=20261209" alt="" decoding="async" width="2000" height="1650" style="position: absolute; left: 0; top: 50%; margin-top: -41.25%; width: 100%; height: auto; display: block"></picture></div></a>
-<div class="cell cell-light" data-tpl-style="flex: 0 0 {{ wk.textB }}; order: 0; margin: 0; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 12px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(28.5px, 2.6125vw, 38px); font-weight: 700; line-height: 0.926; letter-spacing: -0.017em; color: #F2F0EF">Raumfinder App</div><div class="card-tags"><span class="mg-pill card-tag">Mobile app</span><span class="mg-pill card-tag">PropTech</span></div><p style="margin: 0; max-width: 30em; font-size: 16px; line-height: 1.55; letter-spacing: 0.2px; color: #C3CBC9">A mobile app for people searching for an apartment, built as the tenant side of the Raumfinder ecosystem. I designed the search with filters, listing details and the viewing request flow, so applying for a flat takes a few taps instead of long email threads. Requests land directly in the landlord platform, which connects both sides of the process.&nbsp;</p><span class="view-case is-soon">Coming Soon</span></div>
+<div class="cell cell-light" data-tpl-style="flex: 0 0 {{ wk.textB }}; order: 0; margin: 0; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 12px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(28.5px, 2.6125vw, 38px); font-weight: 700; line-height: 0.926; letter-spacing: -0.017em; color: #F2F0EF">Raumfinder App</div><div class="card-tags"><span class="mg-pill card-tag">Mobile app</span><span class="mg-pill card-tag">PropTech</span></div><p class="card-lead">A mobile app for people searching for an apartment, built as the tenant side of the Raumfinder ecosystem.</p><span class="view-case is-soon">Coming Soon</span></div>
 </div>
 <div aria-hidden="true" style="height: 40px; border-left: 1px solid #F2F0EF; border-right: 1px solid #F2F0EF"></div>
 <div class="card" data-tpl-style="display: flex; flex-wrap: {{ wk.wrap }}; color: #F2F0EF">
-<div class="cell cell-light" data-tpl-style="flex: 0 0 {{ wk.textA }}; order: {{ wk.textOrder }}; margin: {{ wk.firstMargin }}; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 12px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(28.5px, 2.6125vw, 38px); font-weight: 700; line-height: 0.926; letter-spacing: -0.017em; color: #F2F0EF">Raumfinder Landing Page</div><div class="card-tags"><span class="mg-pill card-tag">Landing page</span><span class="mg-pill card-tag">PropTech</span></div><p style="margin: 0; max-width: 30em; font-size: 16px; line-height: 1.55; letter-spacing: 0.2px; color: #C3CBC9">A landing page with one goal: turn visitors into app downloads. I defined the page structure and message hierarchy, and designed the visuals and the call to action so the value of the app is clear within the first screen. It completes the Raumfinder ecosystem as the entry point for new users.</p><span class="view-case is-soon">Coming Soon</span></div>
+<div class="cell cell-light" data-tpl-style="flex: 0 0 {{ wk.textA }}; order: {{ wk.textOrder }}; margin: {{ wk.firstMargin }}; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 12px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(28.5px, 2.6125vw, 38px); font-weight: 700; line-height: 0.926; letter-spacing: -0.017em; color: #F2F0EF">Raumfinder Landing Page</div><div class="card-tags"><span class="mg-pill card-tag">Landing page</span><span class="mg-pill card-tag">PropTech</span></div><p class="card-lead">A landing page with one goal: turn visitors into app downloads.</p><span class="view-case is-soon">Coming Soon</span></div>
 <a href="#work" class="cell cell-light card-img" data-tpl-style="flex: 0 0 {{ wk.imgB }}; margin: {{ wk.imgBMargin }}" aria-label="Raumfinder Landing Page" tabindex="-1"><div class="px-frame" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden"><picture><source type="image/avif" srcset="assets/img/raumfinder-landing-800.avif?v=20261214 800w, assets/img/raumfinder-landing-1200.avif?v=20261214 1200w, assets/img/raumfinder-landing-1600.avif?v=20261214 1600w, assets/img/raumfinder-landing-2000.avif?v=20261214 2000w" sizes="(max-width: 1024px) 100vw, 57vw"><img class="art px" src="assets/img/raumfinder-landing.webp?v=20261209" alt="" decoding="async" width="2000" height="1650" style="position: absolute; left: 0; top: 50%; margin-top: -41.25%; width: 100%; height: auto; display: block"></picture></div></a>
 </div>
 <div aria-hidden="true" style="height: 60px; border-left: 1px solid #F2F0EF; border-right: 1px solid #F2F0EF"></div>
@@ -228,7 +224,7 @@
      on tall screens the extra height is split evenly between the space above the title and the gap before the footer (both grow from 2 grid cells) -->
 <div style="max-width: 1800px; margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-direction: column; min-height: calc(100vh - var(--ft-h, 0px) + 1px)">
 <div class="cell" style="flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-end; margin: 0 0 -1px 0; padding: calc(var(--grid-c, 67px) * 2) 20px 40px">
-<h2 class="h-together" style="margin: 0; font-size: clamp(56px, 10vw, 126px); font-weight: 600; line-height: 0.78; letter-spacing: -0.04em; text-align: left; font-family: Space Grotesk, sans-serif">LET´S WORK TOGETHER</h2>
+<h2 class="h-together" style="margin: 0; font-size: clamp(56px, 10vw, 126px); font-weight: 600; line-height: 0.78; letter-spacing: -0.04em; text-align: left; font-family: Space Grotesk, sans-serif">LET’S WORK TOGETHER</h2>
 </div>
 <div style="display: flex; flex-wrap: wrap">
 <div class="cell px-frame" data-tpl-style="flex: 0 0 {{ ct.photo }}; margin: {{ ct.mPhoto }}; aspect-ratio: {{ ct.photoAR }}; min-height: 240px; position: relative; overflow: hidden"><!-- portrait (1864 × 2000), cover-cropped so the face stays in frame (object-position). Parallax as the other pictures (styles.css, .px):
@@ -275,12 +271,10 @@
 <div aria-hidden="true" style="height: 28px; margin-top: -1px; border-left: 1px solid #2C423F; border-right: 1px solid #2C423F"></div>
 </div>
 </footer>
-
-<a data-tpl-href="{{ cv.href }}" download data-tpl-class="cell glass tone hero-cv {{ gc }}" data-tpl-aria-hidden="{{ cvb.ariaHidden }}" data-tpl-tabindex="{{ cvb.tab }}" data-tpl-style="position: fixed; left: {{ cvb.left }}; top: {{ cvb.top }}; width: {{ cvb.width }}; height: {{ cvb.height }}; z-index: 40; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 14px; font-size: 20px; font-weight: 700; opacity: {{ cvb.opacity }}; filter: {{ cvb.filter }}; pointer-events: {{ cvb.pe }}; transition: opacity 0.5s ease, filter 0.5s ease, --line 0.45s ease; font-family: &quot;Inter Tight&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; letter-spacing: 0.015em; border-style: solid; container-type: inline-size"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="width: 28px; height: 28px"><path d="M7 2 L7 9.5 M3.022 6.5 L7 9.7 L10.978 6.5 M2.5 12 L11.5 12" style="stroke-width: 1.8px"></path></svg><span style="position: relative; top: -0.1em; height: 27px; font-size: min(24px, calc((100cqi - 38px) / 6.5)); white-space: nowrap">Download CV</span></a>
-
 </div>
-<script src="prefs.js?v=20261215f"></script>
-<script src="script.js?v=20261215f"></script>
+<script src="prefs.js?v=20261220a"></script>
+<script src="header.js?v=20261220a"></script>
+<script src="script.js?v=20261220a"></script>
 <script src="tone.js?v=20261215a"></script>
 <script src="cursor.js?v=20261215a"></script>
 <script src="hlines.js?v=20261209"></script>

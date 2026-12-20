@@ -1,5 +1,5 @@
-/* Top blur band (styles.css, .top-blur): 44px taller than the header, which has one or two rows of cells and grows on the
-   main page's hero; followed with a ResizeObserver, so nothing runs while scrolling unless the header itself changes size. */
+/* Top blur band (styles.css, .top-blur): 44px taller than the header, which has one or two rows of cells;
+   followed with a ResizeObserver, so nothing runs while scrolling unless the header itself changes size. */
 (() => {
   const band = document.querySelector('.top-blur'), nav = document.querySelector('header nav');
   if (!band || !nav || !window.ResizeObserver) return;

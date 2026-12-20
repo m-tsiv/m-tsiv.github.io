@@ -4,7 +4,7 @@
 
    Colour: Off White over dark backgrounds, the dark sheet colour over light ones, eased like the header lines (tone.js, whose
    helpers read the colour under the pointer, pictures included). The green hero keeps the light cursor; the glass cells
-   (header, its menus, Download CV) are pale, so the cursor turns dark over them.
+   (header, its menus) are pale, so the cursor turns dark over them.
    Over links and buttons the diamond grows a little. Motion off (prefs.js): the diamond sits on the pointer, no easing.
    Touch, pen and devices without hover keep the system cursor. Load after tone.js; a new page only needs the script tag.
 

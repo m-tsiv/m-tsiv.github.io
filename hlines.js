@@ -5,7 +5,7 @@
    borders on the same pixel row are joined, and where they cover the frame from its left to its right edge, two 1px pieces
    in the same colour are drawn in the gutters, from the screen edge to the frame. They live in one layer (.hl-layer) in page
    coordinates, so they scroll with the page; recomputed only when the layout changes (resize, fonts, images, accordions).
-   The floating glass cells (.tone: header, Download CV) are not part of the frame and are skipped.
+   The floating glass cells (.tone: header) are not part of the frame and are skipped.
    Shared by index.html and the case pages. */
 (() => {
   const layer = document.createElement('div');

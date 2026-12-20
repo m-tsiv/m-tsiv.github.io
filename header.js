@@ -1,13 +1,13 @@
 /* The header's layout, shared by every page: script.js (main page) and case.js (case pages, Impressum, Datenschutz, 404) both
    call window.mtHeader.plan() and only apply the result. All cells are 40px tall and keep their size while the page scrolls.
 
-   One row: name | Work | What I offer | Contact | switches (EN | DE and Motion), every divider on a line of the hero grid. The nav
+   One row: name | Work | What I offer | Contact | switches (EN | DE and Animation), every divider on a line of the hero grid. The nav
    cells take a sixth of the grid each (24 columns: 8 | 4 | 4 | 4 | 4), the switches as much as a nav cell or more if they need it,
    the name the rest. Where the room runs out, in this order: the nav cells get narrower, the name and the labels shrink a little,
-   the Motion switch goes, and finally the header takes two rows: name | switches above, the three nav cells below (phones). */
+   the Animation switch goes, and finally the header takes two rows: name | switches above, the three nav cells below (phones). */
 (() => {
   const NAME = 9.5, PAD = 28, FULL = 28;   // "MYKYTA TSIVKUNOV" in Inter Tight Bold, −0.038em: its width ÷ its font size
-  const CTL_PAD = 26, CTL_GAP = 20;        // the switches' cell: 12px at the sides + borders; between EN | DE and Motion
+  const CTL_PAD = 26, CTL_GAP = 20;        // the switches' cell: 12px at the sides + borders; between EN | DE and Animation
   const nameFont = (w) => Math.min(FULL, Math.floor((w - PAD) / NAME * 10) / 10);
 
   // the labels' size for these cells: 16px, or just small enough for the most cramped one (down to 10px, with 10px at the sides, 3px if that is still too wide)

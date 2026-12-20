@@ -18,7 +18,7 @@ hlines.js             extends the horizontal grid lines to the edges of the scre
 header.js             widths of the header cells on every page, in whole grid columns (one row, two on phones)
 tone.js               line colour of the floating glass cells (header)
 cursor.js             the hero cursor (square + diamond) on every page, desktop only; its colour follows the background (after tone.js); also shown in the lightbox and in any modal
-prefs.js              EN | DE language and Motion on every page; adds the switches' cell itself to the header of the case studies, Impressum, Datenschutz and 404 (layout: header.js)
+prefs.js              EN | DE language and the Animation switch on every page; adds the switches' cell itself to the header of the case studies, Impressum, Datenschutz and 404 (layout: header.js)
 assets/img/           Raumfinder project previews and case study images
 ```
 

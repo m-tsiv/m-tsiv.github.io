@@ -18,7 +18,6 @@
     "Loading": "Lädt …",
     "Main": "Hauptnavigation",
     "Language": "Sprache",
-    "Motion": "Animation",
     "Work": "Projekte",
     "Web platform, PropTech": "Webplattform, PropTech",
     "Mobile app, PropTech": "Mobile App, PropTech",
@@ -343,7 +342,7 @@
     csNav.insertAdjacentHTML('beforeend', '<div class="hd-ctl cell glass g-frosted tone rise" style="--d: 360ms">' +
       '<div class="hd-lang" role="group" aria-label="Language"><button type="button" class="hd-btn" data-set-lang="en" lang="en" aria-pressed="true">EN</button>' +
       '<span class="hd-sep" aria-hidden="true">|</span><button type="button" class="hd-btn" data-set-lang="de" lang="de" aria-pressed="false">DE</button></div>' +
-      '<button type="button" class="hd-btn hd-motion" role="switch" aria-checked="true" data-motion><span>Motion</span><i class="hd-sw" aria-hidden="true"></i></button>' +
+      '<button type="button" class="hd-btn hd-motion" role="switch" aria-checked="true" data-motion><span>Animation</span><i class="hd-sw" aria-hidden="true"></i></button>' +
       '</div>');
   }
   const langBtns = Array.from(document.querySelectorAll('[data-set-lang]'));

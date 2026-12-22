@@ -369,12 +369,12 @@ header nav > div { min-width: 0; }
 .offer-img.is-open { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { html:not(.motion-on) .cell:has(> .acc-btn), html:not(.motion-on) .acc-title, html:not(.motion-on) .acc-body, html:not(.motion-on) .acc-in, html:not(.motion-on) .offer-img { transition: none; } }
 
-/* card images (all 2000 × 1650): full frame width and centred vertically in the markup (top: 50 %; margin-top: −41.25 %, half the
-   image's height as a share of the frame's width), so they sit right even where the parallax does not run; zoomed 13 %.
-   The images are taller than the 4:3 frame, so with the zoom the hidden part above and below is, per side, in % of the image's
-   height: (1.13 − 0.75 × 2000 / 1650) / 2 = 11.05 %; ±10.5 % stays inside that, so no edge ever shows. Hover zooms a little
-   further (+1.8 %), slowly and softly. */
-.card .art { scale: 1.13; --px-from: -10.5%; --px-to: 10.5%; transition: scale 1.4s cubic-bezier(0.25, 0.1, 0.25, 1); }
+/* card images (all about 5:4, 2200–2288px wide): full frame width and centred vertically in the markup (top: 50 %; margin-top: minus
+   half the image's height as a share of the frame's width, about −40 %), so they sit right even where the parallax does not run;
+   zoomed 13 %. The images are taller than the 4:3 frame, so with the zoom the hidden part above and below is, per side, in % of the
+   image's height: (1.13 − 0.75 × 2288 / 1824) / 2 = 9.46 % for the flattest one; ±9 % stays inside that, so no edge ever shows.
+   Hover zooms a little further (+1.8 %), slowly and softly. */
+.card .art { scale: 1.13; --px-from: -9%; --px-to: 9%; transition: scale 1.4s cubic-bezier(0.25, 0.1, 0.25, 1); }
 /* only the picture reacts (and links to the case); the text side does not, it has its own View Case button */
 .card-img { display: block; }
 .card-img:hover .art { scale: 1.15; }

@@ -325,7 +325,7 @@ html.no-motion .nf-wire { animation: none; }
 .cs-next-card > .cell:last-child { flex: 1 1 auto; margin-bottom: 0; }
 .cs-next-img { padding: 0; }
 .cs-next-img .px-frame { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
-.cs-next-img img { position: absolute; left: 0; top: 50%; margin-top: -41.25%; display: block; width: 100%; height: auto; }
+.cs-next-img img { position: absolute; left: 0; top: 50%; margin-top: -40%; display: block; width: 100%; height: auto; }
 /* hover (mouse) or keyboard focus: the picture zooms a little, as on the main page, and the text cell lightens with the title
    moving 4px, as the narrow key-decision screens do */
 .cs-next-card > .cs-text { transition: background-color 0.3s ease; }

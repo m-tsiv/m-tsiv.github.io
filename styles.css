@@ -323,16 +323,11 @@ header nav > div { min-width: 0; }
 .mg-ext-r { left: 100%; }
 .ht-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-/* the hero's text: side by side as before (the old gaps), but every line is centred in a row of the hero grid, so no row line
+/* the hero's text: plain text, side by side with a gap of about five spaces; every line is centred in a row of the hero grid, so no row line
    runs through the words; script.js (placeInfo) breaks the lines and places the items */
 .mg-copy { position: absolute; left: max(var(--gutter), calc((100% - 1800px) / 2 + var(--gutter))); text-align: left; white-space: nowrap;
   pointer-events: none; font-size: clamp(18px, 1.9vw, 26px); font-weight: 300; }
 .mg-copy > * { position: absolute; left: 0; top: 0; margin: 0; }
-.mg-copy > .mg-pill { font-size: clamp(18px, 1.85vw, 25px); font-weight: 400; padding: 6px 20px 8px; pointer-events: auto; }
-.mg-pill { border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)); border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 20px rgba(10, 50, 30, 0.15);
-  -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); transition: background 0.25s, transform 0.25s; }
-.mg-pill:hover { background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08)); transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) { html:not(.motion-on) .mg-blob { animation: none; } }
 .rise { animation: rise 1s cubic-bezier(0.19, 1, 0.22, 1) both; animation-delay: var(--d, 0ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -378,12 +373,13 @@ header nav > div { min-width: 0; }
 /* only the picture reacts (and links to the case); the text side does not, it has its own View Case button */
 .card-img { display: block; }
 .card-img:hover .art { scale: 1.15; }
-/* case tags: the same glass pills as Figma / Adobe CC on the hero (.mg-pill), as labels without hover */
 /* what the project is, in one sentence: the size of the section intros, but lighter (300), so the intro stays above it */
 .card-lead { margin: 4px 0 0; max-width: 24em; font-family: 'Sofia Sans', sans-serif; font-size: clamp(22px, 2.1vw, 30px); font-weight: 300; line-height: 1.2;
   letter-spacing: -0.005em; color: #F2F0EF; text-wrap: pretty; }
-.card-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0; }
-.card .card-tag { padding: 5px 12px 6px; font-size: 16px; font-weight: 400; line-height: 1.2; color: #F2F0EF; pointer-events: none; }
+/* case tags: plain text, a square between them like the nodes of the grid (5px, Off White, as the cells' corner squares) */
+.card-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0; font-size: 16px; font-weight: 400; line-height: 1.2; color: #F2F0EF; }
+.card-tag { display: flex; align-items: center; gap: 12px; }
+.card-tag + .card-tag::before { content: ""; flex: none; width: 5px; height: 5px; background-color: #F2F0EF; }
 /* View Case: pale green pill (the Contact colour) with the dark sheet colour for the text; on hover it turns Off White
    and the chevron steps right */
 .view-case { display: inline-flex; align-self: flex-start; align-items: center; gap: 12px; min-height: 48px; margin-top: 12px; padding: 0 24px 0 26px;

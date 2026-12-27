@@ -244,7 +244,7 @@ class Component extends DCLogic {
 
   // The hero's drifting background (styles.css, .mg-blob) moves 15 times a second instead of on every frame. The shapes drift only a
   // few pixels a second under a 70px blur, so it looks the same, but every step makes the browser blur the frosted glass above them
-  // (header, pills, the band under the header) again; 15 steps leave about a third of the graphics load. The CSS animations stay as they are;
+  // (header, the band under it) again; 15 steps leave about a third of the graphics load. The CSS animations stay as they are;
   // they are paused and moved on by hand, so Animation off, Reduce Motion and is-covered keep working. No script support: plain CSS.
   bgDrift() {
     const blobs = Array.from(this.heroEl.querySelectorAll('.mg-blob'));
@@ -515,30 +515,29 @@ class Component extends DCLogic {
     this.placeInfo();
   }
 
-  // The text at the bottom left of the hero: the items stand side by side with the gaps they always had (28px, the pills 12px apart
-  // on phones, about five spaces between place, date and full-time), and every line is centred in a row of the hero grid, so no
-  // row line runs through the words. Where a line is too long it breaks before the item that does not fit; the pills start a
-  // new line together when they do not all fit after the role. One free row stays below the block.
+  // The text at the bottom left of the hero: the items stand side by side with a gap of about five spaces, and every line is centred
+  // in a row of the hero grid, so no row line runs through the words. Where a line is too long it breaks before the item that does
+  // not fit; the tools start a new line together when they do not all fit after the role. One free row stays below the block.
   placeInfo() {
     const m = this.mg, c = m.c, cy = m.cy || c, info = this.infoEl;
     if (!info || !c || !m.W) return;
     const max = m.W - 2 * info.offsetLeft;                                 // the frame between the gutters
-    const el = {}, pills = [];
-    Array.from(info.children).forEach((e) => { if (e.dataset.info === 'pill') pills.push(e); else el[e.dataset.info] = e; });
-    const phone = m.W <= 760, w = (e) => e.offsetWidth;
-    const gap = 28, pillGap = phone ? 12 : 28, wordGap = Math.round(parseFloat(getComputedStyle(info).fontSize) * 1.25);
+    const el = {}, tools = [];
+    Array.from(info.children).forEach((e) => { if (e.dataset.info === 'tool') tools.push(e); else el[e.dataset.info] = e; });
+    const w = (e) => e.offsetWidth, gap = Math.round(parseFloat(getComputedStyle(info).fontSize) * 1.25);
     const lines = [];
     let line = null, x = 0;
-    const put = (e, g, fresh) => {
+    const put = (e, fresh) => {
+      let g = gap;
       if (!line || fresh || x + g + w(e) > max) { line = []; lines.push(line); x = 0; g = 0; }
       line.push([e, x + g]); x += g + w(e);
     };
-    put(el.role, 0, true);
-    const tools = pills.reduce((s, e) => s + w(e), 0) + pillGap * (pills.length - 1);
-    pills.forEach((e, i) => put(e, i ? pillGap : gap, !i && x + gap + tools > max));   // too long after the role: a line of their own
-    put(el.place, 0, true); put(el.date, wordGap); put(el.time, wordGap);
+    put(el.role, true);
+    const toolsW = tools.reduce((s, e) => s + gap + w(e), 0);
+    tools.forEach((e, i) => put(e, !i && x + toolsW > max));               // too long after the role: a line of their own
+    put(el.place, true); put(el.date); put(el.time);
     lines.forEach((row, r) => row.forEach(([e, left]) => {
-      e.style.left = left.toFixed(1) + 'px';                               // left/top: the pills' hover lift is a transform
+      e.style.left = left.toFixed(1) + 'px';
       e.style.top = (r * cy + (cy - e.offsetHeight) / 2).toFixed(2) + 'px';
     }));
     info.style.width = max.toFixed(1) + 'px';

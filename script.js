@@ -410,8 +410,12 @@ class Component extends DCLogic {
     }
     const st = S.stretch / 100;
     if (S.pattern === 'dots') {
+      // filled in batches of 100: in Chrome every stretched dot (ellipse) costs more the longer the path already is, so one path
+      // for all ~7000 dots took 57 ms a frame, batches take 2 ms and look the same
       ctx.beginPath();
+      let inPath = 0;
       for (const p of P) {
+        if (inPath++ === 100) { ctx.fill(); ctx.beginPath(); inPath = 1; }
         const v = Math.hypot(p.vx, p.vy);
         if (st > 0 && v > 20) {
           const e = Math.min(4, 1 + v * 0.004 * st), rot = Math.atan2(p.vy, p.vx);

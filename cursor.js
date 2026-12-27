@@ -113,7 +113,8 @@
 
   document.addEventListener('pointermove', (e) => {
     if (e.pointerType && e.pointerType !== 'mouse') { show = 0; root.classList.remove('mt-cur'); wake(); return; }
-    root.classList.add('mt-cur');
+    // only when it is missing: adding it again still counts as a class change and would wake tone.js on every mouse move
+    if (!root.classList.contains('mt-cur')) root.classList.add('mt-cur');
     if (!seen || !show) { r.x = e.clientX; r.y = e.clientY; }   // appears where the pointer is, no glide in from afar
     p.x = e.clientX; p.y = e.clientY; seen = true; show = 1;
     lastSample = -1e9;

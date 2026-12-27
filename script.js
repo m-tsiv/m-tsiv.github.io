@@ -180,6 +180,7 @@ class Component extends DCLogic {
     });
     this.onVis = () => { if (!document.hidden) { this.mgWake(); this.htWake(); } };
     document.addEventListener('visibilitychange', this.onVis);
+    this.bgDrift();
     // Hero → Selected Works: the hero is sticky; while Selected Works slides over it, the hero shrinks to 94% and darkens,
     // and the sheet's shadow grows (progress p: 0 at the top of the page → 1 once the hero is covered)
     this.innerEl = this.heroEl.querySelector('.mg-inner');
@@ -239,6 +240,25 @@ class Component extends DCLogic {
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(toHash);
       window.addEventListener('load', () => requestAnimationFrame(toHash), { once: true });
     }
+  }
+
+  // The hero's drifting background (styles.css, .mg-blob) moves 15 times a second instead of on every frame. The shapes drift only a
+  // few pixels a second under a 70px blur, so it looks the same, but every step makes the browser blur the frosted glass above them
+  // (header, pills, the band under the header) again; 15 steps leave about a third of the graphics load. The CSS animations stay as they are;
+  // they are paused and moved on by hand, so Animation off, Reduce Motion and is-covered keep working. No script support: plain CSS.
+  bgDrift() {
+    const blobs = Array.from(this.heroEl.querySelectorAll('.mg-blob'));
+    if (!blobs.length || !blobs[0].getAnimations) return;
+    let last = performance.now();
+    this.bgTimer = setInterval(() => {
+      const t = performance.now(), dt = Math.min(200, t - last); last = t;   // back from another tab: go on from where it stopped
+      if (document.hidden || this.covered || this.reduced) return;
+      for (const b of blobs) {
+        const a = b.getAnimations()[0]; if (!a) continue;
+        if (a.playState !== 'paused') a.pause();
+        a.currentTime = (a.currentTime || 0) + dt;
+      }
+    }, 1000 / 15);
   }
 
   componentDidUpdate(prev) {
@@ -451,6 +471,7 @@ class Component extends DCLogic {
     if (this.scrollRaf) cancelAnimationFrame(this.scrollRaf);
     if (this.htRaf) cancelAnimationFrame(this.htRaf);
     clearTimeout(this.htT);
+    clearInterval(this.bgTimer);
   }
 
   mgBuild() {

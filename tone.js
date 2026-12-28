@@ -11,7 +11,7 @@
   const LIGHT = [242, 240, 239];      // #F2F0EF, lines on dark backgrounds
   const SHADE = [19, 37, 34];         // the hero's darkening layer (.mg-shade)
   const STEP_X = 32, STEP_Y = 16;     // px between samples along horizontal / vertical edges (≈ 100 samples per pass)
-  const SAMPLE_MS = 40;               // sampling is the costly part (a hit test per point): at most 25 passes a second;
+  const SAMPLE_MS = 40;               // sampling is the costly part (a hit test per point): at most 25 passes a second, fewer on a slow computer;
                                       // the colours still ease every frame, so the lines move just as smoothly
   const LO = 0.15, HI = 0.25;         // background luminance: below LO → light lines, above HI → dark lines, blended between
   const TAU = 0.09;                   // s, time constant of the fade
@@ -35,11 +35,30 @@
   // the same way; their copy is taken again from the frame on screen every VIDEO_MS
   const VIDEO_MS = 120;
   const imgCache = new WeakMap();
+  // The copy of a picture is made in the background as soon as it has loaded: drawing it here would decode the full picture on the spot
+  // and hold up the page for a moment, just while a menu opens or the page scrolls. Until the copy is ready the picture counts as not
+  // there. Where the file cannot be fetched (page opened from disk) or read this way (SVG), it is drawn in imageAt, as videos are.
+  let copying = Promise.resolve();
+  function copy(img) {
+    const src = img.currentSrc, d = { src, px: null, N: 64, fit: getComputedStyle(img).objectFit, wait: true };
+    imgCache.set(img, d);
+    copying = copying.then(() => fetch(src, { cache: 'force-cache' })).then((r) => r.blob())
+      .then((b) => createImageBitmap(b, { resizeWidth: d.N, resizeHeight: d.N, resizeQuality: 'medium' }))
+      .then((bmp) => {
+        const cv = document.createElement('canvas'); cv.width = cv.height = d.N;
+        const cx = cv.getContext('2d', { willReadFrequently: true });
+        cx.drawImage(bmp, 0, 0); bmp.close();
+        d.px = cx.getImageData(0, 0, d.N, d.N).data;
+      }).catch(() => { d.draw = true; }).then(() => { d.wait = false; hits.clear(); kick(60); });
+  }
   function imageAt(img, x, y) {
     const video = img.tagName === 'VIDEO';
     if (video ? img.readyState < 2 : !img.complete || !img.naturalWidth) return null;
     let d = imgCache.get(img);
-    if (!d || d.src !== img.currentSrc || (video && performance.now() - d.at > VIDEO_MS)) {
+    if (!video && (!d || d.src !== img.currentSrc)) { copy(img); return null; }
+    if (d && d.wait) return null;
+    if (d && d.draw) d = null;
+    if (!d || d.src !== img.currentSrc || (video && performance.now() - d.at > VIDEO_MS)) {   // videos, and pictures copy() could not read
       d = { src: img.currentSrc, px: null, N: 64, fit: getComputedStyle(img).objectFit, at: performance.now(), cv: d && d.cv };
       try {
         const cv = d.cv || document.createElement('canvas'); d.cv = video ? cv : null;
@@ -66,31 +85,65 @@
   // cursor.js reads the colour of pictures under the pointer with the same sampler
   window.mtTone = { imageAt };
 
-  // luminance of whatever is painted at (x, y) behind the tone elements and the header
-  function lumAt(x, y, header) {
-    if (x < 0 || y < 0 || x >= window.innerWidth || y >= window.innerHeight) return 1;
+  // What is painted at (x, y) behind the tone elements and the header: an element and either its luminance or, for pictures and
+  // videos, img: true (the luminance is then read from the picture at each point), for the main page's hero hero: true (it darkens).
+  const PAPER = { el: null, L: 1 };
+  function painterAt(x, y, header) {
     for (const el of document.elementsFromPoint(x, y)) {
       if ((header && header.contains(el)) || el.closest('.tone')) continue;
       // the loading screen (loader.js) covers the page only for the first seconds: the lines follow the page under it, so they
       // are already right when it fades out (sampled under the dark loader, the hero header started with light lines in Chrome)
       if (el.closest('.loader')) continue;
       const forced = el.closest('[data-tone]');
-      if (forced) return forced.getAttribute('data-tone') === 'dark' ? 0 : 1;
-      if (el.tagName === 'IMG') { const c = imageAt(el, x, y); if (c) return luminance(c); continue; }
+      if (forced) return { el: forced, L: forced.getAttribute('data-tone') === 'dark' ? 0 : 1 };
+      if (el.tagName === 'IMG') { if (imageAt(el, x, y)) return { el, img: true }; continue; }
       if (el.tagName === 'CANVAS' || el.tagName === 'VIDEO') continue;
       // the hero's drifting background (blurred, half transparent blobs): the lines follow the hero's own colour and its darkening,
       // so they stay dark on the green hero instead of flickering to light over a dark blob
       if (el.closest('.mg-bg')) continue;
-      let c = bgOf(el);
-      if (!c) continue;
-      if (el.classList.contains('mg-hero')) {               // the sticky hero darkens while Selected Works covers it
-        const sh = el.querySelector('.mg-shade');
-        const a = sh ? parseFloat(sh.style.opacity) || 0 : 0;
-        if (a) c = mix(c, SHADE, a);
-      }
-      return luminance(c);
+      const c = bgOf(el);
+      if (c) return el.classList.contains('mg-hero') ? { el, hero: true } : { el, L: luminance(c) };
     }
-    return 1;
+    return PAPER;
+  }
+
+  // The hit test in painterAt is by far the most expensive step (opening a menu or a second of scrolling took thousands of them), so
+  // 1. results are kept for HIT_MS on a grid of 1 × HIT_PX over the page (exact across, because the case pictures
+  //    begin and end on the same grid lines as the header cells): neighbouring cells share their edges, and a cell that grows or a
+  //    menu that opens passes over the same background again. The hero stays in place while the page scrolls, so its results only count
+  //    at the same scroll position;
+  // 2. an edge is tested at every COARSE-th sample, and in between only where the two ends show different things (see edge()).
+  const HIT_PX = 4, HIT_MS = 400, COARSE = 3;
+  const hits = new Map();
+  function painter(x, y, header) {
+    if (x < 0 || y < 0 || x >= window.innerWidth || y >= window.innerHeight) return PAPER;
+    const sy = window.scrollY, now = performance.now();
+    const key = Math.round((y + sy) / HIT_PX) * 16384 + Math.round(x + window.scrollX);
+    const hit = hits.get(key);
+    if (hit && now - hit.at < HIT_MS && (!hit.p.hero || hit.sy === sy)) return hit.p;
+    const p = painterAt(x, y, header);
+    if (hits.size > 4000) hits.clear();
+    hits.set(key, { p, at: now, sy });
+    return p;
+  }
+  function heroLum(el) {                 // the sticky hero darkens while Selected Works covers it
+    const sh = el.querySelector('.mg-shade'), a = sh ? parseFloat(sh.style.opacity) || 0 : 0;
+    return luminance(mix(bgOf(el), SHADE, a));
+  }
+  function lumOf(p, x, y, header) {
+    let c = p.img && imageAt(p.el, x, y);
+    if (p.img && !c) { p = painterAt(x, y, header); c = p.img && imageAt(p.el, x, y); }   // just outside the picture, or a transparent part of it
+    return c ? luminance(c) : p.hero ? heroLum(p.el) : p.img ? 1 : p.L;
+  }
+  function edge(pts, header) {
+    const n = pts.length, ps = new Array(n);
+    for (let i = 0; ; i = Math.min(i + COARSE, n - 1)) { ps[i] = painter(pts[i][0], pts[i][1], header); if (i === n - 1) break; }
+    for (let a = 0; a < n - 1;) {
+      const b = Math.min(a + COARSE, n - 1), same = ps[a].el === ps[b].el;
+      for (let i = a + 1; i < b; i++) ps[i] = same ? ps[a] : painter(pts[i][0], pts[i][1], header);
+      a = b;
+    }
+    return soften(pts.map(([x, y], i) => darkness(lumOf(ps[i], x, y, header))));
   }
 
   // soften the samples the way the frosted glass softens the background (two passes of a 1-2-1 blur)
@@ -110,10 +163,9 @@
     const nx = Math.max(2, Math.round(r.width / STEP_X) + 1), ny = Math.max(2, Math.round(r.height / STEP_Y) + 1);
     const along = (n, a, b) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
     const xs = along(nx, r.left + 1, r.right - 1), ys = along(ny, r.top + 1, r.bottom - 1);
-    const edge = (pts) => soften(pts.map(([x, y]) => darkness(lumAt(x, y, header))));
     const tgt = {
-      top: edge(xs.map((x) => [x, r.top + 1])), bottom: edge(xs.map((x) => [x, r.bottom - 1])),
-      left: edge(ys.map((y) => [r.left + 1, y])), right: edge(ys.map((y) => [r.right - 1, y]))
+      top: edge(xs.map((x) => [x, r.top + 1]), header), bottom: edge(xs.map((x) => [x, r.bottom - 1]), header),
+      left: edge(ys.map((y) => [r.left + 1, y]), header), right: edge(ys.map((y) => [r.right - 1, y]), header)
     };
     const key = nx + 'x' + ny;
     const s = el._tone;
@@ -158,21 +210,22 @@
   }
 
   // sample while something moves (scroll, resize, header hover animations), then let the colours settle
-  let sampleUntil = 0, raf = 0, last = 0, lastSample = -1e9;
+  let sampleUntil = 0, raf = 0, last = 0, lastSample = -1e9, gap = SAMPLE_MS;
   function frame(t) {
     raf = 0;
     const dt = last ? Math.min(0.1, (t - last) / 1000) : 1 / 60; last = t;
     const k = 1 - Math.exp(-dt / TAU);
     const header = document.querySelector('header');
-    const sampling = t < sampleUntil && t - lastSample >= SAMPLE_MS;
+    const sampling = t < sampleUntil && t - lastSample >= gap;
     if (sampling) lastSample = t;
     let moving = false;
-    document.querySelectorAll('.tone').forEach((el) => {
-      const fresh = !el._tone;
-      if (sampling || fresh) sample(el, header);
-      if (!fresh) moving = ease(el, k) || moving;
-      render(el);
-    });
+    // first read everything, then write: a write between two hit tests would make the browser recalculate the page for each cell
+    const els = Array.from(document.querySelectorAll('.tone')), fresh = els.map((el) => !el._tone);
+    const t0 = performance.now();
+    els.forEach((el, i) => { if (sampling || fresh[i]) sample(el, header); });
+    // a slow computer samples less often, so sampling never takes more than about a tenth of the time
+    if (sampling) gap = Math.min(160, Math.max(SAMPLE_MS, (performance.now() - t0) * 10));
+    els.forEach((el, i) => { if (!fresh[i]) moving = ease(el, k) || moving; render(el); });
     if (t < sampleUntil || moving) raf = requestAnimationFrame(frame); else last = 0;
   }
   function kick(ms) {
@@ -181,14 +234,14 @@
   }
 
   window.addEventListener('scroll', () => kick(120), { passive: true, capture: true });
-  window.addEventListener('resize', () => { bgCache = new WeakMap(); kick(400); });
-  document.addEventListener('load', (e) => { if (e.target && e.target.tagName === 'IMG') kick(60); }, true);
+  window.addEventListener('resize', () => { bgCache = new WeakMap(); hits.clear(); kick(400); });
+  document.addEventListener('load', (e) => { if (e.target && e.target.tagName === 'IMG') { copy(e.target); hits.clear(); kick(60); } }, true);
   ['pointerover', 'pointerout', 'focusin', 'focusout', 'click'].forEach((ev) =>
     document.addEventListener(ev, (e) => { if (e.target.closest && e.target.closest('header, .tone')) kick(750); }, true));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => kick(400));
   window.addEventListener('load', () => kick(400));
   // once the loading screen is gone (loader.js removes html.is-loading), sample again
-  new MutationObserver(() => { if (!document.documentElement.classList.contains('is-loading')) kick(400); })
+  new MutationObserver(() => { if (!document.documentElement.classList.contains('is-loading')) { hits.clear(); kick(400); } })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   kick(400);
 })();

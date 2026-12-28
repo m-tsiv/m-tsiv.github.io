@@ -296,9 +296,9 @@ html.no-motion .nf-wire { animation: none; }
   letter-spacing: 0.4px; text-align: left; cursor: pointer; }
 .cs-flow-btn .acc-title { transition: font-size 0.55s cubic-bezier(0.4, 0, 0.2, 1), translate 0.3s ease; }
 /* hover: the layer's cell lights up a little and its title steps to the right, so the rows read as clickable */
-.cs-flow-item { transition: background-color 0.3s ease; }
+.cs-flow-item { background-color: var(--lit); transition: --lit 0.3s ease; }   /* --lit: styles.css, .cell */
 @media (hover: hover) and (pointer: fine) {
-  .cs-flow-item:has(.cs-flow-btn:hover) { background-color: rgba(242, 240, 239, 0.12); }
+  .cs-flow-item:has(.cs-flow-btn:hover) { --lit: rgba(242, 240, 239, 0.12); background-color: var(--lit); }
   .cs-flow-btn:hover .acc-title { translate: 4px 0; }
 }
 .cs-flow-sign { flex: none; width: 12px; text-align: center; font-size: 18px; font-weight: 400; }
@@ -351,17 +351,17 @@ html.no-motion .nf-wire { animation: none; }
 .cs-next-card[data-case="desk"] { --next-bg: #0F5A70; --next-on: #2F6F82; }
 .cs-next-card[data-case="app"] { --next-bg: #882F0F; --next-on: #974A2E; }
 .cs-next-card[data-case="landing"] { --next-bg: #C4B6A1; --next-on: #CABEAC; --next-text: #2C423F; }
-.cs-next-card > .cs-text { background-color: var(--next-bg); transition: background-color 0.3s ease; }
+.cs-next-card > .cs-text { --lit: var(--next-bg); background-color: var(--lit); transition: --lit 0.3s ease; }
 .cs-next-card[data-case="landing"] > .cs-text :is(h3, p) { color: var(--next-text); }
 .cs-next-card[data-case="app"] > .cs-text p { color: #F1D3C4; }
 .cs-next-card[data-case="desk"] > .cs-text p { color: #CAD9DD; }
 .cs-next-card h3 { transition: translate 0.3s ease; }
 @media (hover: hover) and (pointer: fine) {
   .cs-next-card:hover .art { scale: 1.15; }
-  .cs-next-card:hover > .cs-text { background-color: var(--next-on); }
+  .cs-next-card:hover > .cs-text { --lit: var(--next-on); }
   .cs-next-card:hover h3 { translate: 4px 0; }
 }
-.cs-next-card:focus-visible > .cs-text { background-color: var(--next-on); }
+.cs-next-card:focus-visible > .cs-text { --lit: var(--next-on); }
 .cs-next-card:focus-visible h3 { translate: 4px 0; }
 @media (prefers-reduced-motion: reduce) { html:not(.motion-on) .cs-next-card > .cs-text, html:not(.motion-on) .cs-next-card h3 { transition: none; } }
 .cs-kd { position: relative; display: flex; align-items: flex-start; }
@@ -378,7 +378,7 @@ html.no-motion .nf-wire { animation: none; }
 /* cursors: a narrow screen and its caption open it (pointer); the open screen zooms only once it has finished widening */
 .cs-kd.is-side .cs-kd-item:not(.is-on) .cs-zoom, .cs-kd.is-side .cs-kd-item:not(.is-on) .cs-kd-cap { cursor: pointer; }
 .cs-kd.is-side .cs-kd-item.is-on:not(.is-ready) .cs-zoom { cursor: default; }
-.cs-kd-cap { position: relative; margin: -1px 0 0; padding: 16px 20px 18px; transition: background-color 0.3s ease; }
+.cs-kd-cap { position: relative; margin: -1px 0 0; padding: 16px 20px 18px; background-color: var(--lit); transition: --lit 0.3s ease; }
 .cs-kd-title { margin: 0; overflow: hidden; white-space: nowrap; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700;
   line-height: 1.1; letter-spacing: -0.01em; color: var(--case-text); transition: translate 0.3s ease;
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.3em), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 1.3em), transparent); }
@@ -415,12 +415,12 @@ html.no-motion .nf-wire { animation: none; }
 /* pointing at a narrow screen (mouse only), or keyboard focus on it, looks the same */
 @media (hover: hover) and (pointer: fine) {
   .cs-kd.is-side .cs-kd-item:not(.is-on):hover .cs-kd-shade { background-color: rgba(var(--case-deep, 9, 34, 42), 0.04); box-shadow: inset 0 0 40px rgba(var(--case-deep, 9, 34, 42), 0.4); }
-  .cs-kd.is-side .cs-kd-item:not(.is-on):hover .cs-kd-cap { background-color: rgba(242, 240, 239, 0.12); }
+  .cs-kd.is-side .cs-kd-item:not(.is-on):hover .cs-kd-cap { --lit: rgba(242, 240, 239, 0.12); background-color: var(--lit); }
   .cs-kd.is-side .cs-kd-item:not(.is-on):hover .cs-kd-title { translate: 4px 0; }
   .cs-kd-zoom:hover { background-color: var(--case-text); color: var(--case-bg); }
 }
 .cs-kd.is-side .cs-kd-item:not(.is-on):has(.cs-kd-link:focus-visible) .cs-kd-shade { background-color: rgba(var(--case-deep, 9, 34, 42), 0.04); box-shadow: inset 0 0 40px rgba(var(--case-deep, 9, 34, 42), 0.4); }
-.cs-kd.is-side .cs-kd-item:not(.is-on):has(.cs-kd-link:focus-visible) .cs-kd-cap { background-color: rgba(242, 240, 239, 0.12); }
+.cs-kd.is-side .cs-kd-item:not(.is-on):has(.cs-kd-link:focus-visible) .cs-kd-cap { --lit: rgba(242, 240, 239, 0.12); background-color: var(--lit); }
 .cs-kd.is-side .cs-kd-item:not(.is-on):has(.cs-kd-link:focus-visible) .cs-kd-title { translate: 4px 0; }
 .cs-kd:not(.is-side) { flex-direction: column; align-items: stretch; }
 .cs-kd:not(.is-side) .cs-kd-item { margin: 0 0 -1px 0; }
@@ -442,7 +442,7 @@ html.no-motion .nf-wire { animation: none; }
    picture's height hides per side, so ±5 % never shows an edge */
 .cs-persona-img { padding: 0; }
 .cs-persona-img .px-frame { position: relative; height: 100%; min-height: 360px; overflow: hidden; }
-.cs-persona-img img { position: absolute; left: 0; top: -9.5%; display: block; width: 100%; height: 119%; object-fit: cover; object-position: 50% 40%; --px-from: -5%; --px-to: 5%; }
+.cs-persona-img img { position: absolute; left: 0; top: -9.5%; display: block; width: 100%; height: 119%; object-fit: cover; object-position: 64% 40%; --px-from: -5%; --px-to: 5%; }
 [data-cs-mode="2"] .cs-persona-img .px-frame { aspect-ratio: 1; min-height: 0; }
 /* a list in a text cell, with the round markers of the conclusions (.cs-concl) */
 .cs-dots { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; max-width: 30em; }

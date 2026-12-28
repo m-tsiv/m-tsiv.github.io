@@ -245,6 +245,10 @@ a:hover { color: #8A5226; }
 :focus-visible { outline: 2px solid var(--focus, currentColor); outline-offset: 3px; }
 
 @property --line { syntax: '<color>'; inherits: true; initial-value: #2C423F; }
+/* the light a clickable row or caption gets on hover. The transition runs on this registered colour, not on background-color itself:
+   Chrome hands background-color transitions to the compositor and, as they end, can paint one frame with the colour from before the
+   hover, which showed as a flash (seen on the Next cases captions) */
+@property --lit { syntax: '<color>'; inherits: false; initial-value: transparent; }
 .cell { position: relative; border: 1px solid var(--line); }
 .cell::before, .cell::after { content: ""; position: absolute; left: -3px; right: -3px; height: 5px; pointer-events: none; z-index: 2;
   background: linear-gradient(var(--line), var(--line)) left / 5px 5px no-repeat, linear-gradient(var(--line), var(--line)) right / 5px 5px no-repeat; }
@@ -338,7 +342,7 @@ header nav > div { min-width: 0; }
 .drop-in { min-height: 0; overflow: hidden; display: flex; flex-direction: column; margin: -4px; padding: 4px; }
 @keyframes drop { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html:not(.motion-on) .drop { animation-duration: 0s; } }
-.cell.cell-light:focus-within { background-color: rgba(242, 240, 239, 0.06); }
+.cell.cell-light:focus-within { --lit: rgba(242, 240, 239, 0.06); background-color: var(--lit); }
 
 /* What I offer: an accordion. The chosen discipline opens (its height grows, grid row 0fr → 1fr) while the previous one closes,
    both in one motion; the text fades in a little after the panel starts to open, and the open title grows slightly.
@@ -346,9 +350,9 @@ header nav > div { min-width: 0; }
 .acc-title { font-size: 18px; transition: font-size 0.55s cubic-bezier(0.4, 0, 0.2, 1), translate 0.3s ease; }
 /* hover, as on the case page's user flow layers (case.css, .cs-flow-btn): the discipline's cell lights up a little and its title
    steps to the right, so the rows read as clickable */
-.cell:has(> .acc-btn) { transition: background-color 0.3s ease; }
+.cell:has(> .acc-btn) { background-color: var(--lit); transition: --lit 0.3s ease; }
 @media (hover: hover) and (pointer: fine) {
-  .cell:has(> .acc-btn:hover) { background-color: rgba(242, 240, 239, 0.12); }
+  .cell:has(> .acc-btn:hover) { --lit: rgba(242, 240, 239, 0.12); background-color: var(--lit); }
   .acc-btn:hover .acc-title { translate: 4px 0; }
 }
 .acc-btn.is-open .acc-title { font-size: 22px; }

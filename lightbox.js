@@ -1,8 +1,8 @@
 /* Lightbox for case visuals (case.css, .lb).
    Markup hook: a.cs-zoom[data-lightbox] with href = full-size picture, data-w / data-h = its pixel size. Without script the
-   link simply opens the picture. With script it opens in a modal <dialog>: the picture fitted to the screen (never upscaled),
-   48px from the edges on desktop and 20px on phones (the page gutter; at least 38px at the sides, room for the squares), in
-   a frame with corner squares. The close square sits outside the picture, touching the frame's right line at the top.
+   link simply opens the picture. With script it opens in a modal <dialog>: the picture fitted to the screen (never upscaled)
+   in a frame with corner squares, the page gutter away from the top and bottom, with room at the sides for the controls
+   (SIDE). The cross stands beside the frame at the top, exactly halfway between the frame and the right screen edge.
    Closes on the cross, a click outside the picture or Esc; focus goes back to where it was opened from (the link, or a button
    that opened it through window.csLightbox.open(link), like the Key decisions zoom button).
 
@@ -10,9 +10,10 @@
    Motion off (prefs.js) it waits on its first frame with the player's controls, so the visitor chooses to play it.
 
    Galleries: links inside one [data-lb-group] element (a Key decisions subsection) page through each other. The lightbox then
-   shows an arrow square outside the middle of each side (also the arrow keys and a swipe on touch screens; the ends wrap
-   round), and under the picture a caption cell with the title and text of the link's own <figcaption> (its heading and
-   paragraphs) and the counter ("1 / 3") on the right of the title line. The picture shrinks to leave room for the caption. On closing,
+   shows an arrow beside the middle of each side, on the cross's line and mirrored on the left (also the arrow keys and a swipe
+   on touch screens; the ends wrap round), and a little below the picture a separate caption container with the title and text of the link's own <figcaption> (its heading and
+   paragraphs) and the counter ("1 / 3") on the right of the title line. The picture leaves room for the longest caption of the
+   gallery, so paging moves neither it nor the arrows; the container itself is as tall as its own text. On closing,
    the group gets an lb:close event with the picture shown last, so the page can show it too. */
 (() => {
   const links = Array.from(document.querySelectorAll('a[data-lightbox]'));
@@ -50,27 +51,46 @@
     if (fc) fc.querySelectorAll('p').forEach((p) => capText.appendChild(p.cloneNode(true)));
   }
 
-  // fit the picture into the screen minus the gutters and the caption. In a gallery the caption always takes the height of
-  // the longest one, so paging never resizes the picture. The caption's height depends on its width (the picture's), so
-  // measure until it settles.
+  // width kept free on each side of the picture for the cross and the arrows
+  const SIDE = () => (window.innerWidth > 1023 ? 96 : window.innerWidth > 760 ? 72 : 44);
+
+  // fit the frame into the screen minus the side spaces, the gutters and the caption. In a gallery the room for the caption is
+  // that of the longest one, so paging never resizes or moves the picture. The caption's height depends on its width (the
+  // frame's), so measure until it settles. On small screens a long caption would leave no room for the picture: there it gets
+  // at most a third of the height (phones: 42%) and its text scrolls inside the container (.is-long). Low windows (small
+  // laptops, phones held sideways) also keep less space above and below.
   function fit() {
-    const g = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || 48;
-    const gx = Math.max(g, 38);   // the 32px squares sit outside the picture, plus 6px to the screen edge
-    let capH = 0;
-    cap.style.minHeight = '';
-    for (let pass = 0; pass < 5; pass += 1) {
-      const s = Math.min((window.innerWidth - 2 * gx) / w, (window.innerHeight - 2 * g - capH) / h, 1);
-      media.style.width = Math.floor(w * s) + 'px';
-      media.style.height = Math.floor(h * s) + 'px';
-      box.style.width = Math.floor(w * s) + 'px';   // the caption takes the picture's width
+    const page = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || 48;
+    const g = window.innerHeight < 760 ? Math.min(page, 24) : page;
+    const phone = window.innerWidth <= 760 || window.innerHeight < 560;
+    const limit = Math.floor((window.innerHeight - 2 * g) * (phone ? 0.42 : 0.34));
+    const gap = parseFloat(getComputedStyle(box).rowGap) || 0, line = 2;   // line: the frame's border, left + right
+    let below = 0;   // the gap and the longest caption
+    cap.classList.remove('is-long');
+    capText.style.maxHeight = '';
+    capText.removeAttribute('tabindex');
+    for (let pass = 0; pass < 6; pass += 1) {
+      const s = Math.min((window.innerWidth - 2 * SIDE() - line) / w, (window.innerHeight - 2 * g - line - below) / h, 1);
+      const mw = Math.floor(w * s), mh = Math.floor(h * s);
+      media.style.width = mw + 'px';
+      media.style.height = mh + 'px';
+      box.style.width = (mw + line) + 'px';   // the frame and the caption share this width
+      box.style.height = (mh + line + below) + 'px';
+      dlg.style.setProperty('--lb-side', (window.innerWidth - mw - line) / 2 + 'px');
       if (cap.hidden) break;
       let tallest = 0;
       list.forEach((l) => { fillCap(l); tallest = Math.max(tallest, cap.offsetHeight); });
       fillCap(list[at]);
-      if (tallest - 1 <= capH) break;
-      capH = tallest - 1;
+      tallest = Math.min(tallest, limit);
+      if (gap + tallest <= below) break;
+      below = gap + tallest;
     }
-    if (!cap.hidden) cap.style.minHeight = (capH + 1) + 'px';
+    if (!cap.hidden && cap.offsetHeight > limit) {
+      capText.style.maxHeight = (limit - (cap.offsetHeight - capText.offsetHeight)) + 'px';
+      capText.tabIndex = 0;   // arrow keys can scroll it
+      capText.scrollTop = 0;
+      cap.classList.add('is-long');
+    }
   }
 
   function show(i) {
@@ -155,7 +175,7 @@
     x0 = null;
     if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));
   });
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target === box) close(); });
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
   window.addEventListener('resize', () => { if (dlg.open) fit(); });
   window.csLightbox = { open };

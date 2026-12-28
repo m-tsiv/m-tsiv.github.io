@@ -461,8 +461,8 @@ html.lay-still header nav, html.lay-still header nav * { transition: none !impor
    colour and size set by the script. html.mt-cur hides the system cursor while it runs */
 .mt-cursor { position: fixed; left: 0; top: 0; z-index: 2147483600; pointer-events: none; opacity: 0; color: #EEF7F0; }
 .mt-cursor i { position: absolute; left: 0; top: 0; opacity: 0.9; will-change: transform; }
-.mt-cur-dot { width: 5px; height: 5px; background-color: currentColor; }
-.mt-cur-ring { width: 30px; height: 30px; box-sizing: border-box; border: 1.5px solid currentColor; }
+.mt-cur-dot { width: 5px; height: 5px; background-color: currentColor; box-shadow: 0 0 3px 0.5px var(--cur-edge, transparent); }
+.mt-cur-ring { width: 30px; height: 30px; box-sizing: border-box; border: 1.5px solid currentColor; box-shadow: 0 0 3px 0.5px var(--cur-edge, transparent), inset 0 0 3px 0.5px var(--cur-edge, transparent); }
 html.mt-cur, html.mt-cur * { cursor: none !important; }
 
 /* Header, every page (index.html; case.css, .cs-nav): all cells 40px tall, widths from header.js.

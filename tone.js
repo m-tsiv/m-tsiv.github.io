@@ -31,15 +31,19 @@
     return v;
   }
 
-  // images: a 64×64 copy of the picture, mapped through object-fit, so the colour under each point is the real one
+  // images: a 64×64 copy of the picture, mapped through object-fit, so the colour under each point is the real one. Videos work
+  // the same way; their copy is taken again from the frame on screen every VIDEO_MS
+  const VIDEO_MS = 120;
   const imgCache = new WeakMap();
   function imageAt(img, x, y) {
-    if (!img.complete || !img.naturalWidth) return null;
+    const video = img.tagName === 'VIDEO';
+    if (video ? img.readyState < 2 : !img.complete || !img.naturalWidth) return null;
     let d = imgCache.get(img);
-    if (!d || d.src !== img.currentSrc) {
-      d = { src: img.currentSrc, px: null, N: 64, fit: getComputedStyle(img).objectFit };
+    if (!d || d.src !== img.currentSrc || (video && performance.now() - d.at > VIDEO_MS)) {
+      d = { src: img.currentSrc, px: null, N: 64, fit: getComputedStyle(img).objectFit, at: performance.now(), cv: d && d.cv };
       try {
-        const cv = document.createElement('canvas'); cv.width = cv.height = d.N;
+        const cv = d.cv || document.createElement('canvas'); d.cv = video ? cv : null;
+        if (cv.width !== d.N || cv.height !== d.N) cv.width = cv.height = d.N;
         const cx = cv.getContext('2d', { willReadFrequently: true });
         cx.drawImage(img, 0, 0, d.N, d.N);
         d.px = cx.getImageData(0, 0, d.N, d.N).data;
@@ -47,7 +51,7 @@
       imgCache.set(img, d);
     }
     if (!d.px) return null;
-    const r = img.getBoundingClientRect(), nw = img.naturalWidth, nh = img.naturalHeight;
+    const r = img.getBoundingClientRect(), nw = video ? img.videoWidth : img.naturalWidth, nh = video ? img.videoHeight : img.naturalHeight;
     let dw = r.width, dh = r.height;
     if (d.fit === 'cover' || d.fit === 'contain') {
       const s = (d.fit === 'cover' ? Math.max : Math.min)(r.width / nw, r.height / nh);

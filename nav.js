@@ -29,7 +29,7 @@
   const MENUS = {
     work: [
       entry('raumfinder-desk.html', 'Raumfinder Desk', 'Web platform, PropTech'),
-      entry('index.html#work', 'Raumfinder App', 'Mobile app, PropTech'),
+      entry('raumfinder-app.html', 'Raumfinder App', 'Mobile app, PropTech'),
       entry('index.html#work', 'Raumfinder Landing Page', 'Landing page, PropTech')
     ],
     // ?offer= opens that service on the main page's What I offer (script.js)

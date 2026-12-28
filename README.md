@@ -11,6 +11,8 @@ script.js             1. SETTINGS — settings (glass, the particle headline)
                       2. a small runtime that connects the markup and the logic
                       3. page logic: header, magnet grid, particles, line colour, grid layout
 raumfinder-desk.html  the Raumfinder Desk case study page (case.css, case.js — grid layout)
+raumfinder-app.html   the Raumfinder App case study page, on the same shell; its colours and own blocks: case.css, .cs-app
+sitemap.xml           pages for search engines (linked in robots.txt); a new case page gets a line here
 lightbox.js           lightbox for the case study images
 parallax.js           image parallax for browsers without scroll-driven animations
 focus.js              focus ring colour following the accessibility-focus-color rule (loaded on every page)
@@ -66,6 +68,7 @@ The ring colour is taken from the background the element sits on, in HSL: the sa
 | Background | Background HSL | Ring |
 |---|---|---|
 | Raumfinder Desk case study page, `#0F5A70` | 194 76 25 | 194 76 55 |
+| Raumfinder App case study page, `#882F0F` | 16 80 30 | 16 80 60 |
 | Selected Works and What I offer, `#2C423F` | 172 20 22 | 172 20 52 |
 | Contact and the main page footer, `#DCE5DF` | 140 15 88 | 140 15 58 (88 + 30 > 100, so − 30) |
 

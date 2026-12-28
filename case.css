@@ -6,6 +6,18 @@
   min-height: 100%; position: relative; background-color: var(--case-bg); color: var(--case-text);
   font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.35; }
 body:has(.cs-page) { background-color: #0F5A70; }
+/* Raumfinder App case (raumfinder-app.html): burned orange from the app's own palette (#882F0F), its darker shades for the table
+   header, the key-decision shadows and the lightbox, which sits outside .cs-page and so gets its colours here */
+.cs-page.cs-app { --case-bg: #882F0F; --case-text: #F2F0EF; --case-muted: #F1D3C4; --case-deep: 45, 14, 3; }
+body:has(.cs-app) { background-color: #882F0F; }
+.cs-app .cs-hyp th { background-color: #7A2A0E; }
+.cs-app .cs-kd-frame { background-color: #882F0F; }
+.cs-app .cs-intro h1 img { width: clamp(188px, 24.5vw, 433px); }   /* the logo without a second word: as tall as the Desk one */
+body:has(.cs-app) .lb::backdrop { background-color: rgba(45, 14, 3, 0.88); }
+body:has(.cs-app) .lb-frame { background-color: rgba(45, 14, 3, 0.6); }
+body:has(.cs-app) .lb-cap { background-color: #882F0F; }
+body:has(.cs-app) .lb-cap-text p { color: #F1D3C4; }
+@media (hover: hover) and (pointer: fine) { body:has(.cs-app) :is(.lb-close, .lb-nav):hover { background-color: #F2F0EF; color: #882F0F; } }
 /* legal pages (Impressum, Datenschutz): the light palette of the main page's Contact block and footer instead of the case
    colours: light green-grey page, dark lines and text (the header and the focus ring adapt by themselves: tone.js, focus.js) */
 .cs-page.cs-light { --case-bg: #DCE5DF; --case-text: #2C423F; --case-muted: #3A504C; }
@@ -130,12 +142,11 @@ body:has(.cs-light) { background-color: #DCE5DF; }
 .cs-zoom:focus-visible { outline: none; }
 .cs-zoom:focus-visible::after { content: ""; position: absolute; inset: 6px; z-index: 3; border: 2px solid var(--focus, currentColor); pointer-events: none; }
 
-/* lightbox: dimmed, blurred page; the picture in a frame of its own size with the site's corner squares (.cell), and a
-   close square with a cross outside the picture, touching the frame's right line at the top. Opens and closes with a short fade and scale (lightbox.js).
-   Gallery (links in one [data-lb-group], .is-gallery): an arrow square outside in the middle of each side, touching the
-   frame lines from outside (offsets count from inside the frame's 1px border, hence the + 1px), and a caption cell under the
-   picture (title and text of the screen shown, the counter "1 / 3" on the right of the title line), sharing the picture's
-   bottom line. */
+/* lightbox: dimmed, blurred page with two containers in one column: the picture in a frame with the site's corner squares (.cell)
+   and, a little below it, the caption in its own frame, as tall as its text (galleries only: links in one [data-lb-group],
+   .is-gallery). The controls are plain icons in the space beside the picture, on one vertical line exactly halfway between the
+   frame and the screen edge (--lb-side = the width of that space, set by lightbox.js): the cross at the top, the arrow to the next
+   picture at the middle of the frame, the arrow back mirrored on the left. Opens and closes with a short fade and scale. */
 html.lb-lock { overflow: hidden; }
 .lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
   background: transparent; display: flex; align-items: center; justify-content: center; overflow: hidden; outline: none; }
@@ -143,34 +154,41 @@ html.lb-lock { overflow: hidden; }
 .lb::backdrop { background-color: rgba(9, 34, 42, 0.86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   opacity: 0; transition: opacity 0.3s ease; }
 .lb.is-in::backdrop { opacity: 1; }
-.lb-box { display: flex; flex-direction: column; opacity: 0; transform: scale(0.97);
+.lb-box { display: flex; flex-direction: column; gap: var(--lb-gap); opacity: 0; transform: scale(0.97);
   transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
 .lb.is-in .lb-box { opacity: 1; transform: none; }
+.lb-frame, .lb-cap { flex: none; }
 .lb-frame { margin: 0; padding: 0; line-height: 0; background-color: rgba(9, 34, 42, 0.6); }
 .lb-frame img, .lb-frame video { display: block; }
 .lb-frame [hidden] { display: none; }
-.lb-close, .lb-nav { position: absolute; z-index: 3; height: 32px; padding: 0; display: grid; place-items: center;
-  border: 1px solid #F2F0EF; background-color: #0F5A70; color: #F2F0EF; }
-.lb-close, .lb-nav { width: 32px; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease; }
-.lb-close { top: -1px; left: calc(100% + 1px); }
-.lb-close svg, .lb-nav svg { display: block; }
+.lb { --lb-btn: 56px; --lb-gap: 16px; }
+.lb-close, .lb-nav { position: absolute; z-index: 3; width: var(--lb-btn); height: var(--lb-btn); padding: 0; display: grid; place-items: center;
+  border: 0; background-color: transparent; color: #F2F0EF; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease; }
+/* offsets count from inside the frame's 1px border, hence the + 1px */
+.lb-close, .lb-next { left: calc(100% + 1px + (var(--lb-side, 96px) - var(--lb-btn)) / 2); }
+.lb-prev { right: calc(100% + 1px + (var(--lb-side, 96px) - var(--lb-btn)) / 2); }
+.lb-close { top: -1px; }
+.lb-nav { top: calc(50% - var(--lb-btn) / 2); }
+.lb-close svg, .lb-nav svg { display: block; width: 24px; height: 24px; }
 /* counter: plain medium-weight text on the right of the caption's title line */
 .lb-cap-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .lb-count { flex: none; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.1; letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums; white-space: nowrap; color: #F2F0EF; }
-.lb-nav { top: calc(50% - 24px); height: 48px; }
-.lb-prev { right: calc(100% + 1px); }
-.lb-next { left: calc(100% + 1px); }
 .lb:not(.is-gallery) .lb-nav { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .lb-close:hover, .lb-nav:hover { background-color: #F2F0EF; color: #0F5A70; }
 }
-.lb-cap { margin: -1px 0 0; padding: 16px 20px 18px; background-color: #0F5A70; color: #F2F0EF;
+.lb-cap { margin: 0; padding: 16px 20px 18px; background-color: #0F5A70; color: #F2F0EF;
   font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; }
 .lb-cap[hidden] { display: none; }
 .lb-cap-title { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+/* small screens, long text: it scrolls inside the container and fades out at the bottom edge (lightbox.js sets the height) */
+.lb-cap.is-long .lb-cap-text { overflow-y: auto; overscroll-behavior: contain; padding-bottom: 20px;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent); mask-image: linear-gradient(#000 calc(100% - 24px), transparent); }
 .lb-cap-text p { margin: 0; padding-top: 10px; font-size: 16px; line-height: 1.55; letter-spacing: 0.2px; color: #CAD9DD; }
 @media (max-width: 760px) {
+  .lb { --lb-btn: 40px; --lb-gap: 12px; }
+  .lb-close svg, .lb-nav svg { width: 20px; height: 20px; }
   .lb-count { font-size: 16px; }
   .lb-cap { padding: 14px 16px 16px; }
   .lb-cap-title { font-size: 19px; }
@@ -318,7 +336,8 @@ html.no-motion .nf-wire { animation: none; }
 .cs-concl li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background-color: currentColor; }
 .cs-concl p { margin-top: 20px; max-width: 46em; line-height: 1.35; color: var(--case-text); }
 /* 17. next cases: each card is one link holding two cells, the picture (4:3 frame, the main page Work card motion: .card .art in
-   styles.css) and the name with a sentence (.cs-text). The cells overlap by 1px as everywhere on the grid. */
+   styles.css) and the name with a sentence (.cs-text) in the colour of the case it leads to (data-case: its page background; the
+   Landing Page: the beige of its cover, with dark text). The cells overlap by 1px as everywhere on the grid. */
 .cs-next { margin: 0 0 -1px 0; }
 .cs-next-card { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
 .cs-next-card > .cell { margin: 0 0 -1px 0; }
@@ -328,14 +347,21 @@ html.no-motion .nf-wire { animation: none; }
 .cs-next-img img { position: absolute; left: 0; top: 50%; margin-top: -40%; display: block; width: 100%; height: auto; }
 /* hover (mouse) or keyboard focus: the picture zooms a little, as on the main page, and the text cell lightens with the title
    moving 4px, as the narrow key-decision screens do */
-.cs-next-card > .cs-text { transition: background-color 0.3s ease; }
+.cs-next-card { --next-bg: transparent; --next-on: rgba(242, 240, 239, 0.12); }   /* --next-on: hover, 14 % Off White mixed in (plain colours: cursor.js reads them) */
+.cs-next-card[data-case="desk"] { --next-bg: #0F5A70; --next-on: #2F6F82; }
+.cs-next-card[data-case="app"] { --next-bg: #882F0F; --next-on: #974A2E; }
+.cs-next-card[data-case="landing"] { --next-bg: #C4B6A1; --next-on: #CABEAC; --next-text: #2C423F; }
+.cs-next-card > .cs-text { background-color: var(--next-bg); transition: background-color 0.3s ease; }
+.cs-next-card[data-case="landing"] > .cs-text :is(h3, p) { color: var(--next-text); }
+.cs-next-card[data-case="app"] > .cs-text p { color: #F1D3C4; }
+.cs-next-card[data-case="desk"] > .cs-text p { color: #CAD9DD; }
 .cs-next-card h3 { transition: translate 0.3s ease; }
 @media (hover: hover) and (pointer: fine) {
   .cs-next-card:hover .art { scale: 1.15; }
-  .cs-next-card:hover > .cs-text { background-color: rgba(242, 240, 239, 0.12); }
+  .cs-next-card:hover > .cs-text { background-color: var(--next-on); }
   .cs-next-card:hover h3 { translate: 4px 0; }
 }
-.cs-next-card:focus-visible > .cs-text { background-color: rgba(242, 240, 239, 0.12); }
+.cs-next-card:focus-visible > .cs-text { background-color: var(--next-on); }
 .cs-next-card:focus-visible h3 { translate: 4px 0; }
 @media (prefers-reduced-motion: reduce) { html:not(.motion-on) .cs-next-card > .cs-text, html:not(.motion-on) .cs-next-card h3 { transition: none; } }
 .cs-kd { position: relative; display: flex; align-items: flex-start; }
@@ -345,10 +371,10 @@ html.no-motion .nf-wire { animation: none; }
 .cs-kd-frame { position: relative; height: var(--kd-h, 400px); overflow: hidden; background-color: #0F5A70; }
 .cs-kd-frame img, .cs-kd-frame video { position: absolute; left: 0; top: -7%; display: block; width: 100%; height: 114%; object-fit: cover;
   object-position: var(--kd-x, 50%) 50%; --px-from: -3%; --px-to: 3%; }
-.cs-kd-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background-color: rgba(9, 34, 42, 0);
-  box-shadow: inset 0 0 28px rgba(9, 34, 42, 0.3); transition: box-shadow 0.4s ease, background-color 0.4s ease; }
-.cs-kd.is-side .cs-kd-item:not(.is-on) .cs-kd-shade { background-color: rgba(9, 34, 42, 0.12); box-shadow: inset 0 0 60px rgba(9, 34, 42, 0.6); }
-.cs-kd.is-side .cs-kd-item.is-on .cs-kd-shade { box-shadow: inset 0 0 28px rgba(9, 34, 42, 0); }
+.cs-kd-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background-color: rgba(var(--case-deep, 9, 34, 42), 0);
+  box-shadow: inset 0 0 28px rgba(var(--case-deep, 9, 34, 42), 0.3); transition: box-shadow 0.4s ease, background-color 0.4s ease; }
+.cs-kd.is-side .cs-kd-item:not(.is-on) .cs-kd-shade { background-color: rgba(var(--case-deep, 9, 34, 42), 0.12); box-shadow: inset 0 0 60px rgba(var(--case-deep, 9, 34, 42), 0.6); }
+.cs-kd.is-side .cs-kd-item.is-on .cs-kd-shade { box-shadow: inset 0 0 28px rgba(var(--case-deep, 9, 34, 42), 0); }
 /* cursors: a narrow screen and its caption open it (pointer); the open screen zooms only once it has finished widening */
 .cs-kd.is-side .cs-kd-item:not(.is-on) .cs-zoom, .cs-kd.is-side .cs-kd-item:not(.is-on) .cs-kd-cap { cursor: pointer; }
 .cs-kd.is-side .cs-kd-item.is-on:not(.is-ready) .cs-zoom { cursor: default; }
@@ -388,12 +414,12 @@ html.no-motion .nf-wire { animation: none; }
   transition: opacity 0.35s ease 0.1s, -webkit-mask-size 0.35s ease, mask-size 0.35s ease; }
 /* pointing at a narrow screen (mouse only), or keyboard focus on it, looks the same */
 @media (hover: hover) and (pointer: fine) {
-  .cs-kd.is-side .cs-kd-item:not(.is-on):hover .cs-kd-shade { background-color: rgba(9, 34, 42, 0.04); box-shadow: inset 0 0 40px rgba(9, 34, 42, 0.4); }
+  .cs-kd.is-side .cs-kd-item:not(.is-on):hover .cs-kd-shade { background-color: rgba(var(--case-deep, 9, 34, 42), 0.04); box-shadow: inset 0 0 40px rgba(var(--case-deep, 9, 34, 42), 0.4); }
   .cs-kd.is-side .cs-kd-item:not(.is-on):hover .cs-kd-cap { background-color: rgba(242, 240, 239, 0.12); }
   .cs-kd.is-side .cs-kd-item:not(.is-on):hover .cs-kd-title { translate: 4px 0; }
   .cs-kd-zoom:hover { background-color: var(--case-text); color: var(--case-bg); }
 }
-.cs-kd.is-side .cs-kd-item:not(.is-on):has(.cs-kd-link:focus-visible) .cs-kd-shade { background-color: rgba(9, 34, 42, 0.04); box-shadow: inset 0 0 40px rgba(9, 34, 42, 0.4); }
+.cs-kd.is-side .cs-kd-item:not(.is-on):has(.cs-kd-link:focus-visible) .cs-kd-shade { background-color: rgba(var(--case-deep, 9, 34, 42), 0.04); box-shadow: inset 0 0 40px rgba(var(--case-deep, 9, 34, 42), 0.4); }
 .cs-kd.is-side .cs-kd-item:not(.is-on):has(.cs-kd-link:focus-visible) .cs-kd-cap { background-color: rgba(242, 240, 239, 0.12); }
 .cs-kd.is-side .cs-kd-item:not(.is-on):has(.cs-kd-link:focus-visible) .cs-kd-title { translate: 4px 0; }
 .cs-kd:not(.is-side) { flex-direction: column; align-items: stretch; }
@@ -403,3 +429,65 @@ html.no-motion .nf-wire { animation: none; }
 .cs-kd:not(.is-side) .cs-kd-body { grid-template-rows: 1fr; }
 .cs-kd:not(.is-side) .cs-kd-in { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { html:not(.motion-on) .cs-kd-item, html:not(.motion-on) .cs-kd-shade, html:not(.motion-on) .cs-kd-cap, html:not(.motion-on) .cs-kd-title, html:not(.motion-on) .cs-kd-zoom, html:not(.motion-on) .cs-kd-body, html:not(.motion-on) .cs-kd-in, html:not(.motion-on) .cs-kd-item.is-on .cs-kd-in { transition: none; } }
+
+/* ---------- Raumfinder App case (raumfinder-app.html) ---------- */
+
+/* rows between sections share their bottom line with the next cell, as every cell on the grid */
+.cs-app main > .cs-wrap > .cs-row { margin-bottom: -1px; }
+
+/* 5. a sub-heading right under a section's lead: less air above it */
+.cs-subhead.cs-subhead-tight { padding-top: 24px; }
+
+/* 6. persona: the photo fills its cell (at least a square on phones), with a small parallax as every case picture: 8 % of the
+   picture's height hides per side, so ±5 % never shows an edge */
+.cs-persona-img { padding: 0; }
+.cs-persona-img .px-frame { position: relative; height: 100%; min-height: 360px; overflow: hidden; }
+.cs-persona-img img { position: absolute; left: 0; top: -9.5%; display: block; width: 100%; height: 119%; object-fit: cover; object-position: 50% 40%; --px-from: -5%; --px-to: 5%; }
+[data-cs-mode="2"] .cs-persona-img .px-frame { aspect-ratio: 1; min-height: 0; }
+/* a list in a text cell, with the round markers of the conclusions (.cs-concl) */
+.cs-dots { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; max-width: 30em; }
+.cs-dots li { position: relative; padding-left: 21px; font-size: 16px; line-height: 1.45; letter-spacing: 0.2px; color: var(--case-muted); text-wrap: pretty; }
+.cs-dots li::before { content: ""; position: absolute; left: 0; top: 0.725em; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background-color: currentColor; }
+
+/* 7. customer journey: the mood over eight steps. The curve is stretched to the cell (the stroke keeps its weight), the numbered
+   points are HTML at the same percentages, and the steps under it are eight equal columns, so each one stands under its point.
+   Tablets (two columns) and phones (one): the steps are a numbered list under the curve. The waiting point is the light one. */
+.cs-journey { margin: 0 0 -1px 0; padding: 24px 0 28px; }
+.cs-journey-chart { position: relative; height: clamp(180px, 20vw, 320px); }
+.cs-journey-chart svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.cs-journey-chart path { fill: none; stroke: var(--case-text); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.cs-journey-chart .cs-journey-mid { stroke-width: 1px; stroke-dasharray: 2 8; opacity: 0.55; }
+.cs-journey-dot { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; box-sizing: border-box; display: grid; place-items: center; border: 2px solid var(--case-text); border-radius: 50%;
+  background-color: var(--case-bg); font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; line-height: 1; color: var(--case-text); }
+.cs-journey-dot.is-low { width: 44px; height: 44px; margin: -22px 0 0 -22px; background-color: var(--case-text); font-size: 20px; color: var(--case-bg); }
+.cs-journey-steps { margin: 20px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.cs-journey-steps li { padding: 0 4px; display: flex; flex-direction: column; gap: 6px; text-align: center; overflow-wrap: break-word; }
+.cs-journey-steps b { font-size: clamp(14px, 1.15vw, 16px); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.cs-journey-steps span { font-size: 14px; line-height: 1.3; letter-spacing: 0.2px; color: var(--case-muted); }
+[data-cs-mode="2"] .cs-journey-dot { width: 26px; height: 26px; margin: -13px 0 0 -13px; font-size: 14px; }
+[data-cs-mode="2"] .cs-journey-dot.is-low { width: 34px; height: 34px; margin: -17px 0 0 -17px; font-size: 17px; }
+[data-cs-mode="1"] .cs-journey-steps { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: 48px; padding: 0 20px; counter-reset: step; }
+[data-cs-mode="2"] .cs-journey-steps { display: block; padding: 0 20px; counter-reset: step; }
+:is([data-cs-mode="1"], [data-cs-mode="2"]) .cs-journey-steps li { padding: 0; display: flex; flex-direction: row; align-items: baseline; gap: 10px; text-align: left; line-height: 1.9; counter-increment: step; }
+:is([data-cs-mode="1"], [data-cs-mode="2"]) .cs-journey-steps li::before { content: counter(step); flex: none; width: 14px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+:is([data-cs-mode="1"], [data-cs-mode="2"]) .cs-journey-steps span { margin-left: auto; text-align: right; }
+
+/* 8. priorities: one cell per quadrant of the matrix; the features are plain text with the grid's square between them, as the
+   tags on the main page cards (.card-tag). The two high-value cells are a little lighter. */
+.cs-quad { gap: 6px; }
+.cs-quad.is-high { background-color: rgba(242, 240, 239, 0.08); }
+/* every feature has the square before it; the list starts 17px further left and clips there, so no line begins with one */
+.cs-feats { margin: 14px 0 0 -17px; clip-path: inset(0 0 0 12px); padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: var(--case-text); }
+.cs-feats li { display: flex; align-items: center; gap: 12px; }
+.cs-feats li::before { content: ""; flex: none; width: 5px; height: 5px; background-color: var(--case-text); }
+/* Key decisions, one row: the pictures have details enlarged beside the phone. A narrow screen shows only the phone, or slices of
+   those details would look like handles to drag. This layer is the pictures' own background (same size, same parallax: .px) with a
+   soft opening for the phone; it covers the details and fades away while the screen opens. Lengths are pixels of the picture
+   (1498 × 1050, drawn 1.14 × the frame's height). */
+.cs-kd-plain { display: none; }
+.cs-kd.is-side .cs-kd-plain { --u: calc(var(--kd-h, 400px) * 1.14 / 1050); display: block; position: absolute; left: 0; top: -7%; width: 100%; height: 114%; --px-from: -3%; --px-to: 3%;
+  background: url("assets/img/raumfinder-app-kd-bg.webp?v=20261228c") center / cover no-repeat; transition: opacity 0.35s ease;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(50% - 232 * var(--u)), transparent calc(50% - 206 * var(--u)), transparent calc(50% + 206 * var(--u)), #000 calc(50% + 232 * var(--u)));
+  mask-image: linear-gradient(to right, #000 calc(50% - 232 * var(--u)), transparent calc(50% - 206 * var(--u)), transparent calc(50% + 206 * var(--u)), #000 calc(50% + 232 * var(--u))); }
+.cs-kd.is-side .cs-kd-item.is-on .cs-kd-plain { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-on) .cs-kd.is-side .cs-kd-plain { transition: none; } }

@@ -2,9 +2,11 @@
    pointer and a diamond outline that glides after it (script.js draws the hero's own on its canvas; with this file loaded it
    leaves that to here, window.mtCursor).
 
-   Colour: Off White over dark backgrounds, the dark sheet colour over light ones, eased like the header lines (tone.js, whose
-   helpers read the colour under the pointer, pictures included). The green hero keeps the light cursor; the glass cells
-   (header, its menus) are pale, so the cursor turns dark over them.
+   Colour: Off White over dark backgrounds, the dark sheet colour over light ones (tone.js reads the colour under the pointer,
+   pictures and videos included). It is always one or the other, only the change is eased: a blend in between would fade into
+   mid-tones such as the orange of the App case. The green hero keeps the light cursor; the glass cells (header, its menus) are
+   pale, so the cursor turns dark over them. Over pictures and videos the lines also get a thin soft contour of the opposite
+   colour, because the diamond is larger than the point read and often lies across a light and a dark part at once.
    Over links and buttons the diamond grows a little. Motion off (prefs.js): the diamond sits on the pointer, no easing.
    Touch, pen and devices without hover keep the system cursor. Load after tone.js; a new page only needs the script tag.
 
@@ -16,7 +18,8 @@
   const root = document.documentElement;
   const LIGHT = [238, 247, 240];      // the hero's cursor colour
   const DARK = [44, 66, 63];          // #2C423F
-  const LO = 0.15, HI = 0.25;         // background luminance: below LO → light cursor, above HI → dark (tone.js uses the same)
+  const LO = 0.22, HI = 0.3;          // background luminance: below LO → light cursor, above HI → dark; in between it keeps its
+                                      // colour. At 0.26 both have the same contrast, about 3:1
   const SIZE = 30, GROW = 1.4;        // the diamond's side in px; its scale over links and buttons
   const SAMPLE_MS = 50;
   const LINK = 'a[href], button, [role="button"], [role="switch"], summary, label, [data-lightbox], .cs-kd-item';
@@ -54,8 +57,10 @@
   }
   new MutationObserver(follow).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
 
-  // luminance of what is under the pointer
+  // luminance of what is under the pointer; onPic = 1 if that is a picture or a video
+  let onPic = 0;
   function lumAt(x, y) {
+    onPic = 0;
     for (const n of document.elementsFromPoint(x, y)) {
       if (n === el || el.contains(n)) continue;
       if (modal && n === modal) {                              // a modal's own empty area: its backdrop, not the page under it
@@ -66,25 +71,24 @@
       const forced = n.closest('[data-tone]');
       if (forced) return forced.getAttribute('data-tone') === 'dark' ? 0 : 1;
       if (n.closest('.mg-hero')) return 0;                     // the green hero: light cursor, as before
-      if (n.tagName === 'IMG') {
+      if (n.tagName === 'IMG' || n.tagName === 'VIDEO') {
         const c = window.mtTone && window.mtTone.imageAt(n, x, y);
-        if (c) return lum(c);
+        if (c) { onPic = 1; return lum(c); }
         continue;
       }
-      if (n.tagName === 'CANVAS' || n.tagName === 'VIDEO') continue;
+      if (n.tagName === 'CANVAS') continue;
       const c = bgOf(n);
       if (c) return lum(c);
     }
     return 1;
   }
-  const darkness = (L) => { const t = Math.min(1, Math.max(0, (L - LO) / (HI - LO))); return t * t * (3 - 2 * t); };
-
   const p = { x: -100, y: -100 }, r = { x: -100, y: -100 };
-  let shown = 0, show = 0, scale = 1, grow = 1, tone = 0, toneT = 0;
+  let shown = 0, show = 0, scale = 1, grow = 1, tone = 0, toneT = 0, edge = 0;
   let raf = 0, last = 0, lastSample = -1e9, seen = false;
 
   function sample() {
-    toneT = darkness(lumAt(p.x, p.y));
+    const L = lumAt(p.x, p.y);
+    if (L < LO) toneT = 0; else if (L > HI) toneT = 1; else if (!shown) toneT = L > (LO + HI) / 2 ? 1 : 0;
     const t = document.elementFromPoint(p.x, p.y);
     grow = t && t.closest(LINK) && !t.closest('[aria-disabled="true"], .is-soon') ? GROW : 1;
   }
@@ -100,13 +104,15 @@
     shown += (show - shown) * e;
     scale += (grow - scale) * (still ? 1 : Math.min(1, dt * 12));
     tone += (toneT - tone) * (still ? 1 : 1 - Math.exp(-dt / 0.09));
-    const c = LIGHT.map((v, i) => Math.round(v + (DARK[i] - v) * tone));
+    edge += (onPic - edge) * (still ? 1 : 1 - Math.exp(-dt / 0.09));
+    const c = LIGHT.map((v, i) => Math.round(v + (DARK[i] - v) * tone)), o = LIGHT.map((v, i) => Math.round(DARK[i] + (v - DARK[i]) * tone));
     el.style.color = 'rgb(' + c.join(',') + ')';
+    el.style.setProperty('--cur-edge', 'rgba(' + o.join(',') + ',' + (0.6 * edge).toFixed(3) + ')');
     el.style.opacity = shown.toFixed(3);
     dot.style.transform = 'translate3d(' + (p.x - 2.5) + 'px,' + (p.y - 2.5) + 'px,0)';
     ring.style.transform = 'translate3d(' + (r.x - SIZE / 2) + 'px,' + (r.y - SIZE / 2) + 'px,0) rotate(45deg) scale(' + scale.toFixed(3) + ')';
     const moving = Math.abs(p.x - r.x) + Math.abs(p.y - r.y) > 0.2 || Math.abs(show - shown) > 0.005 ||
-                   Math.abs(grow - scale) > 0.005 || Math.abs(toneT - tone) > 0.005;
+                   Math.abs(grow - scale) > 0.005 || Math.abs(toneT - tone) > 0.005 || Math.abs(onPic - edge) > 0.005;
     if (moving || t - lastSample < SAMPLE_MS * 2) raf = requestAnimationFrame(frame); else last = 0;
   }
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };

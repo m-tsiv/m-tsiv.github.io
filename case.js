@@ -204,6 +204,7 @@
       items.forEach((el) => {
         const a = el.querySelector('.cs-kd-link'), title = el.querySelector('.cs-kd-title').textContent;
         const live = !side() || el.classList.contains('is-on');
+        el.querySelector('.cs-kd-sign').textContent = el.classList.contains('is-on') ? '\u2212' : '+';
         a.setAttribute('aria-label', live ? 'Open ' + a.dataset.label + ' full size' : 'Show ' + title);
       });
     }

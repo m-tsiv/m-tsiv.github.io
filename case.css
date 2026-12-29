@@ -383,6 +383,12 @@ html.no-motion .nf-wire { animation: none; }
   line-height: 1.1; letter-spacing: -0.01em; color: var(--case-text); transition: translate 0.3s ease;
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.3em), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 1.3em), transparent); }
 .cs-kd-item.is-ready .cs-kd-title, .cs-kd:not(.is-side) .cs-kd-title { white-space: normal; -webkit-mask-image: none; mask-image: none; }
+/* sign before the title, as in the user flow (.cs-flow-sign): minus on the open screen, plus on the narrow ones (case.js,
+   labels). Only in the row: stacked screens are all open and nothing folds, so there is no sign there. */
+.cs-kd-sign { display: none; }
+.cs-kd.is-side .cs-kd-sign { display: block; position: absolute; left: 20px; top: 16px; width: 14px; text-align: center; font-size: 22px;
+  font-weight: 400; line-height: 1.1; color: var(--case-text); }
+.cs-kd.is-side .cs-kd-title { margin-left: 24px; }
 /* zoom button (round, magnifier): only where the screens stack (tablets in portrait, phones), top right of each caption; the
    title keeps room for it on its right and wraps instead of running under it. In the row the open screen itself zooms. */
 .cs-kd-zoom { display: none; }

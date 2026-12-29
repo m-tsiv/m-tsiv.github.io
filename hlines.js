@@ -1,5 +1,7 @@
 /* Design-system rule: a horizontal line that runs the whole width of the grid frame (from the left rail to the right rail)
    continues to the edges of the screen, as if it went on beyond it. Lines that stop inside the frame stay as they are.
+   Case pages: only the lines BETWEEN sections and subsections go on to the screen edges (KEEP below); the lines inside one
+   (intro → content, table rows, picture → caption) end at the frame. So the edge of the screen shows where a new part starts.
 
    How: every grid cell's top and bottom border (and the line of .seam-top, the hero → Selected Works edge) is collected;
    borders on the same pixel row are joined, and where they cover the frame from its left to its right edge, two 1px pieces
@@ -12,6 +14,12 @@
   layer.className = 'hl-layer';
   layer.setAttribute('aria-hidden', 'true');
   document.body.appendChild(layer);
+
+  // case pages: the top edge of these elements starts a new section or subsection, or closes the last one (the rail, the footer).
+  // A subsection directly under its section's intro belongs to that intro, so the first one is left out.
+  const KEEP = document.querySelector('.cs-next')
+    ? '.cs-section, .cs-next, .cs-kd-block + .cs-kd-block, :not(.cs-section) + .cs-principles, .cs-next + .cs-rail, .cs-footer .cs-row, .cs-footer .cs-row + .cs-rail, .cs-footer .cs-rail:last-child'
+    : '';
 
   const visible = (c) => { const m = c.match(/[\d.]+/g); return m && (m[3] === undefined || +m[3] > 0); };
 
@@ -42,6 +50,8 @@
       if (row && e.y - row.y < 1) row.list.push(e); else rows.push({ y: e.y, list: [e] });
     });
 
+    const tops = KEEP ? [...document.querySelectorAll(KEEP)].map((el) => el.getBoundingClientRect().top + sy) : null;
+
     const html = [];
     rows.forEach((row) => {
       const segs = row.list.slice().sort((p, q) => p.a - q.a);
@@ -49,6 +59,7 @@
       if (reach > L + 2) return;
       for (const s of segs) { if (s.a > reach + 2) return; reach = Math.max(reach, s.b); }
       if (reach < R - 2) return;
+      if (tops && !tops.some((t) => Math.abs(t - row.y) < 1.5)) return;
       const y = Math.round(row.y), c = row.list[0].c;
       html.push('<i style="top:' + y + 'px;left:0;width:' + Math.round(L) + 'px;background:' + c + '"></i>',
         '<i style="top:' + y + 'px;left:' + Math.round(R) + 'px;width:' + Math.max(0, W - Math.round(R)) + 'px;background:' + c + '"></i>');

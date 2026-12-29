@@ -135,7 +135,7 @@
     "Action bar above the table: 2 selected, with buttons to mark as seen, request documents, invite to a viewing, add to candidates or decline.": "Aktionsleiste über der Tabelle: 2 ausgewählt, mit Buttons zum Markieren als gesehen, Unterlagen anfordern, zur Besichtigung einladen, zu Kandidaten hinzufügen oder ablehnen.",
     "Action bar for selected rows": "Aktionsleiste für ausgewählte Zeilen",
     "Ready-made filters are used more than a custom filter builder.": "Vorgefertigte Filter werden häufiger genutzt als ein eigener Filter-Baukasten.",
-    "Filter chips with counts: all 8, new 3, no reaction for over 48 hours 1, documents complete 4, income at least three times the warm rent 5.": "Filter-Chips mit Zahlen: alle 8, neu 3, seit über 48 Stunden keine Reaktion 1, Unterlagen vollständig 4, Einkommen mindestens das Dreifache der Warmmiete 5.",
+    "Filter chips with counts: all 8, new 3, no reaction for over 48 hours 1, documents complete 5, income at least three times the warm rent 5.": "Filter-Chips mit Zahlen: alle 8, neu 3, seit über 48 Stunden keine Reaktion 1, Unterlagen vollständig 5, Einkommen mindestens das Dreifache der Warmmiete 5.",
     "Filter chips with live counts": "Filter-Chips mit Live-Zahlen",
     "Choosing between more than three candidates makes the decision harder.": "Die Wahl zwischen mehr als drei Kandidaten erschwert die Entscheidung.",
     "Comparison of three shortlisted candidates side by side, each with status and document completeness.": "Vergleich von drei Kandidaten der engeren Wahl nebeneinander, jeweils mit Status und Vollständigkeit der Unterlagen.",
